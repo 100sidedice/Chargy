@@ -20,6 +20,18 @@ export default class Input {
             "Axis4": {
                 "positive": ["s"],
                 "negative": ["w"]
+            },
+            "SoloX": {
+                "positive": ["arrowright", "d", "#right"],
+                "negative": ["arrowleft", "a", "#left"]
+            },
+            "SoloY": {
+                "positive": ["arrowdown", "s", "#down"],
+                "negative": ["arrowup", "w", "#up"]
+            },
+            "Ability": {
+                "positive": [" ", "#ability"],
+                "negative": []
             }
         };
         this.convertKeymap();

@@ -20,6 +20,7 @@ export default class GrassGoober {
         
     }
     update(){
+        if(this.world.levelTransition.active) return;
         const anim = this.animations[this.currentAnimation];
         const frameRate = anim.frameRate
         this.frameTimer++;

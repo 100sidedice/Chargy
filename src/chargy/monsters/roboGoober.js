@@ -27,7 +27,34 @@ export default class RoboGoober {
         }
         this.rot = 0;
     }
+    getPulseHitbox() {
+        const spriteWidth = this.width / 16;
+        const spriteHeight = this.height / 16;
+        const radians = this.rot * Math.PI / 180;
+        const width = Math.abs(spriteWidth * Math.cos(radians)) + Math.abs(spriteHeight * Math.sin(radians));
+        const height = Math.abs(spriteWidth * Math.sin(radians)) + Math.abs(spriteHeight * Math.cos(radians));
+        return {
+            x: this.x + (spriteWidth - width) / 2,
+            y: this.y + (spriteHeight - height) / 2,
+            w: width,
+            h: height
+        };
+    }
+    toggleFromPulse() {
+        this.state = 1 - this.state;
+        if (this.world.buttonState % 2 === this.state) {
+            this.currentAnimation = "off";
+            this.frame = 0;
+            this.frameTimer = 0;
+        } else if (this.currentAnimation === "off") {
+            this.currentAnimation = "walk";
+            this.frame = 0;
+            this.frameTimer = 0;
+            this.speed = this.data.speed;
+        }
+    }
     update(){
+        if(this.world.levelTransition.active) return;
         const buttonState = this.world.buttonState % 2 === this.state;
         if (buttonState) {
             this.currentAnimation = "off";

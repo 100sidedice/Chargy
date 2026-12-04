@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.11.0" name="spritesheet" tilewidth="16" tileheight="16" tilecount="70" columns="7">
-  <image source="spritesheet.tileset.png" width="112" height="160"/>
+<tileset version="1.10" tiledversion="1.11.0" name="spritesheet" tilewidth="16" tileheight="16" tilecount="77" columns="7">
+  <image source="spritesheet.tileset.png" width="112" height="176"/>
   <tile id="0">
     <properties>
       <property name="source_anim" value="bg"/>
@@ -17,6 +17,18 @@
     <properties>
       <property name="source_anim" value="bg"/>
       <property name="source_index" type="int" value="2"/>
+    </properties>
+  </tile>
+  <tile id="3">
+    <properties>
+      <property name="source_anim" value="bg"/>
+      <property name="source_index" type="int" value="3"/>
+    </properties>
+  </tile>
+  <tile id="4">
+    <properties>
+      <property name="source_anim" value="bg"/>
+      <property name="source_index" type="int" value="4"/>
     </properties>
   </tile>
   <tile id="7">
@@ -444,13 +456,13 @@
   </tile>
   <tile id="56">
     <properties>
-      <property name="source_anim" value="lava"/>
+      <property name="source_anim" value="glass"/>
       <property name="source_index" type="int" value="0"/>
     </properties>
   </tile>
   <tile id="57">
     <properties>
-      <property name="source_anim" value="lava"/>
+      <property name="source_anim" value="glass"/>
       <property name="source_index" type="int" value="1"/>
     </properties>
   </tile>
@@ -494,6 +506,12 @@
     <properties>
       <property name="source_anim" value="sprites"/>
       <property name="source_index" type="int" value="6"/>
+    </properties>
+  </tile>
+  <tile id="70">
+    <properties>
+      <property name="source_anim" value="bg"/>
+      <property name="source_index" type="int" value="10"/>
     </properties>
   </tile>
 </tileset>

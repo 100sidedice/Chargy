@@ -12,6 +12,8 @@ export default class Player {
         this.canJump = false;
         this.canBounce = false;
         this.flip = false; 
+        this.abilityWasPressed = false;
+        this.chargePulses = [];
         this.gravity = 0.008;
         this.inputMap = inputMap;
         this.name = name;
@@ -43,19 +45,33 @@ export default class Player {
         this.visible = true; // whether the player is visible (used for rocket countdown)
     }
     update(){
-        if(this.world.levelTransition.active) return; // skip update if level transition is active
-        // charge particles
-        this.updateChargeParticles();
-        this.chargeColor = this.charge >= 2 && this.charge < 3 ? "#ff0000" : "#00FFFF";
-        if (this.charge < 0 && this.charging) {
-            this.charge = 0;
-            this.charging = false;
+        const abilityPressed = this.input.getAxis("Ability") > 0;
+        const useAbility = abilityPressed && !this.abilityWasPressed;
+        this.abilityWasPressed = abilityPressed;
+        if(this.world.levelTransition.active) {
+            this.chargePulses = [];
+            return;
         }
-        // simple input handling for testing
         const x = this.input.getAxis(this.inputMap.x);
         const y = this.input.getAxis(this.inputMap.y);
         if (x > 0) this.flip = false;
         else if (x < 0) this.flip = true;
+        const canUseAbility = useAbility && this.name === "chargy" && this.charge >= 2;
+        const abilityColor = this.charge >= 2 && this.charge < 3 ? "#ff0000" : "#00FFFF";
+        // charge particles
+        this.updateChargeParticles();
+        this.chargeColor = this.charge >= 2 && this.charge < 3 ? "#ff0000" : "#00FFFF";
+        if (canUseAbility) {
+            this.charge -= 1;
+            this.fireChargePulse(this.flip ? -1 : 1, abilityColor);
+        }
+        this.updateChargePulses();
+        if (this.charge < 0 && this.charging) {
+            this.charge = 0;
+            this.charging = false;
+        }
+        if (this.charge < 0) this.charge = 0;
+        // simple input handling for testing
         if (this.inWire) return; // skip normal movement if in wire, since wire handles movement
         this.collide()
         // if outside of world bounds, reset to spawn
@@ -142,6 +158,7 @@ export default class Player {
         );
 
         ctx.restore();
+        this.drawChargePulses(ctx);
     }
     getOverchargedImage(image){
         if (this.overchargedImage) return this.overchargedImage;
@@ -224,6 +241,7 @@ export default class Player {
         } 
 
         // check for collisions with other players 
+        if (this.world.ignorePlayerCollisionUntilSeparated) return;
         Object.keys(this.world.players).forEach(key => {
             const otherPlayer = this.world.players[key];
             if (otherPlayer === this) return; // skip self
@@ -313,6 +331,118 @@ export default class Player {
         this.chargeParticles.forEach(p => {
             ctx.fillStyle = this.chargeColor;
             ctx.fillRect(p.x - p.size/2, p.y - p.size/2, p.size, p.size);
+        });
+    }
+    fireChargePulse(direction, color) {
+        const width = 4 / 16;
+        const height = 3 / 16;
+        const centerY = this.y + this.h / 2;
+        const x = direction > 0
+            ? this.x + this.w + 0.05
+            : this.x - width - 0.05;
+        this.chargePulses.push({
+            x,
+            y: centerY - height / 2,
+            width,
+            height,
+            direction,
+            color:"#ffd900",
+            level: this.world.level
+        });
+        this.world.ParticleManager.spawnAt(x + width / 2, centerY, {
+            count: 8,
+            speed: 0.2,
+            direction: direction > 0 ? 0 : Math.PI,
+            spread: Math.PI / 4,
+            life: 250,
+            size: 1 / 16,
+            colors: ["#ff5100"]
+        });
+        this.world.ParticleManager.spawnAt(x + width / 2, centerY, {
+            count: 3,
+            speed: 0.25,
+            direction: direction > 0 ? 0 : Math.PI,
+            spread: Math.PI / 6,
+            life: 250,
+            size: 1 / 16,
+            colors: ["#ff9900"]
+        });
+    }
+    updateChargePulses() {
+        const speed = 0.2;
+        this.chargePulses = this.chargePulses.filter(pulse => {
+            if (pulse.level !== this.world.level) return false;
+            let firstHit = null;
+            const considerHit = (type, target, rect) => {
+                const distance = this.chargePulseDistance(pulse, rect);
+                if (distance !== null && (!firstHit || distance < firstHit.distance)) {
+                    firstHit = { type, target, distance };
+                }
+            };
+
+            this.world.getCollisions().forEach(rect => {
+                if (!rect.projectilePassThrough) considerHit("terrain", null, rect);
+            });
+            Object.values(this.world.phones).forEach(phone => {
+                considerHit("phone", phone, { x: phone.x, y: phone.y, w: phone.w, h: phone.h });
+            });
+            Object.values(this.world.entities).forEach(entity => {
+                if (typeof entity.toggleFromPulse !== "function") return;
+                considerHit("enemy", entity, entity.getPulseHitbox());
+            });
+
+            if (firstHit && firstHit.distance <= speed) {
+                pulse.x += pulse.direction * firstHit.distance;
+                const impactX = pulse.direction > 0 ? pulse.x + pulse.width : pulse.x;
+                const impactY = pulse.y + pulse.height / 2;
+                if (firstHit.type === "phone") {
+                    const phone = firstHit.target;
+                    if (phone.chargeable && phone.charge < phone.maxCharge) {
+                        phone.charge = Math.min(phone.maxCharge, phone.charge + 1);
+                    }
+                } else if (firstHit.type === "enemy") {
+                    firstHit.target.toggleFromPulse();
+                }
+                this.world.ParticleManager.spawnAt(impactX, impactY, {
+                    count: 12,
+                    speed: 0.1,
+                    size: 1 / 16,
+                    colors: [pulse.color]
+                });
+                return false;
+            }
+
+            pulse.x += pulse.direction * speed;
+            if (pulse.x + pulse.width < 0 || pulse.x > this.world.region.width) return false;
+            return true;
+        });
+    }
+    chargePulseDistance(pulse, rect) {
+        if (!rect || pulse.y + pulse.height <= rect.y || pulse.y >= rect.y + rect.h) return null;
+        if (pulse.direction > 0) {
+            if (rect.x + rect.w < pulse.x) return null;
+            return Math.max(0, rect.x - (pulse.x + pulse.width));
+        }
+        if (rect.x > pulse.x + pulse.width) return null;
+        return Math.max(0, pulse.x - (rect.x + rect.w));
+    }
+    drawChargePulses(ctx) {
+        const pixel = 1 / 16;
+        this.chargePulses.forEach(pulse => {
+            const x = Math.floor(pulse.x * 16) / 16;
+            const y = Math.floor(pulse.y * 16) / 16;
+            ctx.fillStyle = pulse.color;
+            if (pulse.direction > 0) {
+                ctx.fillRect(x, y + pixel, pixel * 3, pixel);
+                ctx.fillRect(x + pixel * 2, y, pixel, pixel);
+                ctx.fillRect(x + pixel * 2, y + pixel * 2, pixel, pixel);
+                ctx.fillRect(x + pixel * 3, y + pixel, pixel, pixel);
+            } else {
+                ctx.fillRect(x + pixel, y + pixel, pixel * 3, pixel);
+                ctx.fillRect(x + pixel, y, pixel, pixel);
+                ctx.fillRect(x + pixel, y + pixel * 2, pixel, pixel);
+                ctx.fillRect(x, y + pixel, pixel, pixel);
+            }
         });
     }
     getHitbox(){

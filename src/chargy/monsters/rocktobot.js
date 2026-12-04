@@ -18,6 +18,7 @@ export default class Rocktobot {
         this.range = data.range;
         this.attackedPlayer = null;
         this.attackLoops = 0;
+        this.autofire = data.autofire ?? false;
         this.attackHitbox = {
             x: this.x+0.1,
             y: this.y+0.4,
@@ -25,6 +26,28 @@ export default class Rocktobot {
             h: 1-0.8
         }
         this.state = data.state || 1;
+    }
+    getPulseHitbox() {
+        return {
+            x: this.x,
+            y: this.y,
+            w: this.width / 16,
+            h: this.height / 16
+        };
+    }
+    toggleFromPulse() {
+        this.state = 1 - this.state;
+        if (this.world.buttonState % 2 === this.state) {
+            this.currentAnimation = "off";
+            this.frame = 0;
+            this.frameTimer = 0;
+            this.rocks = [];
+        } else if (this.currentAnimation === "off") {
+            this.currentAnimation = "idle";
+            this.frame = 0;
+            this.frameTimer = 0;
+            this.attackLoops = 0;
+        }
     }
     update(){
         // if rocks are out of range, remove them
@@ -93,6 +116,7 @@ export default class Rocktobot {
     collide(){
         if (this.world.buttonState % 2 === this.state) return;
         if(this.currentAnimation === "compute")return;
+        if (this.autofire) this.startAttack();
         this.attackHitbox = {
             x: this.x+0.4,
             y: this.y+0.4,

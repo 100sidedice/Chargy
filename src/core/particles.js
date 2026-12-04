@@ -14,6 +14,8 @@ export default class ParticleManager {
      * @param {number} [opts.gravityStrength]-  Strength of downward acceleration (multiplier).
      * @param {number} [opts.lifetimeNoise] - Random variation in particle lifespan as a fraction.
      * @param {number} [opts.speedNoise] - Random variation in particle speed as a fraction.
+     * @param {number} [opts.direction] - Direction in radians for a directed burst.
+     * @param {number} [opts.spread] - Angular spread in radians for a directed burst.
     * @param {number} [opts.accel] - Additional per-particle acceleration. Number -> vertical accel; object -> {x,y} (default: {x:0,y:0}).
     * @param {number} [opts.accelNoise] - Fractional noise applied to accel (default: 0).
      */
@@ -38,7 +40,9 @@ export default class ParticleManager {
         };
         opts = { ...defaults, ...opts };
         for (let i = 0; i < opts.count; i++) {
-            const angle = Math.random() * 2 * Math.PI;
+            const angle = opts.direction === undefined
+                ? Math.random() * 2 * Math.PI
+                : opts.direction + (Math.random() - 0.5) * (opts.spread ?? 0);
             const speed = opts.speed * (1 + (Math.random() - 0.5) * opts.speedNoise);
             const velocity = {
                 x: Math.cos(angle) * speed,
@@ -67,7 +71,6 @@ export default class ParticleManager {
                 dead: false
             });
         }
-        this.particles.push({ x, y, ...opts });
     }
     
     update(dt=1/60) {

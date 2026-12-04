@@ -28,6 +28,7 @@ export default class World {
         this.level = 1;
         this.world = "world1";
         this.buttonState = 0; // button entity state
+        this.ignorePlayerCollisionUntilSeparated = false;
 
 
         this.levelTransition = {
@@ -37,8 +38,61 @@ export default class World {
         this.lastHoardTeleport = 0; 
         this.updateHandlers = {}; // for things like messages that need to attach to the update loop
     }
+    syncPlayersFromSettings() {
+        if (!this.input) return;
+        const configuredPlayers = window.settings?.players ?? {
+            "0": { name: "Chargy", controls: ["Axis1", "Axis2"] }
+        };
+        const activePlayers = this.hoardMode
+            ? { "0": configuredPlayers["0"] ?? { name: "Chargy", controls: ["Axis1", "Axis2"] } }
+            : configuredPlayers;
+        let addedPlayer = false;
+
+        if (!this.hoardMode) {
+            Object.keys(this.players).forEach(id => {
+                if (!Object.prototype.hasOwnProperty.call(activePlayers, id)) {
+                    delete this.players[id];
+                }
+            });
+        }
+
+        const entries = Object.entries(activePlayers);
+        entries.forEach(([id, settings]) => {
+            const inputMap = !this.hoardMode && entries.length === 1
+                ? { x: "SoloX", y: "SoloY" }
+                : { x: settings.controls[0], y: settings.controls[1] };
+            const name = settings.name.toLowerCase();
+            if (this.players[id]) {
+                this.players[id].name = name;
+                this.players[id].inputMap = inputMap;
+            } else {
+                this.players[id] = new Player(this, 5, 5, 1, 1, name, inputMap, this.input);
+                addedPlayer = true;
+            }
+        });
+        if (addedPlayer && !this.hoardMode && entries.length === 2 && this.hasOverlappingPlayers()) {
+            this.ignorePlayerCollisionUntilSeparated = true;
+        }
+    }
+    hasOverlappingPlayers() {
+        const players = Object.values(this.players);
+        for (let i = 0; i < players.length; i++) {
+            const hitbox = players[i].getHitbox();
+            for (let j = i + 1; j < players.length; j++) {
+                const otherHitbox = players[j].getHitbox();
+                if (hitbox.x < otherHitbox.x + otherHitbox.w &&
+                    hitbox.x + hitbox.w > otherHitbox.x &&
+                    hitbox.y < otherHitbox.y + otherHitbox.h &&
+                    hitbox.y + hitbox.h > otherHitbox.y) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
     async preload(dataKey){
         const loading = document.getElementById("loading-text");
+        this.mobileAbilityButton = document.getElementById("ability");
         loading.innerHTML = "Loading!!! <br> 1.Setup"
         this.level = window.saver.getData("info", "level") ?? 1;
         this.world = window.saver.getData("info", "world") ?? "world1";
@@ -53,48 +107,40 @@ export default class World {
         this.CutsceneManager = new CutsceneManager(data);
         // load tilemap
         this.tilemap = new Tilemap();
-        // load entity images
-        loading.innerHTML = "Loading!!! <br> Getting phone images"
-        const phone = await fetch(data["phone"]).then(res => res.blob());
-        this.images["phone"] = await createImageBitmap(phone);
-        const greenphone = await fetch(data["greenphone"]).then(res => res.blob());
-        this.images["greenphone"] = await createImageBitmap(greenphone);
-        const purplephone = await fetch(data["purplephone"]).then(res => res.blob());
-        this.images["purplephone"] = await createImageBitmap(purplephone);
-        const orangephone = await fetch(data["orangephone"]).then(res => res.blob());
-        this.images["orangephone"] = await createImageBitmap(orangephone);
-        loading.innerHTML = "Loading!!! <br> Getting battery"
-        const battery = await fetch(data["battery"]).then(res => res.blob());
-        this.images["battery"] = await createImageBitmap(battery);
-        const overcharge = await fetch(data["overcharge"]).then(res => res.blob());
-        this.images["overcharge"] = await createImageBitmap(overcharge);
-        const rock = await fetch(data["rock"]).then(res => res.blob());
-        this.images["rock"] = await createImageBitmap(rock);
-        
-        // load player images
-        loading.innerHTML = "Loading!!! <br> Getting players"
-        await preloadImageArray(this.images, data["player-images"]);
-        // load level data
-        loading.innerHTML = "Loading!!! <br> Getting level data"
-        const levelData = await fetch(data["levels"]).then(res => res.json());
+        loading.innerHTML = "Loading!!! <br> Getting images and level data"
+        const imagePaths = {
+            phone: data["phone"],
+            greenphone: data["greenphone"],
+            purplephone: data["purplephone"],
+            orangephone: data["orangephone"],
+            battery: data["battery"],
+            overcharge: data["overcharge"],
+            rock: data["rock"],
+            ...data["player-images"]
+        };
+        const [, levelData, spriteData] = await Promise.all([
+            preloadImageArray(this.images, imagePaths),
+            fetch(data["levels"]).then(res => res.json()),
+            fetch(data["sprite-data"]).then(res => res.json())
+        ]);
         this.levelData = levelData;
+        this.spriteData = spriteData;
         // create phones based on level data
-        
-        loading.innerHTML = "Loading!!! <br> Getting sprite data"
-        this.spriteData = await fetch(data["sprite-data"]).then(res => res.json());
+
+        loading.innerHTML = "Loading!!! <br> Getting sprites"
+        const spriteImagePaths = {};
         for (let key in this.spriteData) {
-            loading.innerHTML = "Loading!!! <br> Getting sprite: " + key;
             const sprite = this.spriteData[key];
             if(!sprite.filePath) {
                 continue;
             };
-            const imgBlob = await fetch(sprite.filePath).then(res => res.blob());
-            this.images[key] = await createImageBitmap(imgBlob);
+            spriteImagePaths[key] = sprite.filePath;
         }
+        await preloadImageArray(this.images, spriteImagePaths);
         
         // create player1
         this.input = new Input();
-        this.players[0] = new Player(this, 5, 5, 1, 1, "chargy", {"x":"Axis1", "y":"Axis2"}, this.input);  
+        this.syncPlayersFromSettings();
         // create 19 other players
         if (this.hoardMode) {
             for (let i = 1; i <= 49; i++) {
@@ -126,7 +172,8 @@ export default class World {
         this.musicMan = new musicMan({
             world1: data["world1-soundtrack"],
             factory: data["factory-soundtrack"],
-            spacestation: data["spacestation-soundtrack"]
+            spacestation: data["spacestation-soundtrack"],
+            lavaworld: data["lavaworld-soundtrack"]
         }, audioContext);
         this.sfxMan = new SFXMan({
             land: data["land-sound"],
@@ -142,17 +189,18 @@ export default class World {
             rocket: data["rocket-sound"]
         }, audioContext);
         
-        await this.musicMan.preload();
-        await this.sfxMan.preload();
-        
+        // texting system
+        loading.innerHTML = "Loading!!! <br> Loading music, sound effects, and text.";
+        this.texting = new Texting(this);
+        await Promise.all([
+            this.musicMan.preload(),
+            this.sfxMan.preload(),
+            this.texting.preload(data["messages"])
+        ]);
+
         document.addEventListener("click", async () => {
             await this.musicMan.unlock();
         }, { once:true });
-
-        // texting system
-        loading.innerHTML = "Loading!!! <br> Loading message cutscenes";
-        this.texting = new Texting(this);
-        await this.texting.preload(data["messages"]);
         // turn off loading text
         const loadingText = document.getElementById("loading-text");
         if (loadingText) loadingText.style.display = "none";
@@ -504,6 +552,9 @@ export default class World {
         
 
 
+        if (this.ignorePlayerCollisionUntilSeparated && !this.hasOverlappingPlayers()) {
+            this.ignorePlayerCollisionUntilSeparated = false;
+        }
         this.ParticleManager.update();
         if(!this.hoardMode) Object.values(this.players).forEach(player => player.update());
         else {
@@ -512,6 +563,10 @@ export default class World {
                 this.players[i].update();
             }
             this.players[0].update();
+        }
+        if (this.mobileAbilityButton) {
+            const chargy = Object.values(this.players).find(player => player.name === "chargy");
+            this.mobileAbilityButton.classList.toggle("hidden", !chargy || chargy.charge < 2);
         }
         Object.values(this.entities).forEach(entity => entity.update());
         Object.values(this.phones).forEach(phone => phone.update());
@@ -626,6 +681,9 @@ export default class World {
             if (load === "spacestation" && this.musicMan.currentTrack !== "spacestation"){
                 this.musicMan.fadeTo("spacestation", 500, 0.3);
             }
+            if (load === "lavaworld" && this.musicMan.currentTrack !== "lavaworld"){
+                this.musicMan.fadeTo("lavaworld", 500, 0.3);
+            }
         }
         // if previous level has a postMessage key, play the message after completing the level
         if (this.levelData[prevLevel]?.postMessage && !instant) {
@@ -666,6 +724,7 @@ export default class World {
         const nextH = this.levelData[this.level].size[1];
         this.region = this.tilemap.pushRegion([nextX, nextY], [nextW, nextH], 16, ['bg', 'bgdecor', 'blocks'], true, true);
         this.overlayRegion = this.tilemap.pushRegion([nextX, nextY], [nextW, nextH], 16, ['blocks', 'blockDecor'], false, true);
+        this.syncPlayersFromSettings();
         Object.values(this.players).forEach(player => {
             player.x = this.levelData[this.level].playerX;
             player.y = this.levelData[this.level].playerY;
@@ -677,6 +736,8 @@ export default class World {
             player.wireHash = null;
             player.wireHitbox = null;
         });
+        this.ignorePlayerCollisionUntilSeparated =
+            !this.hoardMode && Object.keys(this.players).length === 2 && this.hasOverlappingPlayers();
         this.entities = {};
         this.phones = {};
         // create phones based on level data

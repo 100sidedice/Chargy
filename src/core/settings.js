@@ -44,6 +44,19 @@ const playerButton = document.getElementById("player-count");
 const swapPlayerButton = document.getElementById("swap-player");
 const player1Input = document.getElementById("player-1-input");
 const player2Input = document.getElementById("player-2-input");
+function updatePlayerInputLabels() {
+    for (const [id, button] of [["0", player1Input], ["1", player2Input]]) {
+        const player = window.settings.players[id];
+        if (!player) continue;
+        const controls = player.controls[0] === "Axis3" ? "WASD" : "Arrow Keys";
+        button.textContent = `Player ${Number(id) + 1}: ${controls}`;
+    }
+}
+function applyPlayerSettings(resetLevel = false) {
+    if (!window.world?.input) return;
+    window.world.syncPlayersFromSettings();
+    if (resetLevel) window.dispatchEvent(new Event("resetLevel"));
+}
 playerButton.addEventListener("click", () => {
     const currentCount = Object.keys(window.settings.players).length;
     if (currentCount === 1) {
@@ -68,6 +81,8 @@ playerButton.addEventListener("click", () => {
         player2Input.classList.add("hidden");
     }
     window.saver.setData("settings","players", window.settings.players);
+    updatePlayerInputLabels();
+    applyPlayerSettings(true);
 })
 swapPlayerButton.addEventListener("click", () => {
     const currentCount = Object.keys(window.settings.players).length;
@@ -92,6 +107,8 @@ swapPlayerButton.addEventListener("click", () => {
         }
     }
     window.saver.setData("settings","players", window.settings.players);
+    updatePlayerInputLabels();
+    applyPlayerSettings();
 })
 player1Input.addEventListener("click", () => {
     // swap contols between axis1/axis2 and axis3/axis4
@@ -100,12 +117,9 @@ player1Input.addEventListener("click", () => {
     } else {
         window.settings.players["0"].controls = ["Axis1", "Axis2"];
     }
-    let text = "Arrow Keys";
-    if (window.settings.players["0"].controls[0] === "Axis3") {
-        text = "WASD";
-    }
-    player1Input.textContent = `Player 1: ${text}`;
     window.saver.setData("settings","players", window.settings.players);
+    updatePlayerInputLabels();
+    applyPlayerSettings();
 })
 player2Input.addEventListener("click", () => {
     // swap contols between axis1/axis2 and axis3/axis4
@@ -114,12 +128,9 @@ player2Input.addEventListener("click", () => {
     } else {
         window.settings.players["1"].controls = ["Axis1", "Axis2"];
     }
-    let text = "Arrow Keys";
-    if (window.settings.players["1"].controls[0] === "Axis3") {
-        text = "WASD";
-    }
-    player2Input.textContent = `Player 2: ${text}`;
     window.saver.setData("settings","players", window.settings.players);
+    updatePlayerInputLabels();
+    applyPlayerSettings();
 })
 // Level settings
 const resetLevelButton = document.getElementById("reset-level");

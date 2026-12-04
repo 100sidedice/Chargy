@@ -10,6 +10,7 @@ import GooberWorld from "./gooberworld.js";
 import Rocket from "./rocket.js";
 import ChargePanel from "./chargePanels.js";
 import Lava from "./lava.js";
+import Glass from "./glass.js";
 
 export default function createMonsters(type, world, img=null, spriteData=null, monsterData=null){
     switch(type){
@@ -25,6 +26,7 @@ export default function createMonsters(type, world, img=null, spriteData=null, m
         case "gooberworld": return new GooberWorld(world, img, spriteData, monsterData);
         case "rocket": return new Rocket(world, img, spriteData, monsterData);
         case "rocktobot": return new Rocktobot(world, img, spriteData, monsterData);
+        case "glass": return new Glass(world, monsterData);
         default: throw new Error(`Unknown monster type: ${type}`);
     }
 }

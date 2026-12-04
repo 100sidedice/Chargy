@@ -393,7 +393,7 @@
             {"x":7, "y": 3, "maxCharge": 1 ,"load":"world1", "goto": 10},
             {"x":5, "y": 3, "maxCharge": 1 ,"load":"world1", "goto": 11},
             {"x":3, "y": 3, "maxCharge": 1 ,"load":"world1", "goto": 12},
-            {"x":1, "y": 1, "maxCharge": 1 ,"load":"spacestation", "goto": 101}
+            {"x":1, "y": 1, "maxCharge": 1 ,"load":"spacestation", "goto": 102}
         ],
         "batteries":[
             {"x":7, "y": 6}
@@ -474,21 +474,21 @@
         "playerX": 7,
         "playerY": 6,
         "startingCharge": 0,
-        "text":"The rainbow roads - Warm colors",
+        "text":"The rainbow roads - Lava world",
         "phones":[
             {"x":-5, "y": 1, "maxCharge": 1 , "goto": 1},
             {"x":3, "y": 8, "maxCharge": 1 ,"load":"lavaworld", "goto": 25},
             {"x":5, "y": 8, "maxCharge": 1 ,"load":"lavaworld", "goto": 26},
             {"x":7, "y": 8, "maxCharge": 1 ,"load":"lavaworld", "goto": 27},
-            {"x":9, "y": 8, "maxCharge": 1 ,"load":"factory", "goto": 16},
-            {"x":11, "y": 8, "maxCharge": 1 ,"load":"factory", "goto": 17},
-            {"x":13, "y": 8, "maxCharge": 1 ,"load":"factory", "goto": 18},
-            {"x":13, "y": 3, "maxCharge": 1 ,"load":"factory", "goto": 19},
-            {"x":11, "y": 3, "maxCharge": 1 ,"load":"factory", "goto": 20},
-            {"x":9, "y": 3, "maxCharge": 1 ,"load":"factory", "goto": 21},
-            {"x":7, "y": 3, "maxCharge": 1 ,"load":"factory", "goto": 22},
-            {"x":5, "y": 3, "maxCharge": 1 ,"load":"factory", "goto": 23},
-            {"x":3, "y": 3, "maxCharge": 1 ,"load":"factory", "goto": 24},
+            {"x":9, "y": 8, "maxCharge": 1 ,"load":"lavaworld", "goto": 28},
+            {"x":11, "y": 8, "maxCharge": 1 ,"load":"lavaworld", "goto": 29},
+            {"x":13, "y": 8, "maxCharge": 1 ,"load":"lavaworld", "goto": 30},
+            {"x":13, "y": 3, "maxCharge": 1 ,"load":"lavaworld", "goto": 31},
+            {"x":11, "y": 3, "maxCharge": 1 ,"load":"lavaworld", "goto": 32},
+            {"x":9, "y": 3, "maxCharge": 1 ,"load":"lavaworld", "goto": 33},
+            {"x":7, "y": 3, "maxCharge": 1 ,"load":"lavaworld", "goto": 34},
+            {"x":5, "y": 3, "maxCharge": 1 ,"load":"lavaworld", "goto": 35},
+            {"x":3, "y": 3, "maxCharge": 1 ,"load":"lavaworld", "goto": 36},
             {"x":1, "y": 6, "maxCharge": 1 ,"load":"spacestation", "goto": 102}
         ],
         "batteries":[
@@ -1028,13 +1028,240 @@
             {"x":8, "y": 3, "amount": 2}
         ],
         "phones":[
-            {"x":2, "y": 7, "maxCharge": 1, "goto": 25, "multi":true},
-            {"x":14, "y": 4, "maxCharge": 1, "goto": 25, "multi":true}
+            {"x":2, "y": 7, "maxCharge": 1, "goto": 28, "multi":true},
+            {"x":14, "y": 4, "maxCharge": 1, "goto": 28, "multi":true}
         ],
         "enemies":[
             {"type":"lava", "x":2, "y":6, "w":2, "h":2, "immuneCharge":2},
             {"type":"lava", "x":7, "y":6, "w":4, "h":2, "immuneCharge":2}
         ],
         "text":"Resist the heat"
+   },
+   "28": {
+        "world":"lavaworld",
+        "origin": [0, 10],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 1,
+        "playerY": 1,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":14, "y": 7},
+            {"x":5, "y": 5, "amount": 2}
+        ],
+        "phones":[
+            {"x":2, "y": 6, "maxCharge": 1, "goto": 29, "multi":true},
+            {"x":12, "y": 5, "maxCharge": 1, "goto": 29, "multi":true}
+        ],
+        "enemies":[
+            {"type":"lava", "x":1, "y":5, "w":3, "h":2, "immuneCharge":2},
+            {"type":"lava", "x":7, "y":7, "w":5, "h":1, "immuneCharge":2}
+        ],
+        "text":"Heated platforming"
+   },
+   "29": {
+        "world":"lavaworld",
+        "origin": [17, 10],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 6,
+        "playerY": 1,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":4, "y": 1},
+            {"x":9, "y": 1, "amount": 2},
+            {"x":12, "y": 2, "amount": 2},
+            {"x":14, "y": 4}
+        ],
+        "phones":[
+            {"x":3, "y": 5, "maxCharge": 1, "goto": 30, "multi":true},
+            {"x":12, "y": 5, "maxCharge": 1, "goto": 30, "multi":true}
+        ],
+        "enemies":[
+            {"type":"lava", "x":1, "y":3, "w":9, "h":5, "immuneCharge":2},
+            {"type":"lava", "x":10, "y":5, "w":4, "h":3, "immuneCharge":2}
+        ],
+        "text":"Lava bath"
+   },
+   "30": {
+        "world":"lavaworld",
+        "origin": [34, 10],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 1,
+        "playerY": 2,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":3, "y": 1},
+            {"x":13, "y": 6, "amount": 2}
+        ],
+        "phones":[
+            {"x":10, "y": 7, "maxCharge": 1, "goto": 31, "multi":false}
+        ],
+        "enemies":[
+            {"type":"lava", "x":1, "y":6, "w":14, "h":2, "immuneCharge":2},
+            {"type":"rocktobot", "x":14, "y":1, "dir":-1,"range":11}
+        ],
+        "text":"Rock cycle"
+   },
+   "31": {
+        "world":"lavaworld",
+        "origin": [0, 20],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 1,
+        "playerY": 3,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":3, "y": 3},
+            {"x":2, "y": 3, "amount": 2},
+            {"x":11, "y": 5, "amount": 2}
+        ],
+        "phones":[
+            {"x":9, "y": 7, "maxCharge": 1, "goto": 32, "multi":false}
+        ],
+        "enemies":[
+            {"type":"lava", "x":2, "y":6, "w":13, "h":2, "immuneCharge":2},
+            {"type":"rocktobot", "x":13, "y":1, "dir":-1,"range":12},
+            {"type":"rocktobot", "x":5, "y":3, "dir":1,"range":9},
+            {"type":"rocktobot", "x":1, "y":5, "dir":1,"range":10}
+        ],
+        "text":"Shield blast (Press space to use)"
+   },
+   "32": {
+        "world":"lavaworld",
+        "origin": [17, 20],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 14,
+        "playerY": 2,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":11, "y": 2},
+            {"x":8, "y": 2, "amount": 2},
+            {"x":6, "y": 5, "amount": 2}
+        ],
+        "phones":[
+            {"x":8, "y": 4, "maxCharge": 1, "goto": 33, "multi":false}
+        ],
+        "enemies":[
+            {"type":"rocktobot", "x":2, "y":1, "dir":1,"range":12},
+            {"type":"rocktobot", "x":3, "y":5, "dir":1,"range":3},
+            {"type":"rocktobot", "x":14, "y":4, "dir":-1,"range":6},
+            {"type":"rocktobot", "x":14, "y":7, "dir":-1,"range":13}
+        ],
+        "text":"Firepower"
+   },
+   "33": {
+        "world":"lavaworld",
+        "origin": [34, 20],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 1,
+        "playerY": 2,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":2, "y": 2},
+            {"x":3, "y": 2, "amount": 2},
+            {"x":6, "y": 6, "amount": 2}
+        ],
+        "phones":[
+            {"x":14, "y": 1, "maxCharge": 1, "goto": 34, "multi":false}
+        ],
+        "enemies":[
+            {"type":"rocktobot", "x":10, "y":1, "dir":-1,"range":10},
+            {"type":"rocktobot", "x":11, "y":6, "dir":-1,"range":8},
+            {"type":"lava", "x":5, "y":3, "w":10, "h":1, "immuneCharge":2},
+            {"type":"lava", "x":1, "y":4, "w":5, "h":1, "immuneCharge":2},
+            {"type":"lava", "x":14, "y":4, "w":1, "h":4, "immuneCharge":2},
+            {"type":"lava", "x":1, "y":5, "w":1, "h":3, "immuneCharge":2},
+            {"type":"lava", "x":1, "y":7, "w":14, "h":1, "immuneCharge":2}
+        ],
+        "text":"Physics"
+   },
+   "34": {
+        "world":"lavaworld",
+        "origin": [0, 30],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 2,
+        "playerY": 2,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":6, "y": 3},
+            {"x":11, "y": 3, "amount": 2}
+        ],
+        "phones":[
+            {"x":1, "y": 6, "maxCharge": 1, "goto": 35, "multi":false}
+        ],
+        "enemies":[
+            {"type":"rocktobot", "x":13, "y":2, "dir":-1,"range":8},
+            {"type":"rocktobot", "x":9, "y":6, "dir":-1,"range":0.5},
+            {"type":"lava", "x":1, "y":5, "w":5, "h":3, "immuneCharge":3},
+            {"type":"lava", "x":7, "y":5, "w":6, "h":3, "immuneCharge":2},
+            {"type":"glass","x":6, "y":6},
+            {"type":"glass","x":13, "y":6}
+        ],
+        "text":"Red-hot"
+   },
+   "35": {
+        "world":"lavaworld",
+        "origin": [17, 30],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 13,
+        "playerY": 2,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":2, "y": 1},
+            {"x":13, "y": 6, "amount": 2}
+        ],
+        "phones":[
+            {"x":6, "y": 7, "maxCharge": 1, "goto": 36, "multi":true},
+            {"x":14, "y": 6, "maxCharge": 1, "goto": 36, "multi":true}
+        ],
+        "enemies":[
+            {"type":"lava", "x":7, "y":3, "w":4, "h":1, "immuneCharge":3},
+            {"type":"lava", "x":3, "y":7, "w":4, "h":1, "immuneCharge":3},
+            {"type":"lava", "x":1, "y":5, "w":10, "h":3, "immuneCharge":2},
+            {"type":"glass","x":2, "y":7},
+            {"type":"glass","x":11, "y":6}
+        ],
+        "text":"Through the heat"
+   },
+   "36": {
+        "world":"lavaworld",
+        "origin": [34, 30],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 14,
+        "playerY": 3,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":1, "y": 1},
+            {"x":5, "y": 3, "amount": 2}
+        ],
+        "phones":[
+            {"x":8, "y": 7, "maxCharge": 1, "goto": 103, "multi":false, "load":"spacestation"},
+            {"x":-10, "y": 7, "maxCharge": 1, "goto": 103, "multi":false}
+        ],
+        "enemies":[
+            {"type":"rocktobot", "x":4, "y":4, "dir":-1,"range":2,"autofire":true},
+            {"type":"rocktobot", "x":9, "y":4, "dir":1,"range":4, "autofire":true},
+            {"type":"rocktobot", "x":9, "y":6, "dir":-1,"range":0.5, "autofire":true},
+            {"type":"lava", "x":1, "y":7, "w":3, "h":1, "immuneCharge":2},
+            {"type":"lava", "x":5, "y":6, "w":10, "h":2, "immuneCharge":2},
+            {"type":"glass","x":4, "y":6}
+        ],
+        "text":"Guardians"
    }
 }

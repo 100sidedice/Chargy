@@ -100,7 +100,7 @@ span.powery {
     grid-template-rows: 70px 70px;
 
     grid-template-areas:
-        "up . . ."
+        "up . ability ."
         "down . left right";
 
     gap: 10px;
@@ -121,6 +121,9 @@ span.powery {
     background: rgb(34, 34, 34);
     border: 2px solid #00FFFF;
     user-select: none;
+}
+.mobile-dpad.hidden {
+    display: none;
 }
 
 #up    { 
@@ -151,6 +154,13 @@ span.powery {
     background-repeat: no-repeat;
     background-size: cover;
 }
+#ability {
+    grid-area: ability;
+    background-image: url("../../data/sprites/UI/gamepad/hot.png");
+    image-rendering: pixelated;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
 #up:active {
     background-image: url("../../data/sprites/UI/gamepad/up-active.png");
     border: 2px solid #003333
@@ -165,6 +175,10 @@ span.powery {
 }
 #down:active {
     background-image: url("../../data/sprites/UI/gamepad/down-active.png");
+    border: 2px solid #003333
+}
+#ability:active {
+    background-image: url("../../data/sprites/UI/gamepad/hot-active.png");
     border: 2px solid #003333
 }
 @media (max-width: 600px) {
