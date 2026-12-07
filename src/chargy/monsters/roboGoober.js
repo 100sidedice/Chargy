@@ -2,6 +2,7 @@ export default class RoboGoober {
     constructor(world, img, spriteData, data){
         this.world = world;
         this.img = img;
+        this.lightType = "roboGoober";
         this.x = data.x;
         this.y = data.y;
         this.data = data;
@@ -170,8 +171,7 @@ export default class RoboGoober {
                         phone.charge = 0;
                         phone.charging = false;
                     });
-                    this.attackedPlayer.x = this.world.levelData[this.world.level].playerX;
-                    this.attackedPlayer.y = this.world.levelData[this.world.level].playerY;
+                    this.world.resetPlayer(this.attackedPlayer);
                     this.attackedPlayer = null;
                 });
             }

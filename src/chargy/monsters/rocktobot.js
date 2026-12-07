@@ -2,6 +2,7 @@ export default class Rocktobot {
     constructor(world, img, spriteData, data){
         this.world = world;
         this.img = img;
+        this.lightType = "rocktobot";
         this.rockImg = world.images["rock"];
         this.x = data.x;
         this.y = data.y;
@@ -138,8 +139,7 @@ export default class Rocktobot {
                         phone.charge = 0;
                         phone.charging = false;
                     });
-                    this.attackedPlayer.x = this.world.levelData[this.world.level].playerX;
-                    this.attackedPlayer.y = this.world.levelData[this.world.level].playerY;
+                    this.world.resetPlayer(this.attackedPlayer);
                     this.attackedPlayer = null;
                 });
             }
@@ -174,8 +174,7 @@ export default class Rocktobot {
                             phone.charge = 0;
                             phone.charging = false;
                         });
-                        this.attackedPlayer.x = this.world.levelData[this.world.level].playerX;
-                        this.attackedPlayer.y = this.world.levelData[this.world.level].playerY;
+                        this.world.resetPlayer(this.attackedPlayer);
                         this.attackedPlayer = null;
                         // remove charge from player
                         player.charge = 0;

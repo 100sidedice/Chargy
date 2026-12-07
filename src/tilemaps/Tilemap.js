@@ -54,7 +54,7 @@ export default class Tilemap {
                         for (let x = 0; x < w; x++) {
                             const tileX = origin[0] + x;
                             const tileY = origin[1] + y;
-                            if (tileX < layerData.width && tileY < layerData.height) {
+                            if (tileX >= 0 && tileY >= 0 && tileX < layerData.width && tileY < layerData.height) {
                                 const tileIndex = tileY * layerData.width + tileX;
                                 tiles.push(layerData.tiles[tileIndex]);
                             } else {
@@ -79,7 +79,7 @@ export default class Tilemap {
                         for (let x = 0; x < w; x++) {
                             const tileX = origin[0] + x;
                             const tileY = origin[1] + y;
-                            if (tileX < layerData.width && tileY < layerData.height) {
+                            if (tileX >= 0 && tileY >= 0 && tileX < layerData.width && tileY < layerData.height) {
                                 const tileIndex = tileY * layerData.width + tileX;
                                 const tileId = layerData.tiles[tileIndex];
                                 if (tileId === 0) continue;

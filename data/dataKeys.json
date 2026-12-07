@@ -1,5 +1,5 @@
 {
-    "levels": "src/tilemaps/levels.json",
+    "levels": "data/levels.json",
     "tilesets-root": "data/levels",
     "tilesets-tmx":"data/levels/#/spritesheet.tmx",
     "tilesets-image":"data/levels/#/spritesheet.tileset.png",
@@ -32,7 +32,9 @@
     "factory-soundtrack": "sounds/reflextunes-game-zone-320262.mp3",
     "spacestation-soundtrack": "sounds/the_mountain-space-data-140450.mp3",
     "lavaworld-soundtrack": "sounds/bransboynd-in-techno-506465.mp3",
+    "jungle-soundtrack": "sounds/giri_is-jungle-explorer-video-game-theme-141773.mp3",
     "land-sound": "sounds/land.mp3",
+    "click-sound": "sounds/click.mp3",
     "battery-sound": "sounds/battery.mp3",
     "death-sound": "sounds/death.mp3",
     "brunk-kill-sound": "sounds/brunkKill.mp3",
@@ -43,6 +45,8 @@
     "cling-sound": "sounds/cling.mp3",
     "rocket-sound": "sounds/rocket.mp3",
     "brunk-lift-sound": "sounds/brunkLift.mp3",
+    "robot-shock-sound": "sounds/robot-shock.mp3",
+    "shock-hit-sound": "sounds/shock-hit.mp3",
 
     "cutscenes": {
         "toSpacestation": "cutscenes/toSpacestation.mp4"

@@ -5,11 +5,15 @@ import Phone from "../chargy/phone.js";
 import Battery from "../chargy/battery.js";
 import {Camera, Bezier, getEffect, createKeyframe} from "../camera/Camera.js";
 import createMonsters from "../chargy/monsters/monsters.js";
+import { generateFireflySpawns } from "../chargy/monsters/firefly.js";
 import ParticleManager from "./particles.js";
+import Lighting from "./lighting.js";
 import musicMan from "./musicman.js";
 import SFXMan from "./SFXMan.js";
 import Texting from "./texting.js";
 import CutsceneManager from "../camera/CutsceneManager.js";
+
+const CAMERA_EXTENSION_DELAY = 100;
 
 export default class World {
     constructor(canvas, ctx, rasterizeCanvas){
@@ -22,7 +26,19 @@ export default class World {
         this.images = {};
         this.canvas = canvas;
         this.ctx = ctx;
+        this.viewSize = null;
+        this.extensionPadding = { left: 0, right: 0, top: 0, bottom: 0 };
+        this.regionBounds = { left: 0, top: 0, right: 0, bottom: 0 };
+        this.extensionRegions = [];
+        this.cameraOffset = { x: 0, y: 0 };
+        this.cameraExtensionState = { x: null, y: null };
+        this.pendingCameraExtensionState = { x: null, y: null };
+        this.cameraExtensionStateSince = { x: null, y: null };
+        this.cameraPeekingBottom = false;
+        this.pendingCameraPeekingBottom = false;
+        this.cameraPeekingBottomSince = null;
         this.ParticleManager = new ParticleManager();
+        this.lighting = new Lighting(this);
         this.collisions = [];
 
         this.level = 1;
@@ -89,6 +105,53 @@ export default class World {
             }
         }
         return false;
+    }
+    resetPlayer(player) {
+        player.x = this.playerStart.x;
+        player.y = this.playerStart.y;
+    }
+    hasLevelTile(x, y) {
+        const tileX = Math.floor(x) + this.extensionPadding.left;
+        const tileY = Math.floor(y) + this.extensionPadding.top;
+        const tiles = this.region.layers.blocks;
+        if (tileX < 0 || tileY < 0 || tileX >= this.region.width || tileY >= this.region.height) {
+            return false;
+        }
+        return tiles[tileY * this.region.width + tileX] !== 0;
+    }
+    isLevelTileBlocked(x, y) {
+        const tileX = Math.floor(x) + this.extensionPadding.left;
+        const tileY = Math.floor(y) + this.extensionPadding.top;
+        return tileX < 0 || tileY < 0 || tileX >= this.region.width || tileY >= this.region.height ||
+            this.hasLevelTile(x, y);
+    }
+    detectRocktobotRange(enemyData) {
+        const dir = enemyData.dir;
+        const y = Math.floor(enemyData.y);
+        let x = Math.floor(enemyData.x) + dir;
+        let range = 0;
+        while (!this.isLevelTileBlocked(x, y)) {
+            range++;
+            x += dir;
+        }
+        return range;
+    }
+    detectGrassGooberPath(enemyData) {
+        const y = Math.floor(enemyData.y);
+        let left = Math.floor(enemyData.x);
+        let right = left;
+        while (!this.isLevelTileBlocked(left - 1, y) && this.hasLevelTile(left - 1, y + 1)) left--;
+        while (!this.isLevelTileBlocked(right + 1, y) && this.hasLevelTile(right + 1, y + 1)) right++;
+        if (left === right) {
+            return [
+                { x: enemyData.x - 0.1, y: enemyData.y },
+                { x: enemyData.x + 0.1, y: enemyData.y }
+            ];
+        }
+        return [
+            { x: left, y: enemyData.y },
+            { x: right, y: enemyData.y }
+        ];
     }
     async preload(dataKey){
         const loading = document.getElementById("loading-text");
@@ -173,10 +236,12 @@ export default class World {
             world1: data["world1-soundtrack"],
             factory: data["factory-soundtrack"],
             spacestation: data["spacestation-soundtrack"],
-            lavaworld: data["lavaworld-soundtrack"]
+            lavaworld: data["lavaworld-soundtrack"],
+            jungle: data["jungle-soundtrack"]
         }, audioContext);
         this.sfxMan = new SFXMan({
             land: data["land-sound"],
+            click: data["click-sound"],
             battery: data["battery-sound"],
             death: data["death-sound"],
             brunkKill: data["brunk-kill-sound"],
@@ -186,7 +251,9 @@ export default class World {
             compute: data["compute-sound"],
             cling: data["cling-sound"],
             brunkLift: data["brunk-lift-sound"],
-            rocket: data["rocket-sound"]
+            rocket: data["rocket-sound"],
+            robotShock: data["robot-shock-sound"],
+            shockHit: data["shock-hit-sound"]
         }, audioContext);
         
         // texting system
@@ -222,22 +289,25 @@ export default class World {
             if (this.world === "world1") this.switchLevel(101, 101, "spacestation", true);
             if (this.world === "factory") this.switchLevel(102, 102, "spacestation", true);
             if (this.world === "lavaworld") this.switchLevel(103, 103, "spacestation", true);
+            if (this.world === "jungle") this.switchLevel(104, 104, "spacestation", true);
             if (this.world === "spacestation") this.switchLevel(this.level, this.level, this.world, true);
         })
         
     }
     getBaseCamera() {
         const region = this.region;
+        const viewWidth = this.viewSize?.width ?? region.width;
+        const viewHeight = this.viewSize?.height ?? region.height;
 
         const scale = Math.min(
-            this.canvas.width / (region.width * region.tileSize),
-            this.canvas.height / (region.height * region.tileSize)
+            this.canvas.width / (viewWidth * region.tileSize),
+            this.canvas.height / (viewHeight * region.tileSize)
         );
 
         const trueTileSize = region.tileSize * scale;
 
-        const renderWidth = region.width * trueTileSize;
-        const renderHeight = region.height * trueTileSize;
+        const renderWidth = viewWidth * trueTileSize;
+        const renderHeight = viewHeight * trueTileSize;
 
         const xOffset = (this.canvas.width - renderWidth) / 2;
         const yOffset = (this.canvas.height - renderHeight) / 2;
@@ -248,23 +318,162 @@ export default class World {
             trueTileSize
         };
     }
+    updateExtensionCamera() {
+        if (!this.viewSize || !this.region) return;
+        const player = this.players[0] ?? Object.values(this.players)[0];
+        if (!player) return;
+        if (this.levelData[this.level]?.cameraMode === "follow") {
+            const targetX = player.x + player.w / 2 - this.viewSize.width / 2;
+            const targetY = player.y + player.h / 2 - this.viewSize.height / 2;
+            const clampedX = Math.max(
+                this.regionBounds.left,
+                Math.min(targetX, this.regionBounds.right - this.viewSize.width)
+            );
+            const clampedY = Math.max(
+                this.regionBounds.top,
+                Math.min(targetY, this.regionBounds.bottom - this.viewSize.height)
+            );
+            this.cameraOffset.x += (clampedX - this.cameraOffset.x) * 0.15;
+            this.cameraOffset.y += (clampedY - this.cameraOffset.y) * 0.15;
+            return;
+        }
+        const downHeld = player.input.getAxis(player.inputMap.y) > 0.5;
+        const wantsBottomPeek =
+            this.extensionPadding.bottom > 0 &&
+            player.y >= this.viewSize.height - 2 &&
+            downHeld;
+        const nextCameraExtensionState = { ...this.cameraExtensionState };
+
+        if (player.x <= 0.5 && player.vx <0) {
+            nextCameraExtensionState.x = "left";
+        } else if (player.x + player.w >= this.viewSize.width) {
+            nextCameraExtensionState.x = "right";
+        } else if (nextCameraExtensionState.x === "left" && player.x > -0.5 && player.vx >= 0) {
+            nextCameraExtensionState.x = null;
+        } else if (nextCameraExtensionState.x === "right" && player.x + player.w <= this.viewSize.width - 1) {
+            nextCameraExtensionState.x = null;
+        }
+        if (player.y <= -0.5) {
+            nextCameraExtensionState.y = "top";
+        } else if (player.y + player.h >= this.viewSize.height -0.5 && player.vy >= 0) {
+            if (!wantsBottomPeek || player.y + player.h >= this.viewSize.height) {
+                nextCameraExtensionState.y = "bottom";
+            }
+        } else if (nextCameraExtensionState.y === "top" && player.y >= 0) {
+            nextCameraExtensionState.y = null;
+        } else if (nextCameraExtensionState.y === "bottom" && (player.y+0.5 <= this.viewSize.height)) {
+            nextCameraExtensionState.y = null;
+        }
+        const now = performance.now();
+        ["x", "y"].forEach(axis => {
+            const nextState = nextCameraExtensionState[axis];
+            if (nextState === this.cameraExtensionState[axis]) {
+                this.pendingCameraExtensionState[axis] = null;
+                this.cameraExtensionStateSince[axis] = null;
+            } else if (
+                this.cameraExtensionStateSince[axis] === null ||
+                this.pendingCameraExtensionState[axis] !== nextState
+            ) {
+                this.pendingCameraExtensionState[axis] = nextState;
+                this.cameraExtensionStateSince[axis] = now;
+            } else if (now - this.cameraExtensionStateSince[axis] >= CAMERA_EXTENSION_DELAY) {
+                this.cameraExtensionState[axis] = nextState;
+                this.pendingCameraExtensionState[axis] = null;
+                this.cameraExtensionStateSince[axis] = null;
+            }
+        });
+
+        const wantsCameraPeekingBottom =
+            wantsBottomPeek && this.cameraExtensionState.y !== "bottom";
+        if (wantsCameraPeekingBottom === this.cameraPeekingBottom) {
+            this.pendingCameraPeekingBottom = wantsCameraPeekingBottom;
+            this.cameraPeekingBottomSince = null;
+        } else if (
+            this.cameraPeekingBottomSince === null ||
+            this.pendingCameraPeekingBottom !== wantsCameraPeekingBottom
+        ) {
+            this.pendingCameraPeekingBottom = wantsCameraPeekingBottom;
+            this.cameraPeekingBottomSince = now;
+        } else if (now - this.cameraPeekingBottomSince >= CAMERA_EXTENSION_DELAY) {
+            this.cameraPeekingBottom = wantsCameraPeekingBottom;
+            this.cameraPeekingBottomSince = null;
+        }
+
+        let targetX = 0;
+        let targetY = 0;
+        if (this.cameraExtensionState.x === "left") targetX = this.regionBounds.left;
+        if (this.cameraExtensionState.x === "right") targetX = this.regionBounds.right - this.viewSize.width;
+        if (this.cameraExtensionState.y === "top") targetY = this.regionBounds.top;
+        if (this.cameraExtensionState.y === "bottom") {
+            targetY = this.regionBounds.bottom - this.viewSize.height;
+        } else if (this.cameraPeekingBottom) {
+            targetY = Math.min(2, this.extensionPadding.bottom);
+        }
+
+        targetX = Math.max(this.regionBounds.left, Math.min(targetX, this.regionBounds.right - this.viewSize.width));
+        targetY = Math.max(this.regionBounds.top, Math.min(targetY, this.regionBounds.bottom - this.viewSize.height));
+        this.cameraOffset.x += (targetX - this.cameraOffset.x) * 0.15;
+        this.cameraOffset.y += (targetY - this.cameraOffset.y) * 0.15;
+    }
+    getExtensionOpacity(extension) {
+        if (this.levelData[this.level]?.cameraMode === "follow") return 1;
+        const { edge, size, depth = 0 } = extension;
+        if (!size) return 1;
+        if (edge === "bottom" && this.cameraPeekingBottom) return 0.5;
+        let progress = 0;
+        if (edge === "top") progress = (-this.cameraOffset.y - depth) / size;
+        if (edge === "bottom") progress = (this.cameraOffset.y - depth) / size;
+        if (edge === "left") progress = (-this.cameraOffset.x - depth) / size;
+        if (edge === "right") progress = (this.cameraOffset.x - depth) / size;
+        progress = Math.max(0, Math.min(1, progress));
+        const opacity = progress * progress * (3 - 2 * progress);
+        if (edge === "bottom") {
+            const peekProgress = Math.max(0, Math.min(1, (this.cameraOffset.y - depth) / 2));
+            const peekOpacity = 0.5 * peekProgress * peekProgress * (3 - 2 * peekProgress);
+            return Math.max(opacity, peekOpacity);
+        }
+        return opacity;
+    }
     drawTilemap(){
-        const region = this.region;
-        const scale = Math.min(
-            this.canvas.width / (region.width * region.tileSize),
-            this.canvas.height / (region.height * region.tileSize)
+        const { xOffset, yOffset, trueTileSize } = this.getBaseCamera();
+        const regionX = xOffset - this.cameraOffset.x * trueTileSize;
+        const regionY = yOffset - this.cameraOffset.y * trueTileSize;
+        this.ctx.save();
+        this.ctx.beginPath();
+        this.ctx.rect(
+            xOffset,
+            yOffset,
+            this.viewSize.width * trueTileSize,
+            this.viewSize.height * trueTileSize
         );
-        const trueTileSize = region.tileSize * scale;
-        const renderWidth = region.width * trueTileSize;
-        const renderHeight = region.height * trueTileSize;
-        const xOffset = (this.canvas.width - renderWidth) / 2;
-        const yOffset = (this.canvas.height - renderHeight) / 2;
-        this.tilemap.drawRegion(this.ctx,region,xOffset,yOffset,renderWidth,renderHeight);
+        this.ctx.clip();
+        this.tilemap.drawRegion(
+            this.ctx,
+            this.baseRegion,
+            regionX,
+            regionY,
+            this.baseRegion.width * trueTileSize,
+            this.baseRegion.height * trueTileSize
+        );
+        this.extensionRegions.forEach(extension => {
+            this.ctx.save();
+            this.ctx.globalAlpha = this.getExtensionOpacity(extension);
+            this.tilemap.drawRegion(
+                this.ctx,
+                extension.region,
+                regionX + extension.x * trueTileSize,
+                regionY + extension.y * trueTileSize,
+                extension.region.width * trueTileSize,
+                extension.region.height * trueTileSize
+            );
+            this.ctx.restore();
+        });
+        this.ctx.restore();
         return [
             xOffset,
             yOffset,
-            renderWidth,
-            renderHeight,
+            this.viewSize.width * trueTileSize,
+            this.viewSize.height * trueTileSize,
             trueTileSize
         ];
     }
@@ -278,8 +487,8 @@ export default class World {
             cameraX: xOffset,
             cameraY: yOffset,
             trueTileSize: trueTileSize,
-            regionWidth: this.region.width*trueTileSize,
-            regionHeight: this.region.height*trueTileSize
+            regionWidth: this.viewSize.width*trueTileSize,
+            regionHeight: this.viewSize.height*trueTileSize
         })
         // draw goober world background if we're in level 101
         if (this.level === 101) {
@@ -347,19 +556,43 @@ export default class World {
             ctx.restore();
         }
 
-        // draw tilemap (bg + main layer)
-        this.tilemap.drawRegion(
-            ctx,
-            this.region,
+        const regionX = xOffset - this.cameraOffset.x * trueTileSize;
+        const regionY = yOffset - this.cameraOffset.y * trueTileSize;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(
             xOffset,
             yOffset,
-            this.region.width * trueTileSize,
-            this.region.height * trueTileSize
+            this.viewSize.width * trueTileSize,
+            this.viewSize.height * trueTileSize
         );
+        ctx.clip();
+
+        this.tilemap.drawRegion(
+            ctx,
+            this.baseRegion,
+            regionX,
+            regionY,
+            this.baseRegion.width * trueTileSize,
+            this.baseRegion.height * trueTileSize
+        );
+        this.extensionRegions.forEach(extension => {
+            ctx.save();
+            ctx.globalAlpha = this.getExtensionOpacity(extension);
+            this.tilemap.drawRegion(
+                ctx,
+                extension.region,
+                regionX + extension.x * trueTileSize,
+                regionY + extension.y * trueTileSize,
+                extension.region.width * trueTileSize,
+                extension.region.height * trueTileSize
+            );
+            ctx.restore();
+        });
 
         // draw entities and players
         ctx.save();
-            ctx.translate(xOffset, yOffset);
+            ctx.translate(regionX, regionY);
             ctx.scale(trueTileSize, trueTileSize);
             Object.values(this.phones).forEach(phone => phone.draw(ctx, this.images));
             Object.values(this.players).forEach(player => player.draw(ctx, this.images));
@@ -462,17 +695,36 @@ export default class World {
         ctx.restore();
         
             
-        // draw tilemap (overlay layer)
-        if (!window.showHitboxes){
+        if (!window.showHitboxes) {
             this.tilemap.drawRegion(
                 ctx,
                 this.overlayRegion,
-                xOffset,
-                yOffset,
+                regionX,
+                regionY,
                 this.overlayRegion.width * trueTileSize,
                 this.overlayRegion.height * trueTileSize
             );
+            this.extensionRegions.forEach(extension => {
+                ctx.save();
+                ctx.globalAlpha = this.getExtensionOpacity(extension);
+                this.tilemap.drawRegion(
+                    ctx,
+                    extension.overlayRegion,
+                    regionX + extension.x * trueTileSize,
+                    regionY + extension.y * trueTileSize,
+                    extension.region.width * trueTileSize,
+                    extension.region.height * trueTileSize
+                );
+                ctx.restore();
+            });
         }
+        this.lighting.draw(
+            ctx,
+            regionX - this.extensionPadding.left * trueTileSize,
+            regionY - this.extensionPadding.top * trueTileSize,
+            trueTileSize
+        );
+        ctx.restore();
         this.Camera.pop(ctx);
         this.Camera.push(ctx);
         this.Camera.pop(ctx);
@@ -564,12 +816,14 @@ export default class World {
             }
             this.players[0].update();
         }
+        this.updateExtensionCamera();
         if (this.mobileAbilityButton) {
             const chargy = Object.values(this.players).find(player => player.name === "chargy");
             this.mobileAbilityButton.classList.toggle("hidden", !chargy || chargy.charge < 2);
         }
         Object.values(this.entities).forEach(entity => entity.update());
         Object.values(this.phones).forEach(phone => phone.update());
+        this.lighting.update();
 
         // option 1,check all phones - if all are fully charged, start level transition
         const allCharged = Object.values(this.phones)
@@ -631,8 +885,8 @@ export default class World {
         if(this.bgParticles < 100 && performance.now() - this.lastBgParticle > this.bgParticleCooldown){
             this.lastBgParticle = performance.now();
             this.ParticleManager.spawnAt(
-                Math.random() * this.region.width,
-                Math.random() * this.region.height,
+                this.regionBounds.left + Math.random() * this.region.width,
+                this.regionBounds.top + Math.random() * this.region.height,
                 {
                     speed: 0.001,
                     count: 1,
@@ -659,6 +913,26 @@ export default class World {
         // Test particle effect
         if(window.testCamera === 1) window.testCamera = 0; // so no spamming in console
     }
+    getWorldExtensionOffsets(worldName) {
+        let currentWorld = null;
+        const worldOffsets = { x: 0, y: 0 };
+        for (const [levelNum, levelData] of Object.entries(this.levelData)) {
+            currentWorld = levelData.world ?? currentWorld;
+            if (currentWorld !== worldName) continue;
+            const levelOffsets = { x: 0, y: 0 };
+            (levelData.extensions ?? []).forEach(extension => {
+                if (extension.edge !== "left" && extension.edge !== "top") return;
+                if (!Number.isInteger(extension.size) || extension.size <= 0) {
+                    throw new Error(`Invalid ${extension.edge} extension in level ${levelNum}`);
+                }
+                levelOffsets[extension.edge === "left" ? "x" : "y"] += extension.size;
+            });
+            const origin = levelData.origin ?? [0, 0];
+            worldOffsets.x = Math.max(worldOffsets.x, levelOffsets.x - origin[0]);
+            worldOffsets.y = Math.max(worldOffsets.y, levelOffsets.y - origin[1]);
+        }
+        return worldOffsets;
+    }
     async switchLevel(levelNum, goto=null, load=null, instant=false) {
         const prevLevel = this.level;
         this.level = levelNum;
@@ -683,6 +957,9 @@ export default class World {
             }
             if (load === "lavaworld" && this.musicMan.currentTrack !== "lavaworld"){
                 this.musicMan.fadeTo("lavaworld", 500, 0.3);
+            }
+            if (load === "jungle" && this.musicMan.currentTrack !== "jungle"){
+                this.musicMan.fadeTo("jungle", 500, 0.3);
             }
         }
         // if previous level has a postMessage key, play the message after completing the level
@@ -716,18 +993,132 @@ export default class World {
         // update text
         document.getElementById("Label").innerText = this.levelData[this.level]["text"];
 
-        if (this.levelData[this.level].world === "spacestation") document.getElementById("Label").style.color = "#FFFFFF55";
-        else document.getElementById("Label").style.color = "#000000AA";
+        document.getElementById("Label").style.color =
+            this.levelData[this.level].labelColor ?? "#000000AA";
         const nextX = this.levelData[this.level].origin[0];
         const nextY = this.levelData[this.level].origin[1];
         const nextW = this.levelData[this.level].size[0];
         const nextH = this.levelData[this.level].size[1];
-        this.region = this.tilemap.pushRegion([nextX, nextY], [nextW, nextH], 16, ['bg', 'bgdecor', 'blocks'], true, true);
-        this.overlayRegion = this.tilemap.pushRegion([nextX, nextY], [nextW, nextH], 16, ['blocks', 'blockDecor'], false, true);
+        const extensions = this.levelData[this.level].extensions ?? [];
+        const mapOffset = this.getWorldExtensionOffsets(this.world);
+        const extensionPadding = { left: 0, right: 0, top: 0, bottom: 0 };
+        extensions.forEach(extension => {
+            if (!["left", "right", "top", "bottom"].includes(extension.edge) ||
+                !Number.isInteger(extension.size) || extension.size <= 0) {
+                throw new Error(`Invalid extension in level ${this.level}`);
+            }
+            extensionPadding[extension.edge] += extension.size;
+        });
+        this.extensionPadding = extensionPadding;
+        this.viewSize = { width: nextW, height: nextH };
+        this.regionBounds = {
+            left: -extensionPadding.left,
+            top: -extensionPadding.top,
+            right: nextW + extensionPadding.right,
+            bottom: nextH + extensionPadding.bottom
+        };
+        this.cameraOffset = { x: 0, y: 0 };
+        this.cameraExtensionState = { x: null, y: null };
+        this.pendingCameraExtensionState = { x: null, y: null };
+        this.cameraExtensionStateSince = { x: null, y: null };
+        this.cameraPeekingBottom = false;
+        this.pendingCameraPeekingBottom = false;
+        this.cameraPeekingBottomSince = null;
+        const mapOriginX = nextX + mapOffset.x;
+        const mapOriginY = nextY + mapOffset.y;
+        const expandedOrigin = [mapOriginX - extensionPadding.left, mapOriginY - extensionPadding.top];
+        const expandedSize = [
+            nextW + extensionPadding.left + extensionPadding.right,
+            nextH + extensionPadding.top + extensionPadding.bottom
+        ];
+        this.region = this.tilemap.pushRegion(
+            expandedOrigin,
+            expandedSize,
+            16,
+            ['bg', 'bgdecor', 'blocks'],
+            true,
+            false
+        );
+        this.baseRegion = this.tilemap.pushRegion(
+            [mapOriginX, mapOriginY],
+            [nextW, nextH],
+            16,
+            ['bg', 'bgdecor', 'blocks'],
+            false,
+            true
+        );
+        this.overlayRegion = this.tilemap.pushRegion(
+            [mapOriginX, mapOriginY],
+            [nextW, nextH],
+            16,
+            ['blocks', 'blockDecor'],
+            false,
+            true
+        );
+        const consumed = { left: 0, right: 0, top: 0, bottom: 0 };
+        this.extensionRegions = extensions.map(extension => {
+            const { edge, size } = extension;
+            let sourceOrigin;
+            let regionOrigin;
+            let regionSize;
+            let depth;
+            if (edge === "top") {
+                depth = consumed.top;
+                sourceOrigin = [mapOriginX - extensionPadding.left, mapOriginY - depth - size];
+                regionOrigin = [-extensionPadding.left, -depth - size];
+                regionSize = [nextW + extensionPadding.left + extensionPadding.right, size];
+                consumed.top += size;
+            } else if (edge === "bottom") {
+                depth = consumed.bottom;
+                sourceOrigin = [mapOriginX - extensionPadding.left, mapOriginY + nextH + depth];
+                regionOrigin = [-extensionPadding.left, nextH + depth];
+                regionSize = [nextW + extensionPadding.left + extensionPadding.right, size];
+                consumed.bottom += size;
+            } else if (edge === "left") {
+                depth = consumed.left;
+                sourceOrigin = [mapOriginX - depth - size, mapOriginY];
+                regionOrigin = [-depth - size, 0];
+                regionSize = [size, nextH];
+                consumed.left += size;
+            } else {
+                depth = consumed.right;
+                sourceOrigin = [mapOriginX + nextW + depth, mapOriginY];
+                regionOrigin = [nextW + depth, 0];
+                regionSize = [size, nextH];
+                consumed.right += size;
+            }
+            return {
+                edge,
+                size,
+                depth,
+                x: regionOrigin[0],
+                y: regionOrigin[1],
+                region: this.tilemap.pushRegion(
+                    sourceOrigin,
+                    regionSize,
+                    16,
+                    ['bg', 'bgdecor', 'blocks'],
+                    false,
+                    true
+                ),
+                overlayRegion: this.tilemap.pushRegion(
+                    sourceOrigin,
+                    regionSize,
+                    16,
+                    ['blocks', 'blockDecor'],
+                    false,
+                    true
+                )
+            };
+        });
+        this.playerStart = {
+            x: this.levelData[this.level].playerX,
+            y: this.levelData[this.level].playerY
+        };
         this.syncPlayersFromSettings();
         Object.values(this.players).forEach(player => {
-            player.x = this.levelData[this.level].playerX;
-            player.y = this.levelData[this.level].playerY;
+            player.x = this.playerStart.x;
+            player.y = this.playerStart.y;
             player.charge = this.levelData[this.level].startingCharge;
             player.charging = false;
             player.chargeCallback = ()=>{};
@@ -748,7 +1139,14 @@ export default class World {
         // create enemies based on level data
         if(this.levelData[this.level].enemies){
             this.levelData[this.level].enemies.forEach((enemyData, index) => {
-                this.entities[`enemy${index}`] = createMonsters(enemyData.type, this, this.images[enemyData.type], this.spriteData[enemyData.type], enemyData);
+                const resolvedEnemyData = { ...enemyData };
+                if (resolvedEnemyData.type === "rocktobot" && resolvedEnemyData.range === undefined) {
+                    resolvedEnemyData.range = this.detectRocktobotRange(resolvedEnemyData);
+                }
+                if (resolvedEnemyData.type === "grassgoober" && resolvedEnemyData.path === undefined) {
+                    resolvedEnemyData.path = this.detectGrassGooberPath(resolvedEnemyData);
+                }
+                this.entities[`enemy${index}`] = createMonsters(resolvedEnemyData.type, this, this.images[resolvedEnemyData.type], this.spriteData[resolvedEnemyData.type], resolvedEnemyData);
                 this.entities[`enemy${index}`].onDeath = () => {
                     delete this.entities[`enemy${index}`];
                     this.updateCollisions();
@@ -761,6 +1159,10 @@ export default class World {
                 this.entities[`battery${index}`] = new Battery(this, batteryData.x, batteryData.y, 1, 1, batteryData.amount ?? 1);
             });
         }
+        const fireflyDensity = this.levelData[this.level].lighting?.fireflyDensity ?? 0;
+        generateFireflySpawns(this, fireflyDensity).forEach((fireflyData, index) => {
+            this.entities[`firefly${index}`] = createMonsters("firefly", this, null, null, fireflyData);
+        });
         this.updateCollisions();
 
         // if a level has a miniMessage key, play the message when the player gets close to the specified coordinates
@@ -818,7 +1220,11 @@ export default class World {
             .set("fade", getEffect("fade", "#000000FF"))
             .set("rotate", getEffect("rotate", 30))
             .set("scale", getEffect("scale", 5, 5))
-            .set("pos", getEffect("pos", phone.x, phone.y))
+            .set("pos", getEffect(
+                "pos",
+                phone.x - this.cameraOffset.x,
+                phone.y - this.cameraOffset.y
+            ))
             ,
             "onEnd": async () => {
                 this.Camera.playKeyframe();
@@ -949,7 +1355,11 @@ export default class World {
     updateCollisions(){
         this.collisions = [];
         // blocks
-        this.collisions.push(...this.tilemap.getCollisionRects(this.region, "blocks"));
+        this.tilemap.getCollisionRects(this.region, "blocks").forEach(rect => {
+            rect.x -= this.extensionPadding.left;
+            rect.y -= this.extensionPadding.top;
+            this.collisions.push(rect);
+        });
         // entities
         Object.values(this.entities).forEach(entity => {
             if(entity.hitboxes) {

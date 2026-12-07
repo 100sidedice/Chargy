@@ -199,5 +199,43 @@
                 "row": 3
             }
         }
+    },
+    "spring":{
+        "name":"Spring",
+        "description":"A pad which launches chargy upward",
+        "filePath": "data/sprites/spring.png",
+        "w":16,
+        "h":16,
+        "animations": {
+            "idle": {
+                "frames":1,
+                "frameRate": 1,
+                "row": 0
+            },
+            "boing": {
+                "frames":4,
+                "frameRate": 8,
+                "row": 0
+            }
+        }
+    },
+    "tnt":{
+        "name":"tnt",
+        "description":"Solid at first. Little spark and kaboom",
+        "filePath": "data/sprites/tnt.png",
+        "w":16,
+        "h":16,
+        "animations": {
+            "idle": {
+                "frames":4,
+                "frameRate": 8,
+                "row": 0
+            },
+            "explode": {
+                "frames":8,
+                "frameRate": 8,
+                "row": 1
+            }
+        }
     }
 }

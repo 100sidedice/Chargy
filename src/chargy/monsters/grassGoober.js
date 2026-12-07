@@ -16,11 +16,19 @@ export default class GrassGoober {
         this.lastDir = 1;
         this.attackDir = 1;
         this.attackedPlayer = null;
+        this.pulseConfusedTimer = 0;
 
         
     }
     update(){
         if(this.world.levelTransition.active) return;
+        if (this.pulseConfusedTimer > 0) {
+            this.pulseConfusedTimer--;
+            if (this.pulseConfusedTimer === 16 || this.pulseConfusedTimer === 8) {
+                this.lastDir *= -1;
+            }
+            return;
+        }
         const anim = this.animations[this.currentAnimation];
         const frameRate = anim.frameRate
         this.frameTimer++;
@@ -32,8 +40,7 @@ export default class GrassGoober {
         if(this.currentAnimation === "attack" && this.frame === 0){
             this.currentAnimation = "walk";
             // Collision detected, reset player position
-            this.attackedPlayer.x = this.world.levelData[this.world.level].playerX;
-            this.attackedPlayer.y = this.world.levelData[this.world.level].playerY;
+            this.world.resetPlayer(this.attackedPlayer);
         }
         const target = this.path[this.nextPoint];
         const dx = target.x - this.x;
@@ -53,6 +60,26 @@ export default class GrassGoober {
             this.lastDir = -1;
         }
         this.collide();
+    }
+    getPulseHitbox() {
+        return {
+            x: this.x,
+            y: this.y,
+            w: this.width / 16,
+            h: this.height / 16
+        };
+    }
+    onChargePulseHit() {
+        this.pulseConfusedTimer = 24;
+        this.currentAnimation = "walk";
+        this.frame = 0;
+        this.frameTimer = 0;
+        this.attackedPlayer = null;
+        this.world.ParticleManager.spawnTextAt(this.x + this.width / 32, this.y - 0.1, "?", {
+            color: "#fff",
+            life: 700,
+            size: 0.65
+        });
     }
     draw(ctx){
         const anim = this.animations[this.currentAnimation];

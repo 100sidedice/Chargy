@@ -371,6 +371,7 @@
 
     "101":{
         "world":"spacestation",
+        "labelColor":"#FFFFFF55",
         "origin": [0, 0],
         "size": [18, 10],
         "tileSize": 16,
@@ -415,6 +416,7 @@
     },
     "102":{
         "world":"spacestation",
+        "labelColor":"#FFFFFF55",
         "origin": [19, 0],
         "size": [18, 10],
         "tileSize": 16,
@@ -467,6 +469,7 @@
     },
     "103":{
         "world":"spacestation",
+        "labelColor":"#FFFFFF55",
         "origin": [19, 0],
         "size": [18, 10],
         "tileSize": 16,
@@ -489,6 +492,7 @@
             {"x":7, "y": 3, "maxCharge": 1 ,"load":"lavaworld", "goto": 34},
             {"x":5, "y": 3, "maxCharge": 1 ,"load":"lavaworld", "goto": 35},
             {"x":3, "y": 3, "maxCharge": 1 ,"load":"lavaworld", "goto": 36},
+            {"x":1, "y": 1, "maxCharge": 1 ,"load":"spacestation", "goto": 104},
             {"x":1, "y": 6, "maxCharge": 1 ,"load":"spacestation", "goto": 102}
         ],
         "batteries":[
@@ -516,6 +520,59 @@
             {"type":"chargePanel", "x":16, "y":7, "dir": 1}
         ]
     },
+    "104":{
+        "world":"spacestation",
+        "labelColor":"#FFFFFF55",
+        "origin": [19, 0],
+        "size": [18, 10],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 7,
+        "playerY": 6,
+        "startingCharge": 0,
+        "text":"The Jungle",
+        "phones":[
+            {"x":-5, "y": 1, "maxCharge": 1 , "goto": 1},
+            {"x":3, "y": 8, "maxCharge": 1 ,"load":"jungle", "goto": 37},
+            {"x":5, "y": 8, "maxCharge": 1 ,"load":"jungle", "goto": 38},
+            {"x":7, "y": 8, "maxCharge": 1 ,"load":"jungle", "goto": 39},
+            {"x":9, "y": 8, "maxCharge": 1 ,"load":"jungle", "goto": 40},
+            {"x":11, "y": 8, "maxCharge": 1 ,"load":"jungle", "goto": 41},
+            {"x":13, "y": 8, "maxCharge": 1 ,"load":"jungle", "goto": 42},
+            {"x":13, "y": 3, "maxCharge": 1 ,"load":"jungle", "goto": 43},
+            {"x":11, "y": 3, "maxCharge": 1 ,"load":"jungle", "goto": 44},
+            {"x":9, "y": 3, "maxCharge": 1 ,"load":"jungle", "goto": 45},
+            {"x":7, "y": 3, "maxCharge": 1 ,"load":"jungle", "goto": 46},
+            {"x":5, "y": 3, "maxCharge": 1 ,"load":"jungle", "goto": 47},
+            {"x":3, "y": 3, "maxCharge": 1 ,"load":"jungle", "goto": 48},
+            {"x":1, "y": 6, "maxCharge": 1 ,"load":"spacestation", "goto": 103}
+        ],
+        "batteries":[
+            {"x":7, "y": 6}
+        ],
+        "enemies":[
+            {"type":"oneway", "x":13,"y":2,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":3,"y":7,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":5,"y":7,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":7,"y":7,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":9,"y":7,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":11,"y":7,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":13,"y":7,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":3,"y":2,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":5,"y":2,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":7,"y":2,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":9,"y":2,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":11,"y":2,"dir":"up", "allowFall": true},
+            {"type":"chargePanel", "x":16, "y":1, "dir": 1},
+            {"type":"chargePanel", "x":16, "y":2, "dir": 1},
+            {"type":"chargePanel", "x":16, "y":3, "dir": 1},
+            {"type":"chargePanel", "x":16, "y":4, "dir": 1},
+            {"type":"chargePanel", "x":16, "y":5, "dir": 1},
+            {"type":"chargePanel", "x":16, "y":6, "dir": 1},
+            {"type":"chargePanel", "x":16, "y":7, "dir": 1}
+        ]
+    },
+
     "13": {
         "world":"factory",
         "origin": [0, 0],
@@ -1263,5 +1320,149 @@
             {"type":"glass","x":4, "y":6}
         ],
         "text":"Guardians"
+   },
+   "37": {
+        "world":"jungle",
+        "cameraMode":"follow",
+        "origin": [0, 0],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 3,
+        "playerY": 2,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":12, "y": 7}
+        ],
+        "phones":[
+            {"x":11, "y": 2, "maxCharge": 1, "goto": 38, "multi":false}
+        ],
+        "enemies":[
+            {"type": "brunk", "x": 8, "y": 1, "dir": 1},
+            {"type": "grassgoober", "x": 14, "y": 9, "speed": 0.02, "path":[
+                {"x": 13.9, "y": 9},
+                {"x": 14.1, "y": 9}
+            ]}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 0.5,
+            "fireflyDensity": 0.2
+        },
+        "labelColor":"#FFFFFF55",
+        "extensions":[
+            {"edge":"top","size":3},
+            {"edge":"bottom","size":2}
+        ],
+        "text":"Welcome to The jungle"
+   },
+   
+   "38": {
+        "world":"jungle",
+        "cameraMode":"follow",
+        "origin": [42, 6],
+        "size": [9, 7],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 4,
+        "playerY": 1,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":-2, "y": -5}
+        ],
+        "phones":[
+            {"x":5, "y": 1, "maxCharge": 1, "goto": 39, "multi":true}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 0.2,
+            "fireflyDensity": 0.15
+        },
+        "labelColor":"#FFFFFF55",
+        "enemies":[
+            {"type": "spring", "x": 8, "y": 3},
+            {"type": "spring", "x": 7, "y": 5},
+            {"type": "spring", "x": 10, "y": 10}
+        ],
+        "extensions":[
+            {"edge":"top","size":6},
+            {"edge":"left","size":5},
+            {"edge":"bottom","size":6},
+            {"edge":"right","size":5}
+        ],
+        "text":"Different kinds of life"
+   },
+   "39": {
+        "world":"Jungle",
+        "labelColor":"#FFFFFF55",
+        "cameraMode":"follow",
+        "origin": [5, 20],
+        "size": [10, 8],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 4,
+        "playerY": 1,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":8, "y": 11},
+            {"x":4, "y": -4, "amount":2}
+        ],
+        "phones":[
+            {"x":13, "y": 5, "maxCharge": 1, "goto": 40, "multi":true}
+        ],
+        "enemies":[
+            {"type": "grassgoober", "x": -3, "y": 8, "speed": 0.02},
+            {"type": "grassgoober", "x": 17, "y": 9, "speed": 0.02},
+            {"type": "tnt", "x": 10, "y": 1, "speed": 0.02}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 0,
+            "fireflyDensity": 0.1
+        },
+        "extensions":[
+            {"edge":"top","size":5},
+            {"edge":"left","size":5},
+            {"edge":"bottom","size":9},
+            {"edge":"right","size":13}
+        ],
+        "text":"Beneath the canopy"
+   },
+   "40": {
+        "world":"jungle",
+        "cameraMode":"follow",
+        "origin": [20, 0],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 9,
+        "playerY": 1,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":11, "y": 7},
+            {"x":-1, "y": 1, "amount":2}
+        ],
+        "phones":[
+            {"x":9, "y": 7, "maxCharge": 1, "goto": 39, "multi":true},
+            {"x":5, "y": 10, "maxCharge": 1, "goto": 39, "multi":true}
+        ],
+        "enemies":[
+            {"type": "grassgoober", "x": 7, "y": 5, "speed": 0.02},
+            {"type": "grassgoober", "x": 12, "y": 7, "speed": 0.02},
+            {"type": "grassgoober", "x": 14, "y": 15, "speed": 0.02},
+            {"type":"tnt", "x":2, "y":3}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 0,
+            "fireflyDensity": 0.1
+        },
+        "labelColor":"#FFFFFF55",
+        "extensions":[
+            {"edge":"top","size":3},
+            {"edge":"left","size":3},
+            {"edge":"bottom","size":8}
+        ],
+        "text":"In and out"
    }
 }

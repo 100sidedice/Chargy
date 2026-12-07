@@ -42,6 +42,8 @@ export default class Player {
         this.shrink = 2/16; // shrink player hitbox to tiles for better feeling collisions
         this.buffer = 2/16;
         this.bounced = false; // whether the player has bounced on the current jump
+        this.jumpedSinceGround = false;
+        this.jumpPeakSoundPlayed = false;
         this.visible = true; // whether the player is visible (used for rocket countdown)
     }
     update(){
@@ -73,24 +75,33 @@ export default class Player {
         if (this.charge < 0) this.charge = 0;
         // simple input handling for testing
         if (this.inWire) return; // skip normal movement if in wire, since wire handles movement
+        Object.values(this.world.entities).forEach(entity => entity.prePlayerCollision?.(this));
         this.collide()
+        const bounds = this.world.regionBounds ?? {
+            left: 0,
+            top: 0,
+            right: this.world.region.width,
+            bottom: this.world.region.height
+        };
         // if outside of world bounds, reset to spawn
-        if (this.x < 0) {
-            this.x = 0;
+        if (this.x + this.vx < bounds.left) {
+            this.x = bounds.left;
             this.vx = 0;
         }
-        if (this.y < 0) {
-            this.y = 0;
+        if (this.y + this.vy < bounds.top) {
+            this.y = bounds.top;
             this.vy = 0;
         }
-        if (this.x > this.world.region.width - this.w) {
-            this.x = this.world.region.width - this.w;
+        if (this.x + this.vx > bounds.right - this.w) {
+            this.x = bounds.right - this.w;
             this.vx = 0;
         }
-        if (this.y > this.world.region.height - this.h) {
-            this.y = this.world.region.height - this.h;
+        if (this.y + this.vy > bounds.bottom - this.h) {
+            this.y = bounds.bottom - this.h;
             this.vy = 0;
             this.canJump = true;
+            this.jumpedSinceGround = false;
+            this.jumpPeakSoundPlayed = false;
         }
         this.x += this.vx;
         this.y += this.vy;
@@ -98,6 +109,8 @@ export default class Player {
         if (y < -0.1 && this.canJump) {
             this.vy = -0.15;
             this.canJump = false;
+            this.jumpedSinceGround = true;
+            this.jumpPeakSoundPlayed = false;
         }
         // if hold down, fast fall
         if (y > 0.5 || (!this.canBounce && this.canJump)) {
@@ -106,6 +119,10 @@ export default class Player {
         }
         if (!this.world.hoardMode || this.name !== "chargy") this.vy += this.gravity;
         else {this.vy += this.gravity * 0.5;this.x += this.vx/2;} // in hoard mode, makes the leader easier to control
+        if (this.jumpedSinceGround && !this.jumpPeakSoundPlayed && this.vy >= 0) {
+            if (window.soundMan) window.soundMan.play("click", this.world.hoardMode ? 0.5 : 1);
+            this.jumpPeakSoundPlayed = true;
+        }
         this.vx += x/60;
         // apply friction
         this.vx *= 0.8;
@@ -202,6 +219,8 @@ export default class Player {
                 if (bounce === 1) this.canBounce = false; // cannot bounce again until player lands fully
                 else this.canBounce = true;
                 this.canJump = true;
+                this.jumpedSinceGround = false;
+                this.jumpPeakSoundPlayed = false;
                 if(spawnParticles) this.world.ParticleManager.spawnAt(this.x+1/2, this.y+1-this.shrink-0.1, {"speed": 0.1+this.vy, "accelY": 0, "accelX": 0.7, "colors": [this.chargeColor]});
             }
             this.vx = collision.vlos.x;
@@ -230,6 +249,8 @@ export default class Player {
                 if (bounce === 1) this.canBounce = false; // cannot bounce again until player lands fully
                 else this.canBounce = true;
                 this.canJump = true;
+                this.jumpedSinceGround = false;
+                this.jumpPeakSoundPlayed = false;
                 if(spawnParticles) this.world.ParticleManager.spawnAt(this.x+1/2, this.y+1-this.shrink-0.1, {"speed": 0.1+this.vy, "accelY": 0, "accelX": 0.7, "colors": [this.chargeColor]});
             }
             this.vx = collision.vlos.x;
@@ -260,6 +281,8 @@ export default class Player {
             }
             if (!this.collidingSides.top && collision.collided.bottom) {
                 this.canJump = true; // allow jump if player is on top of another player
+                this.jumpedSinceGround = false;
+                this.jumpPeakSoundPlayed = false;
             }
             if (!this.collidingSides.right && collision.collided.left && otherPlayer.vx > 0) {
                 this.vx = otherPlayer.vx;
@@ -380,15 +403,16 @@ export default class Player {
                 }
             };
 
+            Object.values(this.world.entities).forEach(entity => {
+                if (typeof entity.getPulseHitbox !== "function" ||
+                    (typeof entity.toggleFromPulse !== "function" && typeof entity.onChargePulseHit !== "function")) return;
+                considerHit("enemy", entity, entity.getPulseHitbox());
+            });
             this.world.getCollisions().forEach(rect => {
                 if (!rect.projectilePassThrough) considerHit("terrain", null, rect);
             });
             Object.values(this.world.phones).forEach(phone => {
                 considerHit("phone", phone, { x: phone.x, y: phone.y, w: phone.w, h: phone.h });
-            });
-            Object.values(this.world.entities).forEach(entity => {
-                if (typeof entity.toggleFromPulse !== "function") return;
-                considerHit("enemy", entity, entity.getPulseHitbox());
             });
 
             if (firstHit && firstHit.distance <= speed) {
@@ -400,8 +424,18 @@ export default class Player {
                     if (phone.chargeable && phone.charge < phone.maxCharge) {
                         phone.charge = Math.min(phone.maxCharge, phone.charge + 1);
                     }
+                    if (window.soundMan) window.soundMan.play("robotShock", 0.5);
                 } else if (firstHit.type === "enemy") {
-                    firstHit.target.toggleFromPulse();
+                    firstHit.target.toggleFromPulse?.();
+                    firstHit.target.onChargePulseHit?.();
+                    const enemyName = firstHit.target.constructor?.name;
+                    if (enemyName === "RoboGoober" || enemyName === "Rocktobot") {
+                        if (window.soundMan) window.soundMan.play("robotShock", 0.5);
+                    } else if (window.soundMan) {
+                        window.soundMan.play("shockHit", 0.5);
+                    }
+                } else if (firstHit.type === "terrain" && window.soundMan) {
+                    window.soundMan.play("shockHit", 0.5);
                 }
                 this.world.ParticleManager.spawnAt(impactX, impactY, {
                     count: 12,
@@ -413,7 +447,11 @@ export default class Player {
             }
 
             pulse.x += pulse.direction * speed;
-            if (pulse.x + pulse.width < 0 || pulse.x > this.world.region.width) return false;
+            const bounds = this.world.regionBounds ?? {
+                left: 0,
+                right: this.world.region.width
+            };
+            if (pulse.x + pulse.width < bounds.left || pulse.x > bounds.right) return false;
             return true;
         });
     }

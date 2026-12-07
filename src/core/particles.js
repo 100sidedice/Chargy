@@ -72,6 +72,23 @@ export default class ParticleManager {
             });
         }
     }
+    spawnTextAt(x, y, text, opts = {}) {
+        this.particles.push({
+            x,
+            y,
+            vx: 0,
+            vy: -0.01,
+            lifetime: opts.life ?? 700,
+            age: 0,
+            color: opts.color ?? "#fff",
+            size: opts.size ?? 0.65,
+            fadeTimeStart: 0,
+            fadeTimeEnd: 200,
+            text,
+            onEnd: opts.onEnd ?? (() => {}),
+            dead: false
+        });
+    }
     
     update(dt=1/60) {
         this.particles.forEach(p => {
@@ -101,7 +118,14 @@ export default class ParticleManager {
                 ctx.globalAlpha = 1;
             }
             ctx.fillStyle = p.color;
-            ctx.fillRect(px, py, p.size, p.size);
+            if (p.text) {
+                ctx.font = `${p.size}px sans-serif`;
+                ctx.textAlign = "center";
+                ctx.textBaseline = "bottom";
+                ctx.fillText(p.text, px, py);
+            } else {
+                ctx.fillRect(px, py, p.size, p.size);
+            }
         });
         ctx.restore();
     }

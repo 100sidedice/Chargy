@@ -4,6 +4,7 @@ export default class Lava {
     constructor(world, data){
         this.world = world;
         this.data = data;
+        this.lightType = "lava";
         this.attackHitbox = {
             x: data.x,
             y: data.y+0.5,
@@ -36,8 +37,7 @@ export default class Lava {
             {x: this.attackHitbox.w, y: this.attackHitbox.h}
         )) return;
         this.cooldown = 30;
-        player.x = this.world.levelData[this.world.level].playerX;
-        player.y = this.world.levelData[this.world.level].playerY;
+        this.world.resetPlayer(player);
         player.vx = 0;
         player.vy = 0;
         player.charging = false;

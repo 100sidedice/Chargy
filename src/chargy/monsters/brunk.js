@@ -32,6 +32,21 @@ export default class Brunk {
         this.onDeath = ()=>{
         }
         this.isPlatform = false;
+        this.pulseLoweredTimer = 0;
+    }
+    getPulseHitbox() {
+        return { x: this.x, y: this.y, w: 2, h: 2 };
+    }
+    onChargePulseHit() {
+        if (this.currentAnimation === "death") return;
+        this.currentAnimation = "idle";
+        this.frame = 0;
+        this.frameTimer = 0;
+        this.attackedPlayer = null;
+        this.isPlatform = false;
+        this.hitboxes = this.hitboxes.slice(0, 1);
+        this.pulseLoweredTimer = 30;
+        this.world.updateCollisions();
     }
     update(){
         const anim = this.animations[this.currentAnimation];
@@ -48,8 +63,7 @@ export default class Brunk {
         // if attack animation is done, switch back to walk
         if(this.currentAnimation === "attack" && this.attackedPlayer && this.frame === anim.frames - 1){
             this.currentAnimation = "idle";
-            this.attackedPlayer.x = this.world.levelData[this.world.level].playerX;
-            this.attackedPlayer.y = this.world.levelData[this.world.level].playerY;
+            this.world.resetPlayer(this.attackedPlayer);
             this.attackedPlayer = null;
         }
         if(this.currentAnimation === "attack" && this.frame === anim.frames - 1 && this.isPlatform === false){
@@ -70,6 +84,10 @@ export default class Brunk {
             this.hitboxes = [];
             this.world.updateCollisions();
             this.onDeath(); // call destroy callback to remove from world
+            return;
+        }
+        if (this.pulseLoweredTimer > 0) {
+            this.pulseLoweredTimer--;
             return;
         }
         this.collide();

@@ -8,6 +8,7 @@ export default class Battery {
         this.vy = 0;
         this.world = world;
         this.amount = amount;
+        this.lightType = "battery";
         this.timer = 0;
         this.frame = 0;
         this.players = world.players; // reference to players for charging

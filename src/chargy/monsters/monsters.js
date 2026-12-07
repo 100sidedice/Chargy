@@ -11,6 +11,9 @@ import Rocket from "./rocket.js";
 import ChargePanel from "./chargePanels.js";
 import Lava from "./lava.js";
 import Glass from "./glass.js";
+import Spring from "./spring.js";
+import TNT from "./tnt.js";
+import Firefly from "./firefly.js";
 
 export default function createMonsters(type, world, img=null, spriteData=null, monsterData=null){
     switch(type){
@@ -27,6 +30,9 @@ export default function createMonsters(type, world, img=null, spriteData=null, m
         case "rocket": return new Rocket(world, img, spriteData, monsterData);
         case "rocktobot": return new Rocktobot(world, img, spriteData, monsterData);
         case "glass": return new Glass(world, monsterData);
+        case "spring": return new Spring(world, img, spriteData, monsterData);
+        case "tnt": return new TNT(world, img, spriteData, monsterData);
+        case "firefly": return new Firefly(monsterData);
         default: throw new Error(`Unknown monster type: ${type}`);
     }
 }
