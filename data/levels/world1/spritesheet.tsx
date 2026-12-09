@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.11.0" name="spritesheet" tilewidth="16" tileheight="16" tilecount="1792" columns="56">
-  <image source="spritesheet.tileset.png" width="896" height="512"/>
+<tileset version="1.10" tiledversion="1.11.0" name="spritesheet" tilewidth="16" tileheight="16" tilecount="1628" columns="37">
+  <image source="spritesheet.tileset.png" width="592" height="704"/>
   <tile id="0">
     <properties>
       <property name="source_anim" value="anim0"/>
@@ -13,977 +13,1157 @@
       <property name="source_index" type="int" value="1"/>
     </properties>
   </tile>
-  <tile id="56">
+  <tile id="37">
     <properties>
       <property name="source_anim" value="anim0_import1"/>
       <property name="source_index" type="int" value="0"/>
     </properties>
   </tile>
-  <tile id="57">
+  <tile id="38">
     <properties>
       <property name="source_anim" value="anim0_import1"/>
       <property name="source_index" type="int" value="1"/>
     </properties>
   </tile>
-  <tile id="58">
+  <tile id="39">
     <properties>
       <property name="source_anim" value="anim0_import1"/>
       <property name="source_index" type="int" value="2"/>
     </properties>
   </tile>
-  <tile id="59">
+  <tile id="40">
     <properties>
       <property name="source_anim" value="anim0_import1"/>
       <property name="source_index" type="int" value="3"/>
     </properties>
   </tile>
-  <tile id="112">
+  <tile id="74">
     <properties>
       <property name="source_anim" value="anim0_import2"/>
       <property name="source_index" type="int" value="0"/>
     </properties>
   </tile>
-  <tile id="168">
+  <tile id="75">
     <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="0"/>
-    </properties>
-  </tile>
-  <tile id="169">
-    <properties>
-      <property name="source_anim" value="anim2"/>
+      <property name="source_anim" value="anim0_import2"/>
       <property name="source_index" type="int" value="1"/>
     </properties>
   </tile>
-  <tile id="170">
+  <tile id="111">
+    <properties>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="0"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="0"/>
+      <property name="source_base47_conn" value="0000000000"/>
+    </properties>
+  </tile>
+  <tile id="112">
+    <properties>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="1"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="1"/>
+      <property name="source_base47_conn" value="1111111100"/>
+    </properties>
+  </tile>
+  <tile id="113">
     <properties>
       <property name="source_anim" value="anim2"/>
       <property name="source_index" type="int" value="2"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="2"/>
+      <property name="source_base47_conn" value="0000111100"/>
     </properties>
   </tile>
-  <tile id="171">
+  <tile id="114">
     <properties>
       <property name="source_anim" value="anim2"/>
       <property name="source_index" type="int" value="3"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="3"/>
+      <property name="source_base47_conn" value="1000110000"/>
     </properties>
   </tile>
-  <tile id="172">
+  <tile id="115">
     <properties>
       <property name="source_anim" value="anim2"/>
       <property name="source_index" type="int" value="4"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="4"/>
+      <property name="source_base47_conn" value="0100011000"/>
     </properties>
   </tile>
-  <tile id="173">
+  <tile id="116">
     <properties>
       <property name="source_anim" value="anim2"/>
       <property name="source_index" type="int" value="5"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="5"/>
+      <property name="source_base47_conn" value="0010001110"/>
     </properties>
   </tile>
-  <tile id="174">
+  <tile id="117">
     <properties>
       <property name="source_anim" value="anim2"/>
       <property name="source_index" type="int" value="6"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="6"/>
+      <property name="source_base47_conn" value="0001100100"/>
     </properties>
   </tile>
-  <tile id="175">
+  <tile id="148">
     <properties>
       <property name="source_anim" value="anim2"/>
       <property name="source_index" type="int" value="7"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="7"/>
+      <property name="source_base47_conn" value="1100111000"/>
     </properties>
   </tile>
-  <tile id="176">
+  <tile id="149">
     <properties>
       <property name="source_anim" value="anim2"/>
       <property name="source_index" type="int" value="8"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="8"/>
+      <property name="source_base47_conn" value="0110011110"/>
     </properties>
   </tile>
-  <tile id="177">
+  <tile id="150">
     <properties>
       <property name="source_anim" value="anim2"/>
       <property name="source_index" type="int" value="9"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="9"/>
+      <property name="source_base47_conn" value="0011101110"/>
     </properties>
   </tile>
-  <tile id="178">
+  <tile id="151">
     <properties>
       <property name="source_anim" value="anim2"/>
       <property name="source_index" type="int" value="10"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="10"/>
+      <property name="source_base47_conn" value="1001110100"/>
     </properties>
   </tile>
-  <tile id="179">
+  <tile id="152">
     <properties>
       <property name="source_anim" value="anim2"/>
       <property name="source_index" type="int" value="11"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="11"/>
+      <property name="source_base47_conn" value="1010111110"/>
     </properties>
   </tile>
-  <tile id="180">
+  <tile id="153">
     <properties>
       <property name="source_anim" value="anim2"/>
       <property name="source_index" type="int" value="12"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="12"/>
+      <property name="source_base47_conn" value="0101111100"/>
     </properties>
   </tile>
-  <tile id="181">
+  <tile id="154">
     <properties>
       <property name="source_anim" value="anim2"/>
       <property name="source_index" type="int" value="13"/>
-    </properties>
-  </tile>
-  <tile id="182">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="14"/>
-    </properties>
-  </tile>
-  <tile id="183">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="15"/>
-    </properties>
-  </tile>
-  <tile id="184">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="16"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="13"/>
+      <property name="source_base47_conn" value="0000100000"/>
     </properties>
   </tile>
   <tile id="185">
     <properties>
       <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="17"/>
+      <property name="source_index" type="int" value="14"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="14"/>
+      <property name="source_base47_conn" value="0000010000"/>
     </properties>
   </tile>
   <tile id="186">
     <properties>
       <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="18"/>
+      <property name="source_index" type="int" value="15"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="15"/>
+      <property name="source_base47_conn" value="0000001000"/>
     </properties>
   </tile>
   <tile id="187">
     <properties>
       <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="19"/>
+      <property name="source_index" type="int" value="16"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="16"/>
+      <property name="source_base47_conn" value="0000000100"/>
     </properties>
   </tile>
   <tile id="188">
     <properties>
       <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="20"/>
+      <property name="source_index" type="int" value="17"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="17"/>
+      <property name="source_base47_conn" value="1100111100"/>
     </properties>
   </tile>
   <tile id="189">
     <properties>
       <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="21"/>
+      <property name="source_index" type="int" value="18"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="18"/>
+      <property name="source_base47_conn" value="0110111110"/>
     </properties>
   </tile>
   <tile id="190">
     <properties>
       <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="22"/>
+      <property name="source_index" type="int" value="19"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="19"/>
+      <property name="source_base47_conn" value="0011111110"/>
     </properties>
   </tile>
   <tile id="191">
     <properties>
       <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="23"/>
-    </properties>
-  </tile>
-  <tile id="192">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="24"/>
-    </properties>
-  </tile>
-  <tile id="193">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="25"/>
-    </properties>
-  </tile>
-  <tile id="194">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="26"/>
-    </properties>
-  </tile>
-  <tile id="195">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="27"/>
-    </properties>
-  </tile>
-  <tile id="196">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="28"/>
-    </properties>
-  </tile>
-  <tile id="197">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="29"/>
-    </properties>
-  </tile>
-  <tile id="198">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="30"/>
-    </properties>
-  </tile>
-  <tile id="199">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="31"/>
-    </properties>
-  </tile>
-  <tile id="200">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="32"/>
-    </properties>
-  </tile>
-  <tile id="201">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="33"/>
-    </properties>
-  </tile>
-  <tile id="202">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="34"/>
-    </properties>
-  </tile>
-  <tile id="203">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="35"/>
-    </properties>
-  </tile>
-  <tile id="204">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="36"/>
-    </properties>
-  </tile>
-  <tile id="205">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="37"/>
-    </properties>
-  </tile>
-  <tile id="206">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="38"/>
-    </properties>
-  </tile>
-  <tile id="207">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="39"/>
-    </properties>
-  </tile>
-  <tile id="208">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="40"/>
-    </properties>
-  </tile>
-  <tile id="209">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="41"/>
-    </properties>
-  </tile>
-  <tile id="210">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="42"/>
-    </properties>
-  </tile>
-  <tile id="211">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="43"/>
-    </properties>
-  </tile>
-  <tile id="212">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="44"/>
-    </properties>
-  </tile>
-  <tile id="213">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="45"/>
-    </properties>
-  </tile>
-  <tile id="214">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="46"/>
-    </properties>
-  </tile>
-  <tile id="215">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="47"/>
-    </properties>
-  </tile>
-  <tile id="216">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="48"/>
-    </properties>
-  </tile>
-  <tile id="217">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="49"/>
-    </properties>
-  </tile>
-  <tile id="218">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="50"/>
-    </properties>
-  </tile>
-  <tile id="219">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="51"/>
-    </properties>
-  </tile>
-  <tile id="220">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="52"/>
-    </properties>
-  </tile>
-  <tile id="221">
-    <properties>
-      <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="53"/>
+      <property name="source_index" type="int" value="20"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="20"/>
+      <property name="source_base47_conn" value="1001111100"/>
     </properties>
   </tile>
   <tile id="222">
     <properties>
       <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="54"/>
+      <property name="source_index" type="int" value="21"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="21"/>
+      <property name="source_base47_conn" value="1000111100"/>
     </properties>
   </tile>
   <tile id="223">
     <properties>
       <property name="source_anim" value="anim2"/>
-      <property name="source_index" type="int" value="55"/>
+      <property name="source_index" type="int" value="22"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="22"/>
+      <property name="source_base47_conn" value="0100111100"/>
     </properties>
   </tile>
   <tile id="224">
     <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="0"/>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="23"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="23"/>
+      <property name="source_base47_conn" value="0010111110"/>
     </properties>
   </tile>
   <tile id="225">
     <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="1"/>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="24"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="24"/>
+      <property name="source_base47_conn" value="0001111100"/>
     </properties>
   </tile>
   <tile id="226">
     <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="2"/>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="25"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="25"/>
+      <property name="source_base47_conn" value="1000111000"/>
     </properties>
   </tile>
   <tile id="227">
     <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="3"/>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="26"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="26"/>
+      <property name="source_base47_conn" value="0100111000"/>
     </properties>
   </tile>
   <tile id="228">
     <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="4"/>
-    </properties>
-  </tile>
-  <tile id="229">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="5"/>
-    </properties>
-  </tile>
-  <tile id="230">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="6"/>
-    </properties>
-  </tile>
-  <tile id="231">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="7"/>
-    </properties>
-  </tile>
-  <tile id="232">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="8"/>
-    </properties>
-  </tile>
-  <tile id="233">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="9"/>
-    </properties>
-  </tile>
-  <tile id="234">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="10"/>
-    </properties>
-  </tile>
-  <tile id="235">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="11"/>
-    </properties>
-  </tile>
-  <tile id="236">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="12"/>
-    </properties>
-  </tile>
-  <tile id="237">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="13"/>
-    </properties>
-  </tile>
-  <tile id="238">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="14"/>
-    </properties>
-  </tile>
-  <tile id="239">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="15"/>
-    </properties>
-  </tile>
-  <tile id="240">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="16"/>
-    </properties>
-  </tile>
-  <tile id="241">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="17"/>
-    </properties>
-  </tile>
-  <tile id="242">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="18"/>
-    </properties>
-  </tile>
-  <tile id="243">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="19"/>
-    </properties>
-  </tile>
-  <tile id="244">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="20"/>
-    </properties>
-  </tile>
-  <tile id="245">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="21"/>
-    </properties>
-  </tile>
-  <tile id="246">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="22"/>
-    </properties>
-  </tile>
-  <tile id="247">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="23"/>
-    </properties>
-  </tile>
-  <tile id="248">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="24"/>
-    </properties>
-  </tile>
-  <tile id="249">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="25"/>
-    </properties>
-  </tile>
-  <tile id="250">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="26"/>
-    </properties>
-  </tile>
-  <tile id="251">
-    <properties>
-      <property name="source_anim" value="anim3"/>
+      <property name="source_anim" value="anim2"/>
       <property name="source_index" type="int" value="27"/>
-    </properties>
-  </tile>
-  <tile id="252">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="28"/>
-    </properties>
-  </tile>
-  <tile id="253">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="29"/>
-    </properties>
-  </tile>
-  <tile id="254">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="30"/>
-    </properties>
-  </tile>
-  <tile id="255">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="31"/>
-    </properties>
-  </tile>
-  <tile id="256">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="32"/>
-    </properties>
-  </tile>
-  <tile id="257">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="33"/>
-    </properties>
-  </tile>
-  <tile id="258">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="34"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="27"/>
+      <property name="source_base47_conn" value="0010101110"/>
     </properties>
   </tile>
   <tile id="259">
     <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="35"/>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="28"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="28"/>
+      <property name="source_base47_conn" value="0001110100"/>
     </properties>
   </tile>
   <tile id="260">
     <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="36"/>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="29"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="29"/>
+      <property name="source_base47_conn" value="1000110100"/>
     </properties>
   </tile>
   <tile id="261">
     <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="37"/>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="30"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="30"/>
+      <property name="source_base47_conn" value="0100011100"/>
     </properties>
   </tile>
   <tile id="262">
     <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="38"/>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="31"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="31"/>
+      <property name="source_base47_conn" value="0010011110"/>
     </properties>
   </tile>
   <tile id="263">
     <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="39"/>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="32"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="32"/>
+      <property name="source_base47_conn" value="0001101100"/>
     </properties>
   </tile>
   <tile id="264">
     <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="40"/>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="33"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="33"/>
+      <property name="source_base47_conn" value="0111111110"/>
     </properties>
   </tile>
   <tile id="265">
     <properties>
-      <property name="source_anim" value="anim3"/>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="34"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="34"/>
+      <property name="source_base47_conn" value="1011111110"/>
+    </properties>
+  </tile>
+  <tile id="296">
+    <properties>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="35"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="35"/>
+      <property name="source_base47_conn" value="1101111100"/>
+    </properties>
+  </tile>
+  <tile id="297">
+    <properties>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="36"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="36"/>
+      <property name="source_base47_conn" value="1110111110"/>
+    </properties>
+  </tile>
+  <tile id="298">
+    <properties>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="37"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="37"/>
+      <property name="source_base47_conn" value="0000011100"/>
+    </properties>
+  </tile>
+  <tile id="299">
+    <properties>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="38"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="38"/>
+      <property name="source_base47_conn" value="0000101100"/>
+    </properties>
+  </tile>
+  <tile id="300">
+    <properties>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="39"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="39"/>
+      <property name="source_base47_conn" value="0000110100"/>
+    </properties>
+  </tile>
+  <tile id="301">
+    <properties>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="40"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="40"/>
+      <property name="source_base47_conn" value="0000111000"/>
+    </properties>
+  </tile>
+  <tile id="302">
+    <properties>
+      <property name="source_anim" value="anim2"/>
       <property name="source_index" type="int" value="41"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="41"/>
+      <property name="source_base47_conn" value="0000110000"/>
     </properties>
   </tile>
-  <tile id="266">
+  <tile id="335">
     <properties>
-      <property name="source_anim" value="anim3"/>
+      <property name="source_anim" value="anim2"/>
       <property name="source_index" type="int" value="42"/>
-    </properties>
-  </tile>
-  <tile id="267">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="43"/>
-    </properties>
-  </tile>
-  <tile id="268">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="44"/>
-    </properties>
-  </tile>
-  <tile id="269">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="45"/>
-    </properties>
-  </tile>
-  <tile id="270">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="46"/>
-    </properties>
-  </tile>
-  <tile id="271">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="47"/>
-    </properties>
-  </tile>
-  <tile id="272">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="48"/>
-    </properties>
-  </tile>
-  <tile id="273">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="49"/>
-    </properties>
-  </tile>
-  <tile id="274">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="50"/>
-    </properties>
-  </tile>
-  <tile id="275">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="51"/>
-    </properties>
-  </tile>
-  <tile id="276">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="52"/>
-    </properties>
-  </tile>
-  <tile id="277">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="53"/>
-    </properties>
-  </tile>
-  <tile id="278">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="54"/>
-    </properties>
-  </tile>
-  <tile id="279">
-    <properties>
-      <property name="source_anim" value="anim3"/>
-      <property name="source_index" type="int" value="55"/>
-    </properties>
-  </tile>
-  <tile id="280">
-    <properties>
-      <property name="source_anim" value="battery"/>
-      <property name="source_index" type="int" value="0"/>
-    </properties>
-  </tile>
-  <tile id="281">
-    <properties>
-      <property name="source_anim" value="battery"/>
-      <property name="source_index" type="int" value="1"/>
-    </properties>
-  </tile>
-  <tile id="282">
-    <properties>
-      <property name="source_anim" value="battery"/>
-      <property name="source_index" type="int" value="2"/>
-    </properties>
-  </tile>
-  <tile id="283">
-    <properties>
-      <property name="source_anim" value="battery"/>
-      <property name="source_index" type="int" value="3"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="44"/>
+      <property name="source_base47_conn" value="0000011000"/>
     </properties>
   </tile>
   <tile id="336">
     <properties>
-      <property name="source_anim" value="bgblock1"/>
-      <property name="source_index" type="int" value="0"/>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="43"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="45"/>
+      <property name="source_base47_conn" value="0000001100"/>
     </properties>
   </tile>
   <tile id="337">
     <properties>
-      <property name="source_anim" value="bgblock1"/>
-      <property name="source_index" type="int" value="1"/>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="44"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="46"/>
+      <property name="source_base47_conn" value="0000100100"/>
     </properties>
   </tile>
   <tile id="338">
     <properties>
-      <property name="source_anim" value="bgblock1"/>
-      <property name="source_index" type="int" value="2"/>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="45"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="47"/>
+      <property name="source_base47_conn" value="0000101000"/>
     </properties>
   </tile>
   <tile id="339">
     <properties>
-      <property name="source_anim" value="bgblock1"/>
-      <property name="source_index" type="int" value="3"/>
+      <property name="source_anim" value="anim2"/>
+      <property name="source_index" type="int" value="46"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="48"/>
+      <property name="source_base47_conn" value="0000010100"/>
     </properties>
   </tile>
-  <tile id="340">
+  <tile id="370">
     <properties>
-      <property name="source_anim" value="bgblock1"/>
-      <property name="source_index" type="int" value="4"/>
-    </properties>
-  </tile>
-  <tile id="341">
-    <properties>
-      <property name="source_anim" value="bgblock1"/>
-      <property name="source_index" type="int" value="5"/>
-    </properties>
-  </tile>
-  <tile id="342">
-    <properties>
-      <property name="source_anim" value="bgblock1"/>
-      <property name="source_index" type="int" value="6"/>
-    </properties>
-  </tile>
-  <tile id="343">
-    <properties>
-      <property name="source_anim" value="bgblock1"/>
-      <property name="source_index" type="int" value="7"/>
-    </properties>
-  </tile>
-  <tile id="344">
-    <properties>
-      <property name="source_anim" value="bgblock1"/>
-      <property name="source_index" type="int" value="8"/>
-    </properties>
-  </tile>
-  <tile id="392">
-    <properties>
-      <property name="source_anim" value="block1"/>
+      <property name="source_anim" value="anim3"/>
       <property name="source_index" type="int" value="0"/>
       <property name="source_base47" type="bool" value="true"/>
       <property name="source_base47_slot" type="int" value="0"/>
       <property name="source_base47_conn" value="0000000000"/>
     </properties>
   </tile>
-  <tile id="393">
+  <tile id="371">
     <properties>
-      <property name="source_anim" value="block1"/>
+      <property name="source_anim" value="anim3"/>
       <property name="source_index" type="int" value="1"/>
       <property name="source_base47" type="bool" value="true"/>
       <property name="source_base47_slot" type="int" value="1"/>
-      <property name="source_base47_conn" value="1000110000"/>
+      <property name="source_base47_conn" value="1111111100"/>
     </properties>
   </tile>
-  <tile id="394">
+  <tile id="372">
     <properties>
-      <property name="source_anim" value="block1"/>
+      <property name="source_anim" value="anim3"/>
       <property name="source_index" type="int" value="2"/>
       <property name="source_base47" type="bool" value="true"/>
       <property name="source_base47_slot" type="int" value="2"/>
-      <property name="source_base47_conn" value="1000110100"/>
+      <property name="source_base47_conn" value="0000111100"/>
     </properties>
   </tile>
-  <tile id="395">
+  <tile id="373">
     <properties>
-      <property name="source_anim" value="block1"/>
+      <property name="source_anim" value="anim3"/>
       <property name="source_index" type="int" value="3"/>
       <property name="source_base47" type="bool" value="true"/>
       <property name="source_base47_slot" type="int" value="3"/>
-      <property name="source_base47_conn" value="1000111000"/>
+      <property name="source_base47_conn" value="1000110000"/>
     </properties>
   </tile>
-  <tile id="396">
+  <tile id="374">
     <properties>
-      <property name="source_anim" value="block1"/>
+      <property name="source_anim" value="anim3"/>
       <property name="source_index" type="int" value="4"/>
       <property name="source_base47" type="bool" value="true"/>
       <property name="source_base47_slot" type="int" value="4"/>
-      <property name="source_base47_conn" value="1000111100"/>
+      <property name="source_base47_conn" value="0100011000"/>
     </properties>
   </tile>
-  <tile id="397">
+  <tile id="375">
     <properties>
-      <property name="source_anim" value="block1"/>
+      <property name="source_anim" value="anim3"/>
       <property name="source_index" type="int" value="5"/>
       <property name="source_base47" type="bool" value="true"/>
       <property name="source_base47_slot" type="int" value="5"/>
-      <property name="source_base47_conn" value="1001110100"/>
+      <property name="source_base47_conn" value="0010001110"/>
     </properties>
   </tile>
-  <tile id="398">
+  <tile id="376">
     <properties>
-      <property name="source_anim" value="block1"/>
+      <property name="source_anim" value="anim3"/>
       <property name="source_index" type="int" value="6"/>
       <property name="source_base47" type="bool" value="true"/>
       <property name="source_base47_slot" type="int" value="6"/>
-      <property name="source_base47_conn" value="1001111100"/>
+      <property name="source_base47_conn" value="0001100100"/>
+    </properties>
+  </tile>
+  <tile id="407">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="7"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="7"/>
+      <property name="source_base47_conn" value="1100111000"/>
+    </properties>
+  </tile>
+  <tile id="408">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="8"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="8"/>
+      <property name="source_base47_conn" value="0110011110"/>
+    </properties>
+  </tile>
+  <tile id="409">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="9"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="9"/>
+      <property name="source_base47_conn" value="0011101110"/>
+    </properties>
+  </tile>
+  <tile id="410">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="10"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="10"/>
+      <property name="source_base47_conn" value="1001110100"/>
+    </properties>
+  </tile>
+  <tile id="411">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="11"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="11"/>
+      <property name="source_base47_conn" value="1010111110"/>
+    </properties>
+  </tile>
+  <tile id="412">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="12"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="12"/>
+      <property name="source_base47_conn" value="0101111100"/>
+    </properties>
+  </tile>
+  <tile id="413">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="13"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="13"/>
+      <property name="source_base47_conn" value="0000100000"/>
+    </properties>
+  </tile>
+  <tile id="444">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="14"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="14"/>
+      <property name="source_base47_conn" value="0000010000"/>
+    </properties>
+  </tile>
+  <tile id="445">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="15"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="15"/>
+      <property name="source_base47_conn" value="0000001000"/>
+    </properties>
+  </tile>
+  <tile id="446">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="16"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="16"/>
+      <property name="source_base47_conn" value="0000000100"/>
+    </properties>
+  </tile>
+  <tile id="447">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="17"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="17"/>
+      <property name="source_base47_conn" value="1100111100"/>
     </properties>
   </tile>
   <tile id="448">
     <properties>
-      <property name="source_anim" value="block1"/>
-      <property name="source_index" type="int" value="7"/>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="18"/>
       <property name="source_base47" type="bool" value="true"/>
-      <property name="source_base47_slot" type="int" value="7"/>
-      <property name="source_base47_conn" value="1010111110"/>
+      <property name="source_base47_slot" type="int" value="18"/>
+      <property name="source_base47_conn" value="0110111110"/>
     </properties>
   </tile>
   <tile id="449">
     <properties>
-      <property name="source_anim" value="block1"/>
-      <property name="source_index" type="int" value="8"/>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="19"/>
       <property name="source_base47" type="bool" value="true"/>
-      <property name="source_base47_slot" type="int" value="8"/>
-      <property name="source_base47_conn" value="1011111110"/>
+      <property name="source_base47_slot" type="int" value="19"/>
+      <property name="source_base47_conn" value="0011111110"/>
     </properties>
   </tile>
   <tile id="450">
     <properties>
-      <property name="source_anim" value="block1"/>
-      <property name="source_index" type="int" value="9"/>
-      <property name="source_base47" type="bool" value="true"/>
-      <property name="source_base47_slot" type="int" value="9"/>
-      <property name="source_base47_conn" value="1100111000"/>
-    </properties>
-  </tile>
-  <tile id="451">
-    <properties>
-      <property name="source_anim" value="block1"/>
-      <property name="source_index" type="int" value="10"/>
-      <property name="source_base47" type="bool" value="true"/>
-      <property name="source_base47_slot" type="int" value="10"/>
-      <property name="source_base47_conn" value="1100111100"/>
-    </properties>
-  </tile>
-  <tile id="452">
-    <properties>
-      <property name="source_anim" value="block1"/>
-      <property name="source_index" type="int" value="11"/>
-      <property name="source_base47" type="bool" value="true"/>
-      <property name="source_base47_slot" type="int" value="11"/>
-      <property name="source_base47_conn" value="1101111100"/>
-    </properties>
-  </tile>
-  <tile id="453">
-    <properties>
-      <property name="source_anim" value="block1"/>
-      <property name="source_index" type="int" value="12"/>
-      <property name="source_base47" type="bool" value="true"/>
-      <property name="source_base47_slot" type="int" value="12"/>
-      <property name="source_base47_conn" value="1110111110"/>
-    </properties>
-  </tile>
-  <tile id="454">
-    <properties>
-      <property name="source_anim" value="block1"/>
-      <property name="source_index" type="int" value="13"/>
-      <property name="source_base47" type="bool" value="true"/>
-      <property name="source_base47_slot" type="int" value="13"/>
-      <property name="source_base47_conn" value="1111111100"/>
-    </properties>
-  </tile>
-  <tile id="504">
-    <properties>
-      <property name="source_anim" value="block1"/>
-      <property name="source_index" type="int" value="14"/>
-      <property name="source_base47" type="bool" value="true"/>
-      <property name="source_base47_slot" type="int" value="14"/>
-      <property name="source_base47_conn" value="0000111100"/>
-    </properties>
-  </tile>
-  <tile id="505">
-    <properties>
-      <property name="source_anim" value="block1"/>
-      <property name="source_index" type="int" value="15"/>
-      <property name="source_base47" type="bool" value="true"/>
-      <property name="source_base47_slot" type="int" value="15"/>
-      <property name="source_base47_conn" value="0100011000"/>
-    </properties>
-  </tile>
-  <tile id="506">
-    <properties>
-      <property name="source_anim" value="block1"/>
-      <property name="source_index" type="int" value="16"/>
-      <property name="source_base47" type="bool" value="true"/>
-      <property name="source_base47_slot" type="int" value="16"/>
-      <property name="source_base47_conn" value="0010001110"/>
-    </properties>
-  </tile>
-  <tile id="507">
-    <properties>
-      <property name="source_anim" value="block1"/>
-      <property name="source_index" type="int" value="17"/>
-      <property name="source_base47" type="bool" value="true"/>
-      <property name="source_base47_slot" type="int" value="17"/>
-      <property name="source_base47_conn" value="0001100100"/>
-    </properties>
-  </tile>
-  <tile id="508">
-    <properties>
-      <property name="source_anim" value="block1"/>
-      <property name="source_index" type="int" value="18"/>
-      <property name="source_base47" type="bool" value="true"/>
-      <property name="source_base47_slot" type="int" value="18"/>
-      <property name="source_base47_conn" value="0110011110"/>
-    </properties>
-  </tile>
-  <tile id="509">
-    <properties>
-      <property name="source_anim" value="block1"/>
-      <property name="source_index" type="int" value="19"/>
-      <property name="source_base47" type="bool" value="true"/>
-      <property name="source_base47_slot" type="int" value="19"/>
-      <property name="source_base47_conn" value="0011101110"/>
-    </properties>
-  </tile>
-  <tile id="510">
-    <properties>
-      <property name="source_anim" value="block1"/>
+      <property name="source_anim" value="anim3"/>
       <property name="source_index" type="int" value="20"/>
       <property name="source_base47" type="bool" value="true"/>
       <property name="source_base47_slot" type="int" value="20"/>
-      <property name="source_base47_conn" value="0101111100"/>
+      <property name="source_base47_conn" value="1001111100"/>
+    </properties>
+  </tile>
+  <tile id="481">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="21"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="21"/>
+      <property name="source_base47_conn" value="1000111100"/>
+    </properties>
+  </tile>
+  <tile id="482">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="22"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="22"/>
+      <property name="source_base47_conn" value="0100111100"/>
+    </properties>
+  </tile>
+  <tile id="483">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="23"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="23"/>
+      <property name="source_base47_conn" value="0010111110"/>
+    </properties>
+  </tile>
+  <tile id="484">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="24"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="24"/>
+      <property name="source_base47_conn" value="0001111100"/>
+    </properties>
+  </tile>
+  <tile id="485">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="25"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="25"/>
+      <property name="source_base47_conn" value="1000111000"/>
+    </properties>
+  </tile>
+  <tile id="486">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="26"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="26"/>
+      <property name="source_base47_conn" value="0100111000"/>
+    </properties>
+  </tile>
+  <tile id="487">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="27"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="27"/>
+      <property name="source_base47_conn" value="0010101110"/>
+    </properties>
+  </tile>
+  <tile id="518">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="28"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="28"/>
+      <property name="source_base47_conn" value="0001110100"/>
+    </properties>
+  </tile>
+  <tile id="519">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="29"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="29"/>
+      <property name="source_base47_conn" value="1000110100"/>
+    </properties>
+  </tile>
+  <tile id="520">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="30"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="30"/>
+      <property name="source_base47_conn" value="0100011100"/>
+    </properties>
+  </tile>
+  <tile id="521">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="31"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="31"/>
+      <property name="source_base47_conn" value="0010011110"/>
+    </properties>
+  </tile>
+  <tile id="522">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="32"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="32"/>
+      <property name="source_base47_conn" value="0001101100"/>
+    </properties>
+  </tile>
+  <tile id="523">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="33"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="33"/>
+      <property name="source_base47_conn" value="0111111110"/>
+    </properties>
+  </tile>
+  <tile id="524">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="34"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="34"/>
+      <property name="source_base47_conn" value="1011111110"/>
+    </properties>
+  </tile>
+  <tile id="555">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="35"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="35"/>
+      <property name="source_base47_conn" value="1101111100"/>
+    </properties>
+  </tile>
+  <tile id="556">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="36"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="36"/>
+      <property name="source_base47_conn" value="1110111110"/>
+    </properties>
+  </tile>
+  <tile id="557">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="37"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="37"/>
+      <property name="source_base47_conn" value="0000011100"/>
+    </properties>
+  </tile>
+  <tile id="558">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="38"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="38"/>
+      <property name="source_base47_conn" value="0000101100"/>
+    </properties>
+  </tile>
+  <tile id="559">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="39"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="39"/>
+      <property name="source_base47_conn" value="0000110100"/>
     </properties>
   </tile>
   <tile id="560">
     <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="40"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="40"/>
+      <property name="source_base47_conn" value="0000111000"/>
+    </properties>
+  </tile>
+  <tile id="561">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="41"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="41"/>
+      <property name="source_base47_conn" value="0000110000"/>
+    </properties>
+  </tile>
+  <tile id="594">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="42"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="44"/>
+      <property name="source_base47_conn" value="0000011000"/>
+    </properties>
+  </tile>
+  <tile id="595">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="43"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="45"/>
+      <property name="source_base47_conn" value="0000001100"/>
+    </properties>
+  </tile>
+  <tile id="596">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="44"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="46"/>
+      <property name="source_base47_conn" value="0000100100"/>
+    </properties>
+  </tile>
+  <tile id="597">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="45"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="47"/>
+      <property name="source_base47_conn" value="0000101000"/>
+    </properties>
+  </tile>
+  <tile id="598">
+    <properties>
+      <property name="source_anim" value="anim3"/>
+      <property name="source_index" type="int" value="46"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="48"/>
+      <property name="source_base47_conn" value="0000010100"/>
+    </properties>
+  </tile>
+  <tile id="629">
+    <properties>
+      <property name="source_anim" value="battery"/>
+      <property name="source_index" type="int" value="0"/>
+    </properties>
+  </tile>
+  <tile id="630">
+    <properties>
+      <property name="source_anim" value="battery"/>
+      <property name="source_index" type="int" value="1"/>
+    </properties>
+  </tile>
+  <tile id="631">
+    <properties>
+      <property name="source_anim" value="battery"/>
+      <property name="source_index" type="int" value="2"/>
+    </properties>
+  </tile>
+  <tile id="632">
+    <properties>
+      <property name="source_anim" value="battery"/>
+      <property name="source_index" type="int" value="3"/>
+    </properties>
+  </tile>
+  <tile id="666">
+    <properties>
+      <property name="source_anim" value="bgblock1"/>
+      <property name="source_index" type="int" value="0"/>
+    </properties>
+  </tile>
+  <tile id="667">
+    <properties>
+      <property name="source_anim" value="bgblock1"/>
+      <property name="source_index" type="int" value="1"/>
+    </properties>
+  </tile>
+  <tile id="668">
+    <properties>
+      <property name="source_anim" value="bgblock1"/>
+      <property name="source_index" type="int" value="2"/>
+    </properties>
+  </tile>
+  <tile id="669">
+    <properties>
+      <property name="source_anim" value="bgblock1"/>
+      <property name="source_index" type="int" value="3"/>
+    </properties>
+  </tile>
+  <tile id="670">
+    <properties>
+      <property name="source_anim" value="bgblock1"/>
+      <property name="source_index" type="int" value="4"/>
+    </properties>
+  </tile>
+  <tile id="671">
+    <properties>
+      <property name="source_anim" value="bgblock1"/>
+      <property name="source_index" type="int" value="5"/>
+    </properties>
+  </tile>
+  <tile id="672">
+    <properties>
+      <property name="source_anim" value="bgblock1"/>
+      <property name="source_index" type="int" value="6"/>
+    </properties>
+  </tile>
+  <tile id="673">
+    <properties>
+      <property name="source_anim" value="bgblock1"/>
+      <property name="source_index" type="int" value="7"/>
+    </properties>
+  </tile>
+  <tile id="674">
+    <properties>
+      <property name="source_anim" value="bgblock1"/>
+      <property name="source_index" type="int" value="8"/>
+    </properties>
+  </tile>
+  <tile id="703">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="0"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="0"/>
+      <property name="source_base47_conn" value="0000000000"/>
+    </properties>
+  </tile>
+  <tile id="704">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="1"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="1"/>
+      <property name="source_base47_conn" value="1000110000"/>
+    </properties>
+  </tile>
+  <tile id="705">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="2"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="2"/>
+      <property name="source_base47_conn" value="1000110100"/>
+    </properties>
+  </tile>
+  <tile id="706">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="3"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="3"/>
+      <property name="source_base47_conn" value="1000111000"/>
+    </properties>
+  </tile>
+  <tile id="707">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="4"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="4"/>
+      <property name="source_base47_conn" value="1000111100"/>
+    </properties>
+  </tile>
+  <tile id="708">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="5"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="5"/>
+      <property name="source_base47_conn" value="1001110100"/>
+    </properties>
+  </tile>
+  <tile id="709">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="6"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="6"/>
+      <property name="source_base47_conn" value="1001111100"/>
+    </properties>
+  </tile>
+  <tile id="740">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="7"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="7"/>
+      <property name="source_base47_conn" value="1010111110"/>
+    </properties>
+  </tile>
+  <tile id="741">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="8"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="8"/>
+      <property name="source_base47_conn" value="1011111110"/>
+    </properties>
+  </tile>
+  <tile id="742">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="9"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="9"/>
+      <property name="source_base47_conn" value="1100111000"/>
+    </properties>
+  </tile>
+  <tile id="743">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="10"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="10"/>
+      <property name="source_base47_conn" value="1100111100"/>
+    </properties>
+  </tile>
+  <tile id="744">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="11"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="11"/>
+      <property name="source_base47_conn" value="1101111100"/>
+    </properties>
+  </tile>
+  <tile id="745">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="12"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="12"/>
+      <property name="source_base47_conn" value="1110111110"/>
+    </properties>
+  </tile>
+  <tile id="746">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="13"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="13"/>
+      <property name="source_base47_conn" value="1111111100"/>
+    </properties>
+  </tile>
+  <tile id="777">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="14"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="14"/>
+      <property name="source_base47_conn" value="0000111100"/>
+    </properties>
+  </tile>
+  <tile id="778">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="15"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="15"/>
+      <property name="source_base47_conn" value="0100011000"/>
+    </properties>
+  </tile>
+  <tile id="779">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="16"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="16"/>
+      <property name="source_base47_conn" value="0010001110"/>
+    </properties>
+  </tile>
+  <tile id="780">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="17"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="17"/>
+      <property name="source_base47_conn" value="0001100100"/>
+    </properties>
+  </tile>
+  <tile id="781">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="18"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="18"/>
+      <property name="source_base47_conn" value="0110011110"/>
+    </properties>
+  </tile>
+  <tile id="782">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="19"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="19"/>
+      <property name="source_base47_conn" value="0011101110"/>
+    </properties>
+  </tile>
+  <tile id="783">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="20"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="20"/>
+      <property name="source_base47_conn" value="0101111100"/>
+    </properties>
+  </tile>
+  <tile id="814">
+    <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="21"/>
       <property name="source_base47" type="bool" value="true"/>
@@ -991,7 +1171,7 @@
       <property name="source_base47_conn" value="0000100000"/>
     </properties>
   </tile>
-  <tile id="561">
+  <tile id="815">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="22"/>
@@ -1000,7 +1180,7 @@
       <property name="source_base47_conn" value="0000010000"/>
     </properties>
   </tile>
-  <tile id="562">
+  <tile id="816">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="23"/>
@@ -1009,7 +1189,7 @@
       <property name="source_base47_conn" value="0000001000"/>
     </properties>
   </tile>
-  <tile id="563">
+  <tile id="817">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="24"/>
@@ -1018,7 +1198,7 @@
       <property name="source_base47_conn" value="0000000100"/>
     </properties>
   </tile>
-  <tile id="564">
+  <tile id="818">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="25"/>
@@ -1027,7 +1207,7 @@
       <property name="source_base47_conn" value="0110111110"/>
     </properties>
   </tile>
-  <tile id="565">
+  <tile id="819">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="26"/>
@@ -1036,7 +1216,7 @@
       <property name="source_base47_conn" value="0011111110"/>
     </properties>
   </tile>
-  <tile id="566">
+  <tile id="820">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="27"/>
@@ -1045,7 +1225,7 @@
       <property name="source_base47_conn" value="0100111100"/>
     </properties>
   </tile>
-  <tile id="616">
+  <tile id="851">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="28"/>
@@ -1054,7 +1234,7 @@
       <property name="source_base47_conn" value="0010111110"/>
     </properties>
   </tile>
-  <tile id="617">
+  <tile id="852">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="29"/>
@@ -1063,7 +1243,7 @@
       <property name="source_base47_conn" value="0001111100"/>
     </properties>
   </tile>
-  <tile id="618">
+  <tile id="853">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="30"/>
@@ -1072,7 +1252,7 @@
       <property name="source_base47_conn" value="0100111000"/>
     </properties>
   </tile>
-  <tile id="619">
+  <tile id="854">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="31"/>
@@ -1081,7 +1261,7 @@
       <property name="source_base47_conn" value="0010101110"/>
     </properties>
   </tile>
-  <tile id="620">
+  <tile id="855">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="32"/>
@@ -1090,7 +1270,7 @@
       <property name="source_base47_conn" value="0001110100"/>
     </properties>
   </tile>
-  <tile id="621">
+  <tile id="856">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="33"/>
@@ -1099,7 +1279,7 @@
       <property name="source_base47_conn" value="0100011100"/>
     </properties>
   </tile>
-  <tile id="622">
+  <tile id="857">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="34"/>
@@ -1108,7 +1288,7 @@
       <property name="source_base47_conn" value="0010011110"/>
     </properties>
   </tile>
-  <tile id="672">
+  <tile id="888">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="35"/>
@@ -1117,7 +1297,7 @@
       <property name="source_base47_conn" value="0001101100"/>
     </properties>
   </tile>
-  <tile id="673">
+  <tile id="889">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="36"/>
@@ -1126,7 +1306,7 @@
       <property name="source_base47_conn" value="0111111110"/>
     </properties>
   </tile>
-  <tile id="674">
+  <tile id="890">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="37"/>
@@ -1135,7 +1315,7 @@
       <property name="source_base47_conn" value="0000011100"/>
     </properties>
   </tile>
-  <tile id="675">
+  <tile id="891">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="38"/>
@@ -1144,7 +1324,7 @@
       <property name="source_base47_conn" value="0000101100"/>
     </properties>
   </tile>
-  <tile id="676">
+  <tile id="892">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="39"/>
@@ -1153,7 +1333,7 @@
       <property name="source_base47_conn" value="0000110100"/>
     </properties>
   </tile>
-  <tile id="677">
+  <tile id="893">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="40"/>
@@ -1162,7 +1342,7 @@
       <property name="source_base47_conn" value="0000111000"/>
     </properties>
   </tile>
-  <tile id="678">
+  <tile id="894">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="41"/>
@@ -1171,7 +1351,7 @@
       <property name="source_base47_conn" value="0000110000"/>
     </properties>
   </tile>
-  <tile id="730">
+  <tile id="927">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="42"/>
@@ -1180,7 +1360,7 @@
       <property name="source_base47_conn" value="0000011000"/>
     </properties>
   </tile>
-  <tile id="731">
+  <tile id="928">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="43"/>
@@ -1189,7 +1369,7 @@
       <property name="source_base47_conn" value="0000001100"/>
     </properties>
   </tile>
-  <tile id="732">
+  <tile id="929">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="44"/>
@@ -1198,7 +1378,7 @@
       <property name="source_base47_conn" value="0000100100"/>
     </properties>
   </tile>
-  <tile id="733">
+  <tile id="930">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="45"/>
@@ -1207,7 +1387,7 @@
       <property name="source_base47_conn" value="0000101000"/>
     </properties>
   </tile>
-  <tile id="734">
+  <tile id="931">
     <properties>
       <property name="source_anim" value="block1"/>
       <property name="source_index" type="int" value="46"/>
@@ -1216,19 +1396,19 @@
       <property name="source_base47_conn" value="0000010100"/>
     </properties>
   </tile>
-  <tile id="784">
+  <tile id="962">
     <properties>
       <property name="source_anim" value="chargy"/>
       <property name="source_index" type="int" value="0"/>
     </properties>
   </tile>
-  <tile id="785">
+  <tile id="963">
     <properties>
       <property name="source_anim" value="chargy"/>
       <property name="source_index" type="int" value="1"/>
     </properties>
   </tile>
-  <tile id="840">
+  <tile id="999">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="0"/>
@@ -1237,7 +1417,7 @@
       <property name="source_base47_conn" value="0000000000"/>
     </properties>
   </tile>
-  <tile id="841">
+  <tile id="1000">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="1"/>
@@ -1246,7 +1426,7 @@
       <property name="source_base47_conn" value="1000110000"/>
     </properties>
   </tile>
-  <tile id="842">
+  <tile id="1001">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="2"/>
@@ -1255,7 +1435,7 @@
       <property name="source_base47_conn" value="1000110100"/>
     </properties>
   </tile>
-  <tile id="843">
+  <tile id="1002">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="3"/>
@@ -1264,7 +1444,7 @@
       <property name="source_base47_conn" value="1000111000"/>
     </properties>
   </tile>
-  <tile id="844">
+  <tile id="1003">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="4"/>
@@ -1273,7 +1453,7 @@
       <property name="source_base47_conn" value="1000111100"/>
     </properties>
   </tile>
-  <tile id="845">
+  <tile id="1004">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="5"/>
@@ -1282,7 +1462,7 @@
       <property name="source_base47_conn" value="1001110100"/>
     </properties>
   </tile>
-  <tile id="846">
+  <tile id="1005">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="6"/>
@@ -1291,7 +1471,7 @@
       <property name="source_base47_conn" value="1001111100"/>
     </properties>
   </tile>
-  <tile id="896">
+  <tile id="1036">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="7"/>
@@ -1300,7 +1480,7 @@
       <property name="source_base47_conn" value="1010111110"/>
     </properties>
   </tile>
-  <tile id="897">
+  <tile id="1037">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="8"/>
@@ -1309,7 +1489,7 @@
       <property name="source_base47_conn" value="1011111110"/>
     </properties>
   </tile>
-  <tile id="898">
+  <tile id="1038">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="9"/>
@@ -1318,7 +1498,7 @@
       <property name="source_base47_conn" value="1100111000"/>
     </properties>
   </tile>
-  <tile id="899">
+  <tile id="1039">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="10"/>
@@ -1327,7 +1507,7 @@
       <property name="source_base47_conn" value="1100111100"/>
     </properties>
   </tile>
-  <tile id="900">
+  <tile id="1040">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="11"/>
@@ -1336,7 +1516,7 @@
       <property name="source_base47_conn" value="1101111100"/>
     </properties>
   </tile>
-  <tile id="901">
+  <tile id="1041">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="12"/>
@@ -1345,7 +1525,7 @@
       <property name="source_base47_conn" value="1110111110"/>
     </properties>
   </tile>
-  <tile id="902">
+  <tile id="1042">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="13"/>
@@ -1354,7 +1534,7 @@
       <property name="source_base47_conn" value="1111111100"/>
     </properties>
   </tile>
-  <tile id="952">
+  <tile id="1073">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="14"/>
@@ -1363,7 +1543,7 @@
       <property name="source_base47_conn" value="0000111100"/>
     </properties>
   </tile>
-  <tile id="953">
+  <tile id="1074">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="15"/>
@@ -1372,7 +1552,7 @@
       <property name="source_base47_conn" value="0100011000"/>
     </properties>
   </tile>
-  <tile id="954">
+  <tile id="1075">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="16"/>
@@ -1381,7 +1561,7 @@
       <property name="source_base47_conn" value="0010001110"/>
     </properties>
   </tile>
-  <tile id="955">
+  <tile id="1076">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="17"/>
@@ -1390,7 +1570,7 @@
       <property name="source_base47_conn" value="0001100100"/>
     </properties>
   </tile>
-  <tile id="956">
+  <tile id="1077">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="18"/>
@@ -1399,7 +1579,7 @@
       <property name="source_base47_conn" value="0110011110"/>
     </properties>
   </tile>
-  <tile id="957">
+  <tile id="1078">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="19"/>
@@ -1408,7 +1588,7 @@
       <property name="source_base47_conn" value="0011101110"/>
     </properties>
   </tile>
-  <tile id="958">
+  <tile id="1079">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="20"/>
@@ -1417,7 +1597,7 @@
       <property name="source_base47_conn" value="0101111100"/>
     </properties>
   </tile>
-  <tile id="1008">
+  <tile id="1110">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="21"/>
@@ -1426,7 +1606,7 @@
       <property name="source_base47_conn" value="0000100000"/>
     </properties>
   </tile>
-  <tile id="1009">
+  <tile id="1111">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="22"/>
@@ -1435,7 +1615,7 @@
       <property name="source_base47_conn" value="0000010000"/>
     </properties>
   </tile>
-  <tile id="1010">
+  <tile id="1112">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="23"/>
@@ -1444,7 +1624,7 @@
       <property name="source_base47_conn" value="0000001000"/>
     </properties>
   </tile>
-  <tile id="1011">
+  <tile id="1113">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="24"/>
@@ -1453,7 +1633,7 @@
       <property name="source_base47_conn" value="0000000100"/>
     </properties>
   </tile>
-  <tile id="1012">
+  <tile id="1114">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="25"/>
@@ -1462,7 +1642,7 @@
       <property name="source_base47_conn" value="0110111110"/>
     </properties>
   </tile>
-  <tile id="1013">
+  <tile id="1115">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="26"/>
@@ -1471,7 +1651,7 @@
       <property name="source_base47_conn" value="0011111110"/>
     </properties>
   </tile>
-  <tile id="1014">
+  <tile id="1116">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="27"/>
@@ -1480,7 +1660,7 @@
       <property name="source_base47_conn" value="0100111100"/>
     </properties>
   </tile>
-  <tile id="1064">
+  <tile id="1147">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="28"/>
@@ -1489,7 +1669,7 @@
       <property name="source_base47_conn" value="0010111110"/>
     </properties>
   </tile>
-  <tile id="1065">
+  <tile id="1148">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="29"/>
@@ -1498,7 +1678,7 @@
       <property name="source_base47_conn" value="0001111100"/>
     </properties>
   </tile>
-  <tile id="1066">
+  <tile id="1149">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="30"/>
@@ -1507,7 +1687,7 @@
       <property name="source_base47_conn" value="0100111000"/>
     </properties>
   </tile>
-  <tile id="1067">
+  <tile id="1150">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="31"/>
@@ -1516,7 +1696,7 @@
       <property name="source_base47_conn" value="0010101110"/>
     </properties>
   </tile>
-  <tile id="1068">
+  <tile id="1151">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="32"/>
@@ -1525,7 +1705,7 @@
       <property name="source_base47_conn" value="0001110100"/>
     </properties>
   </tile>
-  <tile id="1069">
+  <tile id="1152">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="33"/>
@@ -1534,7 +1714,7 @@
       <property name="source_base47_conn" value="0100011100"/>
     </properties>
   </tile>
-  <tile id="1070">
+  <tile id="1153">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="34"/>
@@ -1543,7 +1723,7 @@
       <property name="source_base47_conn" value="0010011110"/>
     </properties>
   </tile>
-  <tile id="1120">
+  <tile id="1184">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="35"/>
@@ -1552,7 +1732,7 @@
       <property name="source_base47_conn" value="0001101100"/>
     </properties>
   </tile>
-  <tile id="1121">
+  <tile id="1185">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="36"/>
@@ -1561,7 +1741,7 @@
       <property name="source_base47_conn" value="0111111110"/>
     </properties>
   </tile>
-  <tile id="1122">
+  <tile id="1186">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="37"/>
@@ -1570,7 +1750,7 @@
       <property name="source_base47_conn" value="0000011100"/>
     </properties>
   </tile>
-  <tile id="1123">
+  <tile id="1187">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="38"/>
@@ -1579,7 +1759,7 @@
       <property name="source_base47_conn" value="0000101100"/>
     </properties>
   </tile>
-  <tile id="1124">
+  <tile id="1188">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="39"/>
@@ -1588,7 +1768,7 @@
       <property name="source_base47_conn" value="0000110100"/>
     </properties>
   </tile>
-  <tile id="1125">
+  <tile id="1189">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="40"/>
@@ -1597,7 +1777,7 @@
       <property name="source_base47_conn" value="0000111000"/>
     </properties>
   </tile>
-  <tile id="1126">
+  <tile id="1190">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="41"/>
@@ -1606,7 +1786,7 @@
       <property name="source_base47_conn" value="0000110000"/>
     </properties>
   </tile>
-  <tile id="1178">
+  <tile id="1223">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="42"/>
@@ -1615,7 +1795,7 @@
       <property name="source_base47_conn" value="0000011000"/>
     </properties>
   </tile>
-  <tile id="1179">
+  <tile id="1224">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="43"/>
@@ -1624,7 +1804,7 @@
       <property name="source_base47_conn" value="0000001100"/>
     </properties>
   </tile>
-  <tile id="1180">
+  <tile id="1225">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="44"/>
@@ -1633,7 +1813,7 @@
       <property name="source_base47_conn" value="0000100100"/>
     </properties>
   </tile>
-  <tile id="1181">
+  <tile id="1226">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="45"/>
@@ -1642,7 +1822,7 @@
       <property name="source_base47_conn" value="0000101000"/>
     </properties>
   </tile>
-  <tile id="1182">
+  <tile id="1227">
     <properties>
       <property name="source_anim" value="cloud"/>
       <property name="source_index" type="int" value="46"/>
@@ -1651,139 +1831,139 @@
       <property name="source_base47_conn" value="0000010100"/>
     </properties>
   </tile>
-  <tile id="1232">
+  <tile id="1258">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="0"/>
     </properties>
   </tile>
-  <tile id="1233">
+  <tile id="1259">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="1"/>
     </properties>
   </tile>
-  <tile id="1234">
+  <tile id="1260">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="2"/>
     </properties>
   </tile>
-  <tile id="1235">
+  <tile id="1261">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="3"/>
     </properties>
   </tile>
-  <tile id="1236">
+  <tile id="1262">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="4"/>
     </properties>
   </tile>
-  <tile id="1237">
+  <tile id="1263">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="5"/>
     </properties>
   </tile>
-  <tile id="1238">
+  <tile id="1264">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="6"/>
     </properties>
   </tile>
-  <tile id="1239">
+  <tile id="1265">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="7"/>
     </properties>
   </tile>
-  <tile id="1240">
+  <tile id="1266">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="8"/>
     </properties>
   </tile>
-  <tile id="1241">
+  <tile id="1267">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="9"/>
     </properties>
   </tile>
-  <tile id="1242">
+  <tile id="1268">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="10"/>
     </properties>
   </tile>
-  <tile id="1243">
+  <tile id="1269">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="11"/>
     </properties>
   </tile>
-  <tile id="1244">
+  <tile id="1270">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="12"/>
     </properties>
   </tile>
-  <tile id="1245">
+  <tile id="1271">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="13"/>
     </properties>
   </tile>
-  <tile id="1246">
+  <tile id="1272">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="14"/>
     </properties>
   </tile>
-  <tile id="1247">
+  <tile id="1273">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="15"/>
     </properties>
   </tile>
-  <tile id="1248">
+  <tile id="1274">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="16"/>
     </properties>
   </tile>
-  <tile id="1249">
+  <tile id="1275">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="17"/>
     </properties>
   </tile>
-  <tile id="1250">
+  <tile id="1276">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="18"/>
     </properties>
   </tile>
-  <tile id="1251">
+  <tile id="1277">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="19"/>
     </properties>
   </tile>
-  <tile id="1252">
+  <tile id="1278">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="20"/>
     </properties>
   </tile>
-  <tile id="1253">
+  <tile id="1279">
     <properties>
       <property name="source_anim" value="decor"/>
       <property name="source_index" type="int" value="21"/>
     </properties>
   </tile>
-  <tile id="1288">
+  <tile id="1295">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="0"/>
@@ -1792,7 +1972,7 @@
       <property name="source_base47_conn" value="0000000000"/>
     </properties>
   </tile>
-  <tile id="1289">
+  <tile id="1296">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="1"/>
@@ -1801,7 +1981,7 @@
       <property name="source_base47_conn" value="1000110000"/>
     </properties>
   </tile>
-  <tile id="1290">
+  <tile id="1297">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="2"/>
@@ -1810,7 +1990,7 @@
       <property name="source_base47_conn" value="1000110100"/>
     </properties>
   </tile>
-  <tile id="1291">
+  <tile id="1298">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="3"/>
@@ -1819,7 +1999,7 @@
       <property name="source_base47_conn" value="1000111000"/>
     </properties>
   </tile>
-  <tile id="1292">
+  <tile id="1299">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="4"/>
@@ -1828,7 +2008,7 @@
       <property name="source_base47_conn" value="1000111100"/>
     </properties>
   </tile>
-  <tile id="1293">
+  <tile id="1300">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="5"/>
@@ -1837,7 +2017,7 @@
       <property name="source_base47_conn" value="1001110100"/>
     </properties>
   </tile>
-  <tile id="1294">
+  <tile id="1301">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="6"/>
@@ -1846,7 +2026,7 @@
       <property name="source_base47_conn" value="1001111100"/>
     </properties>
   </tile>
-  <tile id="1344">
+  <tile id="1332">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="7"/>
@@ -1855,7 +2035,7 @@
       <property name="source_base47_conn" value="1010111110"/>
     </properties>
   </tile>
-  <tile id="1345">
+  <tile id="1333">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="8"/>
@@ -1864,7 +2044,7 @@
       <property name="source_base47_conn" value="1011111110"/>
     </properties>
   </tile>
-  <tile id="1346">
+  <tile id="1334">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="9"/>
@@ -1873,7 +2053,7 @@
       <property name="source_base47_conn" value="1100111000"/>
     </properties>
   </tile>
-  <tile id="1347">
+  <tile id="1335">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="10"/>
@@ -1882,7 +2062,7 @@
       <property name="source_base47_conn" value="1100111100"/>
     </properties>
   </tile>
-  <tile id="1348">
+  <tile id="1336">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="11"/>
@@ -1891,7 +2071,7 @@
       <property name="source_base47_conn" value="1101111100"/>
     </properties>
   </tile>
-  <tile id="1349">
+  <tile id="1337">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="12"/>
@@ -1900,7 +2080,7 @@
       <property name="source_base47_conn" value="1110111110"/>
     </properties>
   </tile>
-  <tile id="1350">
+  <tile id="1338">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="13"/>
@@ -1909,7 +2089,7 @@
       <property name="source_base47_conn" value="1111111100"/>
     </properties>
   </tile>
-  <tile id="1400">
+  <tile id="1369">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="14"/>
@@ -1918,7 +2098,7 @@
       <property name="source_base47_conn" value="0000111100"/>
     </properties>
   </tile>
-  <tile id="1401">
+  <tile id="1370">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="15"/>
@@ -1927,7 +2107,7 @@
       <property name="source_base47_conn" value="0100011000"/>
     </properties>
   </tile>
-  <tile id="1402">
+  <tile id="1371">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="16"/>
@@ -1936,7 +2116,7 @@
       <property name="source_base47_conn" value="0010001110"/>
     </properties>
   </tile>
-  <tile id="1403">
+  <tile id="1372">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="17"/>
@@ -1945,7 +2125,7 @@
       <property name="source_base47_conn" value="0001100100"/>
     </properties>
   </tile>
-  <tile id="1404">
+  <tile id="1373">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="18"/>
@@ -1954,34 +2134,34 @@
       <property name="source_base47_conn" value="0110011110"/>
     </properties>
   </tile>
-  <tile id="1405">
+  <tile id="1374">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="19"/>
       <property name="source_base47" type="bool" value="true"/>
       <property name="source_base47_slot" type="int" value="19"/>
       <property name="source_base47_conn" value="0011101110"/>
+    </properties>
+  </tile>
+  <tile id="1375">
+    <properties>
+      <property name="source_anim" value="gate"/>
+      <property name="source_index" type="int" value="20"/>
+      <property name="source_base47" type="bool" value="true"/>
+      <property name="source_base47_slot" type="int" value="20"/>
+      <property name="source_base47_conn" value="0101111100"/>
     </properties>
   </tile>
   <tile id="1406">
     <properties>
       <property name="source_anim" value="gate"/>
-      <property name="source_index" type="int" value="20"/>
-      <property name="source_base47" type="bool" value="true"/>
-      <property name="source_base47_slot" type="int" value="20"/>
-      <property name="source_base47_conn" value="0101111100"/>
-    </properties>
-  </tile>
-  <tile id="1456">
-    <properties>
-      <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="21"/>
       <property name="source_base47" type="bool" value="true"/>
       <property name="source_base47_slot" type="int" value="21"/>
       <property name="source_base47_conn" value="0000100000"/>
     </properties>
   </tile>
-  <tile id="1457">
+  <tile id="1407">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="22"/>
@@ -1990,7 +2170,7 @@
       <property name="source_base47_conn" value="0000010000"/>
     </properties>
   </tile>
-  <tile id="1458">
+  <tile id="1408">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="23"/>
@@ -1999,7 +2179,7 @@
       <property name="source_base47_conn" value="0000001000"/>
     </properties>
   </tile>
-  <tile id="1459">
+  <tile id="1409">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="24"/>
@@ -2008,7 +2188,7 @@
       <property name="source_base47_conn" value="0000000100"/>
     </properties>
   </tile>
-  <tile id="1460">
+  <tile id="1410">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="25"/>
@@ -2017,7 +2197,7 @@
       <property name="source_base47_conn" value="0110111110"/>
     </properties>
   </tile>
-  <tile id="1461">
+  <tile id="1411">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="26"/>
@@ -2026,7 +2206,7 @@
       <property name="source_base47_conn" value="0011111110"/>
     </properties>
   </tile>
-  <tile id="1462">
+  <tile id="1412">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="27"/>
@@ -2035,7 +2215,7 @@
       <property name="source_base47_conn" value="0100111100"/>
     </properties>
   </tile>
-  <tile id="1512">
+  <tile id="1443">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="28"/>
@@ -2044,7 +2224,7 @@
       <property name="source_base47_conn" value="0010111110"/>
     </properties>
   </tile>
-  <tile id="1513">
+  <tile id="1444">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="29"/>
@@ -2053,7 +2233,7 @@
       <property name="source_base47_conn" value="0001111100"/>
     </properties>
   </tile>
-  <tile id="1514">
+  <tile id="1445">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="30"/>
@@ -2062,7 +2242,7 @@
       <property name="source_base47_conn" value="0100111000"/>
     </properties>
   </tile>
-  <tile id="1515">
+  <tile id="1446">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="31"/>
@@ -2071,7 +2251,7 @@
       <property name="source_base47_conn" value="0010101110"/>
     </properties>
   </tile>
-  <tile id="1516">
+  <tile id="1447">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="32"/>
@@ -2080,7 +2260,7 @@
       <property name="source_base47_conn" value="0001110100"/>
     </properties>
   </tile>
-  <tile id="1517">
+  <tile id="1448">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="33"/>
@@ -2089,7 +2269,7 @@
       <property name="source_base47_conn" value="0100011100"/>
     </properties>
   </tile>
-  <tile id="1518">
+  <tile id="1449">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="34"/>
@@ -2098,7 +2278,7 @@
       <property name="source_base47_conn" value="0010011110"/>
     </properties>
   </tile>
-  <tile id="1568">
+  <tile id="1480">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="35"/>
@@ -2107,7 +2287,7 @@
       <property name="source_base47_conn" value="0001101100"/>
     </properties>
   </tile>
-  <tile id="1569">
+  <tile id="1481">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="36"/>
@@ -2116,7 +2296,7 @@
       <property name="source_base47_conn" value="0111111110"/>
     </properties>
   </tile>
-  <tile id="1570">
+  <tile id="1482">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="37"/>
@@ -2125,7 +2305,7 @@
       <property name="source_base47_conn" value="0000011100"/>
     </properties>
   </tile>
-  <tile id="1571">
+  <tile id="1483">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="38"/>
@@ -2134,7 +2314,7 @@
       <property name="source_base47_conn" value="0000101100"/>
     </properties>
   </tile>
-  <tile id="1572">
+  <tile id="1484">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="39"/>
@@ -2143,7 +2323,7 @@
       <property name="source_base47_conn" value="0000110100"/>
     </properties>
   </tile>
-  <tile id="1573">
+  <tile id="1485">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="40"/>
@@ -2152,7 +2332,7 @@
       <property name="source_base47_conn" value="0000111000"/>
     </properties>
   </tile>
-  <tile id="1574">
+  <tile id="1486">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="41"/>
@@ -2161,7 +2341,7 @@
       <property name="source_base47_conn" value="0000110000"/>
     </properties>
   </tile>
-  <tile id="1626">
+  <tile id="1519">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="42"/>
@@ -2170,7 +2350,7 @@
       <property name="source_base47_conn" value="0000011000"/>
     </properties>
   </tile>
-  <tile id="1627">
+  <tile id="1520">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="43"/>
@@ -2179,7 +2359,7 @@
       <property name="source_base47_conn" value="0000001100"/>
     </properties>
   </tile>
-  <tile id="1628">
+  <tile id="1521">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="44"/>
@@ -2188,7 +2368,7 @@
       <property name="source_base47_conn" value="0000100100"/>
     </properties>
   </tile>
-  <tile id="1629">
+  <tile id="1522">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="45"/>
@@ -2197,7 +2377,7 @@
       <property name="source_base47_conn" value="0000101000"/>
     </properties>
   </tile>
-  <tile id="1630">
+  <tile id="1523">
     <properties>
       <property name="source_anim" value="gate"/>
       <property name="source_index" type="int" value="46"/>
@@ -2206,334 +2386,335 @@
       <property name="source_base47_conn" value="0000010100"/>
     </properties>
   </tile>
-  <tile id="1680">
+  <tile id="1554">
     <properties>
       <property name="source_anim" value="phone"/>
       <property name="source_index" type="int" value="0"/>
     </properties>
   </tile>
-  <tile id="1681">
+  <tile id="1555">
     <properties>
       <property name="source_anim" value="phone"/>
       <property name="source_index" type="int" value="1"/>
     </properties>
   </tile>
-  <tile id="1682">
+  <tile id="1556">
     <properties>
       <property name="source_anim" value="phone"/>
       <property name="source_index" type="int" value="2"/>
     </properties>
   </tile>
-  <tile id="1683">
+  <tile id="1557">
     <properties>
       <property name="source_anim" value="phone"/>
       <property name="source_index" type="int" value="3"/>
     </properties>
   </tile>
-  <tile id="1684">
+  <tile id="1558">
     <properties>
       <property name="source_anim" value="phone"/>
       <property name="source_index" type="int" value="4"/>
     </properties>
   </tile>
-  <tile id="1685">
+  <tile id="1559">
     <properties>
       <property name="source_anim" value="phone"/>
       <property name="source_index" type="int" value="5"/>
     </properties>
   </tile>
-  <tile id="1686">
+  <tile id="1560">
     <properties>
       <property name="source_anim" value="phone"/>
       <property name="source_index" type="int" value="6"/>
     </properties>
   </tile>
-  <tile id="1687">
+  <tile id="1561">
     <properties>
       <property name="source_anim" value="phone"/>
       <property name="source_index" type="int" value="7"/>
     </properties>
   </tile>
-  <tile id="1688">
+  <tile id="1562">
     <properties>
       <property name="source_anim" value="phone"/>
       <property name="source_index" type="int" value="8"/>
     </properties>
   </tile>
-  <tile id="1689">
+  <tile id="1563">
     <properties>
       <property name="source_anim" value="phone"/>
       <property name="source_index" type="int" value="9"/>
     </properties>
   </tile>
-  <tile id="1690">
+  <tile id="1564">
     <properties>
       <property name="source_anim" value="phone"/>
       <property name="source_index" type="int" value="10"/>
     </properties>
   </tile>
-  <tile id="1691">
+  <tile id="1565">
     <properties>
       <property name="source_anim" value="phone"/>
       <property name="source_index" type="int" value="11"/>
     </properties>
   </tile>
-  <tile id="1736">
+  <tile id="1591">
     <properties>
-      <property name="source_anim" value="anim0_import2"/>
-      <property name="source_index" type="int" value="1"/>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="2"/>
+      <property name="source_rot" type="int" value="180"/>
     </properties>
   </tile>
-  <tile id="1737">
+  <tile id="1592">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="6"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1593">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="0"/>
+      <property name="source_rot" type="int" value="90"/>
+    </properties>
+  </tile>
+  <tile id="1594">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="20"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1595">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="0"/>
+      <property name="source_rot" type="int" value="270"/>
+    </properties>
+  </tile>
+  <tile id="1596">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="0"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1597">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="12"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1598">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="14"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1599">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="5"/>
+      <property name="source_rot" type="int" value="270"/>
+    </properties>
+  </tile>
+  <tile id="1600">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="6"/>
+      <property name="source_rot" type="int" value="90"/>
+    </properties>
+  </tile>
+  <tile id="1601">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="13"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1602">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="5"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1603">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="5"/>
+      <property name="source_rot" type="int" value="90"/>
+    </properties>
+  </tile>
+  <tile id="1604">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="10"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1605">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="10"/>
+      <property name="source_rot" type="int" value="90"/>
+    </properties>
+  </tile>
+  <tile id="1606">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="9"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1607">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="8"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1608">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="11"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1609">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="1"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1610">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="11"/>
+      <property name="source_rot" type="int" value="90"/>
+    </properties>
+  </tile>
+  <tile id="1611">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="18"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1612">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="16"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1613">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="1"/>
+      <property name="source_rot" type="int" value="270"/>
+    </properties>
+  </tile>
+  <tile id="1614">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="20"/>
+      <property name="source_rot" type="int" value="90"/>
+    </properties>
+  </tile>
+  <tile id="1615">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="3"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1616">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="1"/>
+      <property name="source_rot" type="int" value="90"/>
+    </properties>
+  </tile>
+  <tile id="1617">
+    <properties>
+      <property name="source_anim" value="bgblock1"/>
+      <property name="source_index" type="int" value="3"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1618">
+    <properties>
+      <property name="source_anim" value="bgblock1"/>
+      <property name="source_index" type="int" value="5"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1619">
+    <properties>
+      <property name="source_anim" value="bgblock1"/>
+      <property name="source_index" type="int" value="4"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1620">
+    <properties>
+      <property name="source_anim" value="bgblock1"/>
+      <property name="source_index" type="int" value="0"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1621">
+    <properties>
+      <property name="source_anim" value="bgblock1"/>
+      <property name="source_index" type="int" value="6"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1622">
+    <properties>
+      <property name="source_anim" value="bgblock1"/>
+      <property name="source_index" type="int" value="8"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1623">
+    <properties>
+      <property name="source_anim" value="bgblock1"/>
+      <property name="source_index" type="int" value="7"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1624">
+    <properties>
+      <property name="source_anim" value="decor"/>
+      <property name="source_index" type="int" value="21"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1625">
+    <properties>
+      <property name="source_anim" value="block1"/>
+      <property name="source_index" type="int" value="7"/>
+      <property name="source_rot" type="int" value="180"/>
+    </properties>
+  </tile>
+  <tile id="1626">
     <properties>
       <property name="source_anim" value="anim2"/>
       <property name="source_index" type="int" value="1"/>
       <property name="source_flipH" type="bool" value="true"/>
     </properties>
   </tile>
-  <tile id="1738">
+  <tile id="1627">
     <properties>
       <property name="source_anim" value="anim3"/>
       <property name="source_index" type="int" value="1"/>
       <property name="source_flipH" type="bool" value="true"/>
-    </properties>
-  </tile>
-  <tile id="1739">
-    <properties>
-      <property name="source_anim" value="bgblock1"/>
-      <property name="source_index" type="int" value="5"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1740">
-    <properties>
-      <property name="source_anim" value="bgblock1"/>
-      <property name="source_index" type="int" value="3"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1741">
-    <properties>
-      <property name="source_anim" value="bgblock1"/>
-      <property name="source_index" type="int" value="6"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1742">
-    <properties>
-      <property name="source_anim" value="bgblock1"/>
-      <property name="source_index" type="int" value="7"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1743">
-    <properties>
-      <property name="source_anim" value="bgblock1"/>
-      <property name="source_index" type="int" value="4"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1744">
-    <properties>
-      <property name="source_anim" value="bgblock1"/>
-      <property name="source_index" type="int" value="8"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1745">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="21"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1746">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="21"/>
-      <property name="source_rot" type="int" value="270"/>
-    </properties>
-  </tile>
-  <tile id="1747">
-    <properties>
-      <property name="source_anim" value="block1"/>
-      <property name="source_index" type="int" value="7"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1748">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="12"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1749">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="5"/>
-      <property name="source_rot" type="int" value="270"/>
-    </properties>
-  </tile>
-  <tile id="1750">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="5"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1751">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="2"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1752">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="14"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1753">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="1"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1754">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="16"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1755">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="11"/>
-      <property name="source_rot" type="int" value="90"/>
-    </properties>
-  </tile>
-  <tile id="1756">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="6"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1757">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="0"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1758">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="0"/>
-      <property name="source_rot" type="int" value="90"/>
-    </properties>
-  </tile>
-  <tile id="1759">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="9"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1760">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="1"/>
-      <property name="source_rot" type="int" value="270"/>
-    </properties>
-  </tile>
-  <tile id="1761">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="5"/>
-      <property name="source_rot" type="int" value="90"/>
-    </properties>
-  </tile>
-  <tile id="1762">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="11"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1763">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="8"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1764">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="0"/>
-      <property name="source_rot" type="int" value="270"/>
-    </properties>
-  </tile>
-  <tile id="1765">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="10"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1766">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="3"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1767">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="10"/>
-      <property name="source_rot" type="int" value="90"/>
-    </properties>
-  </tile>
-  <tile id="1768">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="13"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1769">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="20"/>
-      <property name="source_rot" type="int" value="180"/>
-    </properties>
-  </tile>
-  <tile id="1770">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="20"/>
-      <property name="source_rot" type="int" value="90"/>
-    </properties>
-  </tile>
-  <tile id="1771">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="6"/>
-      <property name="source_rot" type="int" value="90"/>
-    </properties>
-  </tile>
-  <tile id="1772">
-    <properties>
-      <property name="source_anim" value="decor"/>
-      <property name="source_index" type="int" value="18"/>
-      <property name="source_rot" type="int" value="180"/>
     </properties>
   </tile>
 </tileset>

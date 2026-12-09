@@ -207,13 +207,14 @@
             {"x":14, "y": 5, "maxCharge": 1, "goto": 12.1}
         ],
         "batteries":[
+            {"x":7, "y": 6}
         ],
         "enemies":[
-
+            {"type": "brunk", "x": 3, "y": 6, "dir": 1}
         ],
         "playerX": 1,
         "playerY": 7,
-        "startingCharge": 1,
+        "startingCharge": 0,
         "text":"Onward"
     },
     "12.1": {
@@ -225,13 +226,14 @@
             {"x":14, "y": 5, "maxCharge": 1, "goto": 12.2}
         ],
         "batteries":[
+            {"x":9, "y":4}
         ],
         "enemies":[
-
+            {"type": "brunk", "x": 5, "y": 5, "dir": 1}
         ],
         "playerX": 1,
         "playerY": 7,
-        "startingCharge": 1,
+        "startingCharge": 0,
         "text":"Into the skys!"
     },
     "12.2": {
@@ -245,7 +247,7 @@
         "batteries":[
         ],
         "enemies":[
-
+            {"type": "grassgoober", "x": 9, "y": 6, "speed": 0.02}
         ],
         "playerX": 1,
         "playerY": 7,
@@ -325,10 +327,6 @@
             {"type": "grassgoober", "x": 14, "y": 7, "speed": 0.02, "path":[
                 {"x": 13, "y": 7},
                 {"x": 14, "y": 7}
-            ]},
-            {"type": "grassgoober", "x": 6, "y": 4, "speed": 0.01, "path":[
-                {"x": 5.8, "y": 4},
-                {"x": 6.2, "y": 4}
             ]},
             {"type": "grassgoober", "x": 8, "y": 4, "speed": 0.02, "path":[
                 {"x": 8, "y": 4},

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.11.0" name="spritesheet" tilewidth="16" tileheight="16" tilecount="147" columns="7">
-  <image source="spritesheet.tileset.png" width="112" height="336"/>
+<tileset version="1.10" tiledversion="1.11.0" name="spritesheet" tilewidth="16" tileheight="16" tilecount="154" columns="7">
+  <image source="spritesheet.tileset.png" width="112" height="352"/>
   <tile id="0">
     <properties>
       <property name="source_anim" value="glass"/>
@@ -849,6 +849,12 @@
   </tile>
   <tile id="98">
     <properties>
+      <property name="source_anim" value="panel"/>
+      <property name="source_index" type="int" value="0"/>
+    </properties>
+  </tile>
+  <tile id="105">
+    <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="0"/>
       <property name="source_base47" type="bool" value="true"/>
@@ -856,7 +862,7 @@
       <property name="source_base47_conn" value="0000000000"/>
     </properties>
   </tile>
-  <tile id="99">
+  <tile id="106">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="1"/>
@@ -865,7 +871,7 @@
       <property name="source_base47_conn" value="1000110000"/>
     </properties>
   </tile>
-  <tile id="100">
+  <tile id="107">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="2"/>
@@ -874,7 +880,7 @@
       <property name="source_base47_conn" value="1000110100"/>
     </properties>
   </tile>
-  <tile id="101">
+  <tile id="108">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="3"/>
@@ -883,7 +889,7 @@
       <property name="source_base47_conn" value="1000111000"/>
     </properties>
   </tile>
-  <tile id="102">
+  <tile id="109">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="4"/>
@@ -892,7 +898,7 @@
       <property name="source_base47_conn" value="1000111100"/>
     </properties>
   </tile>
-  <tile id="103">
+  <tile id="110">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="5"/>
@@ -901,7 +907,7 @@
       <property name="source_base47_conn" value="1001110100"/>
     </properties>
   </tile>
-  <tile id="104">
+  <tile id="111">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="6"/>
@@ -910,7 +916,7 @@
       <property name="source_base47_conn" value="1001111100"/>
     </properties>
   </tile>
-  <tile id="105">
+  <tile id="112">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="7"/>
@@ -919,7 +925,7 @@
       <property name="source_base47_conn" value="1010111110"/>
     </properties>
   </tile>
-  <tile id="106">
+  <tile id="113">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="8"/>
@@ -928,7 +934,7 @@
       <property name="source_base47_conn" value="1011111110"/>
     </properties>
   </tile>
-  <tile id="107">
+  <tile id="114">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="9"/>
@@ -937,7 +943,7 @@
       <property name="source_base47_conn" value="1100111000"/>
     </properties>
   </tile>
-  <tile id="108">
+  <tile id="115">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="10"/>
@@ -946,7 +952,7 @@
       <property name="source_base47_conn" value="1100111100"/>
     </properties>
   </tile>
-  <tile id="109">
+  <tile id="116">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="11"/>
@@ -955,7 +961,7 @@
       <property name="source_base47_conn" value="1101111100"/>
     </properties>
   </tile>
-  <tile id="110">
+  <tile id="117">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="12"/>
@@ -964,7 +970,7 @@
       <property name="source_base47_conn" value="1110111110"/>
     </properties>
   </tile>
-  <tile id="111">
+  <tile id="118">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="13"/>
@@ -973,7 +979,7 @@
       <property name="source_base47_conn" value="1111111100"/>
     </properties>
   </tile>
-  <tile id="112">
+  <tile id="119">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="14"/>
@@ -982,7 +988,7 @@
       <property name="source_base47_conn" value="0000111100"/>
     </properties>
   </tile>
-  <tile id="113">
+  <tile id="120">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="15"/>
@@ -991,7 +997,7 @@
       <property name="source_base47_conn" value="0100011000"/>
     </properties>
   </tile>
-  <tile id="114">
+  <tile id="121">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="16"/>
@@ -1000,7 +1006,7 @@
       <property name="source_base47_conn" value="0010001110"/>
     </properties>
   </tile>
-  <tile id="115">
+  <tile id="122">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="17"/>
@@ -1009,7 +1015,7 @@
       <property name="source_base47_conn" value="0001100100"/>
     </properties>
   </tile>
-  <tile id="116">
+  <tile id="123">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="18"/>
@@ -1018,7 +1024,7 @@
       <property name="source_base47_conn" value="0110011110"/>
     </properties>
   </tile>
-  <tile id="117">
+  <tile id="124">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="19"/>
@@ -1027,7 +1033,7 @@
       <property name="source_base47_conn" value="0011101110"/>
     </properties>
   </tile>
-  <tile id="118">
+  <tile id="125">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="20"/>
@@ -1036,7 +1042,7 @@
       <property name="source_base47_conn" value="0101111100"/>
     </properties>
   </tile>
-  <tile id="119">
+  <tile id="126">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="21"/>
@@ -1045,7 +1051,7 @@
       <property name="source_base47_conn" value="0000100000"/>
     </properties>
   </tile>
-  <tile id="120">
+  <tile id="127">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="22"/>
@@ -1054,7 +1060,7 @@
       <property name="source_base47_conn" value="0000010000"/>
     </properties>
   </tile>
-  <tile id="121">
+  <tile id="128">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="23"/>
@@ -1063,7 +1069,7 @@
       <property name="source_base47_conn" value="0000001000"/>
     </properties>
   </tile>
-  <tile id="122">
+  <tile id="129">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="24"/>
@@ -1072,7 +1078,7 @@
       <property name="source_base47_conn" value="0000000100"/>
     </properties>
   </tile>
-  <tile id="123">
+  <tile id="130">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="25"/>
@@ -1081,7 +1087,7 @@
       <property name="source_base47_conn" value="0110111110"/>
     </properties>
   </tile>
-  <tile id="124">
+  <tile id="131">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="26"/>
@@ -1090,7 +1096,7 @@
       <property name="source_base47_conn" value="0011111110"/>
     </properties>
   </tile>
-  <tile id="125">
+  <tile id="132">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="27"/>
@@ -1099,7 +1105,7 @@
       <property name="source_base47_conn" value="0100111100"/>
     </properties>
   </tile>
-  <tile id="126">
+  <tile id="133">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="28"/>
@@ -1108,7 +1114,7 @@
       <property name="source_base47_conn" value="0010111110"/>
     </properties>
   </tile>
-  <tile id="127">
+  <tile id="134">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="29"/>
@@ -1117,7 +1123,7 @@
       <property name="source_base47_conn" value="0001111100"/>
     </properties>
   </tile>
-  <tile id="128">
+  <tile id="135">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="30"/>
@@ -1126,7 +1132,7 @@
       <property name="source_base47_conn" value="0100111000"/>
     </properties>
   </tile>
-  <tile id="129">
+  <tile id="136">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="31"/>
@@ -1135,7 +1141,7 @@
       <property name="source_base47_conn" value="0010101110"/>
     </properties>
   </tile>
-  <tile id="130">
+  <tile id="137">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="32"/>
@@ -1144,7 +1150,7 @@
       <property name="source_base47_conn" value="0001110100"/>
     </properties>
   </tile>
-  <tile id="131">
+  <tile id="138">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="33"/>
@@ -1153,7 +1159,7 @@
       <property name="source_base47_conn" value="0100011100"/>
     </properties>
   </tile>
-  <tile id="132">
+  <tile id="139">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="34"/>
@@ -1162,7 +1168,7 @@
       <property name="source_base47_conn" value="0010011110"/>
     </properties>
   </tile>
-  <tile id="133">
+  <tile id="140">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="35"/>
@@ -1171,7 +1177,7 @@
       <property name="source_base47_conn" value="0001101100"/>
     </properties>
   </tile>
-  <tile id="134">
+  <tile id="141">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="36"/>
@@ -1180,7 +1186,7 @@
       <property name="source_base47_conn" value="0111111110"/>
     </properties>
   </tile>
-  <tile id="135">
+  <tile id="142">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="37"/>
@@ -1189,7 +1195,7 @@
       <property name="source_base47_conn" value="0000011100"/>
     </properties>
   </tile>
-  <tile id="136">
+  <tile id="143">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="38"/>
@@ -1198,7 +1204,7 @@
       <property name="source_base47_conn" value="0000101100"/>
     </properties>
   </tile>
-  <tile id="137">
+  <tile id="144">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="39"/>
@@ -1207,7 +1213,7 @@
       <property name="source_base47_conn" value="0000110100"/>
     </properties>
   </tile>
-  <tile id="138">
+  <tile id="145">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="40"/>
@@ -1216,7 +1222,7 @@
       <property name="source_base47_conn" value="0000111000"/>
     </properties>
   </tile>
-  <tile id="139">
+  <tile id="146">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="41"/>
@@ -1225,7 +1231,7 @@
       <property name="source_base47_conn" value="0000110000"/>
     </properties>
   </tile>
-  <tile id="142">
+  <tile id="149">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="42"/>
@@ -1234,7 +1240,7 @@
       <property name="source_base47_conn" value="0000011000"/>
     </properties>
   </tile>
-  <tile id="143">
+  <tile id="150">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="43"/>
@@ -1243,7 +1249,7 @@
       <property name="source_base47_conn" value="0000001100"/>
     </properties>
   </tile>
-  <tile id="144">
+  <tile id="151">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="44"/>
@@ -1252,7 +1258,7 @@
       <property name="source_base47_conn" value="0000100100"/>
     </properties>
   </tile>
-  <tile id="145">
+  <tile id="152">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="45"/>
@@ -1261,7 +1267,7 @@
       <property name="source_base47_conn" value="0000101000"/>
     </properties>
   </tile>
-  <tile id="146">
+  <tile id="153">
     <properties>
       <property name="source_anim" value="spacestationBg"/>
       <property name="source_index" type="int" value="46"/>
