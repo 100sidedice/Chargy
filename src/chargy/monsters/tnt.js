@@ -61,20 +61,49 @@ export default class TNT {
     explode() {
         this.exploded = true;
         this.hitboxes = [];
-        this.clearBlockDecor();
+        const destroysBlockDecor = this.world.levelData?.[this.world.level]?.entityGriefing !== false;
+        const captureOriginal = this.data.stayUntil !== undefined && destroysBlockDecor;
+        const previousTiles = new Map();
+        if (captureOriginal) {
+            const savedTnt = window.saver.getData("tnt") ?? {};
+            Object.values(savedTnt).forEach(tntData => {
+                if (tntData.world !== this.world.world) return;
+                tntData.blockDecor.forEach(({ index, tile }) => {
+                    if (!previousTiles.has(index)) previousTiles.set(index, tile);
+                });
+            });
+        }
+        const blockDecor = destroysBlockDecor
+            ? this.clearBlockDecor(captureOriginal, previousTiles)
+            : [];
+        if (this.data.stayUntil !== undefined) {
+            const id = `${this.world.world}_${this.data.x}_${this.data.y}`;
+            window.saver.setData({
+                stayUntil: this.data.stayUntil,
+                world: this.world.world,
+                blockDecor
+            }, "tnt", id);
+            window.saver.save();
+        }
         this.world.updateCollisions();
     }
 
-    clearBlockDecor() {
+    clearBlockDecor(captureOriginal = false, previousTiles = new Map()) {
         const layer = this.world.tilemap.layers.blockDecor;
         if (!layer) throw new Error("Cannot explode TNT: blockDecor tile layer is missing");
 
         const mapX = Math.floor(this.world.region.origin[0] + this.world.extensionPadding.left + this.data.x);
         const mapY = Math.floor(this.world.region.origin[1] + this.world.extensionPadding.top + this.data.y);
+        const originalTiles = [];
         for (let y = mapY - 1; y <= mapY + 1; y++) {
             for (let x = mapX - 1; x <= mapX + 1; x++) {
                 if (x < 0 || y < 0 || x >= layer.width || y >= layer.height) continue;
-                layer.tiles[y * layer.width + x] = 0;
+                const index = y * layer.width + x;
+                if (captureOriginal) {
+                    const tile = previousTiles.has(index) ? previousTiles.get(index) : layer.tiles[index];
+                    originalTiles.push({ index, tile });
+                }
+                layer.tiles[index] = 0;
             }
         }
 
@@ -90,6 +119,7 @@ export default class TNT {
         this.world.extensionRegions.forEach(extension => {
             extension.overlayRegion = refreshOverlay(extension.overlayRegion);
         });
+        return originalTiles;
     }
 
     draw(ctx) {

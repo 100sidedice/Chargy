@@ -1287,7 +1287,7 @@
         ],
         "enemies":[
             {"type":"lava", "x":7, "y":3, "w":4, "h":1, "immuneCharge":3},
-            {"type":"lava", "x":3, "y":7, "w":4, "h":1, "immuneCharge":3},
+            {"type":"lava", "x":3, "y":7, "w":10, "h":1, "immuneCharge":3},
             {"type":"lava", "x":1, "y":5, "w":10, "h":3, "immuneCharge":2},
             {"type":"glass","x":2, "y":7},
             {"type":"glass","x":11, "y":6}
@@ -1443,8 +1443,8 @@
             {"x":-1, "y": 1, "amount":2}
         ],
         "phones":[
-            {"x":9, "y": 7, "maxCharge": 1, "goto": 39, "multi":true},
-            {"x":5, "y": 10, "maxCharge": 1, "goto": 39, "multi":true}
+            {"x":9, "y": 7, "maxCharge": 1, "goto": 41, "multi":true},
+            {"x":5, "y": 10, "maxCharge": 1, "goto": 41, "multi":true}
         ],
         "enemies":[
             {"type": "grassgoober", "x": 7, "y": 5, "speed": 0.02},
@@ -1464,5 +1464,315 @@
             {"edge":"bottom","size":8}
         ],
         "text":"In and out"
+   },
+   "41": {
+        "world":"jungle",
+        "entityGriefing": false,
+        "cameraMode":"follow",
+        "origin": [0, 36],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 12,
+        "playerY": 6,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":3, "y": 9},
+            {"x":25, "y": 11},
+            {"x":22, "y": 2},
+            {"x":40, "y": 12},
+            {"x":10, "y": 25},
+            {"x":5, "y": 20, "amount":2}
+        ],
+        "phones":[
+            {"x":16, "y": 3, "maxCharge": 1, "goto": 42, "multi":false}
+        ],
+        "enemies":[
+            {"type":"tnt", "x":13, "y":9, "stayUntil": 41},
+            {"type":"tnt", "x":13, "y":10, "stayUntil": 41},
+            {"type":"tnt", "x":13, "y":11, "stayUntil": 41},
+            {"type":"tnt", "x":13, "y":12, "stayUntil": 41},
+            {"type":"tnt", "x":8, "y":15, "stayUntil": 41},
+            {"type":"tnt", "x":10, "y":20, "stayUntil": 41},
+            {"type":"tnt", "x":16, "y":19, "stayUntil": 41},
+            {"type":"glass", "x":20, "y":12},
+            {"type":"glass", "x":42, "y":15},
+            {"type":"glass", "x":35, "y":15},
+            {"type":"glass", "x":8, "y":10},
+            {"type":"glass", "x":9, "y":10},
+            {"type":"glass", "x":10, "y":10},
+            {"type":"glass", "x":11, "y":10},
+            {"type":"glass", "x":12, "y":10},
+            {"type":"dummyPhone", "x":14, "y":10, "level": 42,"color":"red"},
+            {"type":"dummyPhone", "x":9, "y":11, "level": 44,"color":"red"},
+            {"type":"dummyPhone", "x":13, "y":16, "level": 43,"color":"red"},
+            {"type":"dummyPhone", "x":29, "y":10, "level": 45,"color":"red"},
+            {"type": "grassgoober", "x": 7, "y": 11, "speed": 0.02},
+            {"type": "grassgoober", "x": 3, "y": 21, "speed": 0.02},
+            {"type": "grassgoober", "x": 7, "y": 24, "speed": 0.02},
+            {"type": "grassgoober", "x": 15, "y": 26, "speed": 0.02},
+            {"type": "spring", "x": 26, "y": 26, "speed": 0.02},
+            {"type": "spring", "x": 43, "y": 27, "speed": 0.02},
+            {"type": "spring", "x": 48, "y": 28, "speed": 0.02}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 0,
+            "fireflyDensity": 0.3
+        },
+        "labelColor":"#FFFFFF55",
+        "extensions":[
+            {"edge":"bottom","size":21},
+            {"edge":"right","size":38}
+        ],
+        "text":"Impossible, for now."
+   },
+   "42": {
+        "world":"jungle",
+        "entityGriefing": false,
+        "cameraMode":"follow",
+        "origin": [0, 36],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 8,
+        "playerY": 4,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":3, "y": 9},
+            {"x":25, "y": 11},
+            {"x":22, "y": 2},
+            {"x":40, "y": 12},
+            {"x":10, "y": 25},
+            {"x":5, "y": 20, "amount":2}
+        ],
+        "phones":[
+            {"x":14, "y": 10, "maxCharge": 1, "goto": 43, "multi":false}
+        ],
+        "enemies":[
+            {"type":"tnt", "x":13, "y":9, "stayUntil": 41},
+            {"type":"tnt", "x":13, "y":10, "stayUntil": 41},
+            {"type":"tnt", "x":13, "y":11, "stayUntil": 41},
+            {"type":"tnt", "x":13, "y":12, "stayUntil": 41},
+            {"type":"tnt", "x":8, "y":15, "stayUntil": 41},
+            {"type":"tnt", "x":10, "y":20, "stayUntil": 41},
+            {"type":"tnt", "x":16, "y":19, "stayUntil": 41},
+            {"type":"glass", "x":20, "y":12},
+            {"type":"glass", "x":42, "y":15},
+            {"type":"glass", "x":35, "y":15},
+            {"type":"glass", "x":8, "y":10},
+            {"type":"glass", "x":9, "y":10},
+            {"type":"glass", "x":10, "y":10},
+            {"type":"glass", "x":11, "y":10},
+            {"type":"glass", "x":12, "y":10},
+            {"type":"dummyPhone", "x":16, "y":3, "level": 41,"color":"red"},
+            {"type":"dummyPhone", "x":9, "y":11, "level": 44,"color":"red"},
+            {"type":"dummyPhone", "x":13, "y":16, "level": 43,"color":"red"},
+            {"type":"dummyPhone", "x":29, "y":10, "level": 45,"color":"red"},
+            {"type": "grassgoober", "x": 7, "y": 11, "speed": 0.02},
+            {"type": "grassgoober", "x": 3, "y": 21, "speed": 0.02},
+            {"type": "grassgoober", "x": 7, "y": 24, "speed": 0.02},
+            {"type": "grassgoober", "x": 15, "y": 26, "speed": 0.02},
+            {"type": "spring", "x": 26, "y": 26, "speed": 0.02},
+            {"type": "spring", "x": 43, "y": 27, "speed": 0.02},
+            {"type": "spring", "x": 48, "y": 28, "speed": 0.02}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 0,
+            "fireflyDensity": 0.3
+        },
+        "labelColor":"#FFFFFF55",
+        "extensions":[
+            {"edge":"bottom","size":21},
+            {"edge":"right","size":38}
+        ],
+        "text":"Carving a path to freedom"
+   },
+   "43": {
+        "world":"jungle",
+        "entityGriefing": false,
+        "cameraMode":"follow",
+        "origin": [0, 36],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 22,
+        "playerY": 2,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":3, "y": 9},
+            {"x":25, "y": 11},
+            {"x":22, "y": 2},
+            {"x":40, "y": 12},
+            {"x":10, "y": 25},
+            {"x":5, "y": 20, "amount":2}
+        ],
+        "phones":[
+            {"x":13, "y":16, "maxCharge": 1, "goto": 44, "multi":false}
+        ],
+        "enemies":[
+            {"type":"tnt", "x":13, "y":9, "stayUntil": 41},
+            {"type":"tnt", "x":13, "y":10, "stayUntil": 41},
+            {"type":"tnt", "x":13, "y":11, "stayUntil": 41},
+            {"type":"tnt", "x":13, "y":12, "stayUntil": 41},
+            {"type":"tnt", "x":8, "y":15, "stayUntil": 41},
+            {"type":"tnt", "x":10, "y":20, "stayUntil": 41},
+            {"type":"tnt", "x":16, "y":19, "stayUntil": 41},
+            {"type":"glass", "x":20, "y":12},
+            {"type":"glass", "x":42, "y":15},
+            {"type":"glass", "x":35, "y":15},
+            {"type":"glass", "x":8, "y":10},
+            {"type":"glass", "x":9, "y":10},
+            {"type":"glass", "x":10, "y":10},
+            {"type":"glass", "x":11, "y":10},
+            {"type":"glass", "x":12, "y":10},
+            {"type":"dummyPhone", "x":16, "y":3, "level": 41,"color":"red"},
+            {"type":"dummyPhone", "x":9, "y":11, "level": 44,"color":"red"},
+            {"type":"dummyPhone", "x":14, "y":10, "level": 42,"color":"red"},
+            {"type":"dummyPhone", "x":29, "y":10, "level": 45,"color":"red"},
+            {"type": "grassgoober", "x": 7, "y": 11, "speed": 0.02},
+            {"type": "grassgoober", "x": 3, "y": 21, "speed": 0.02},
+            {"type": "grassgoober", "x": 7, "y": 24, "speed": 0.02},
+            {"type": "grassgoober", "x": 15, "y": 26, "speed": 0.02},
+            {"type": "spring", "x": 26, "y": 26, "speed": 0.02},
+            {"type": "spring", "x": 43, "y": 27, "speed": 0.02},
+            {"type": "spring", "x": 48, "y": 28, "speed": 0.02}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 0,
+            "fireflyDensity": 0.3
+        },
+        "labelColor":"#FFFFFF55",
+        "extensions":[
+            {"edge":"bottom","size":21},
+            {"edge":"right","size":38}
+        ],
+        "text":"Opening things up"
+   },
+   "44": {
+        "world":"jungle",
+        "entityGriefing": false,
+        "cameraMode":"follow",
+        "origin": [0, 36],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 23,
+        "playerY": 11,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":3, "y": 9},
+            {"x":25, "y": 11},
+            {"x":22, "y": 2},
+            {"x":40, "y": 12},
+            {"x":10, "y": 25},
+            {"x":5, "y": 20, "amount":2}
+        ],
+        "phones":[
+            {"x":9, "y": 11, "maxCharge": 1, "goto": 45, "multi":false}
+        ],
+        "enemies":[
+            {"type":"tnt", "x":13, "y":9, "stayUntil": 41},
+            {"type":"tnt", "x":13, "y":10, "stayUntil": 41},
+            {"type":"tnt", "x":13, "y":11, "stayUntil": 41},
+            {"type":"tnt", "x":13, "y":12, "stayUntil": 41},
+            {"type":"tnt", "x":8, "y":15, "stayUntil": 41},
+            {"type":"tnt", "x":10, "y":20, "stayUntil": 41},
+            {"type":"tnt", "x":16, "y":19, "stayUntil": 41},
+            {"type":"glass", "x":20, "y":12},
+            {"type":"glass", "x":42, "y":15},
+            {"type":"glass", "x":35, "y":15},
+            {"type":"glass", "x":8, "y":10},
+            {"type":"glass", "x":9, "y":10},
+            {"type":"glass", "x":10, "y":10},
+            {"type":"glass", "x":11, "y":10},
+            {"type":"glass", "x":12, "y":10},
+            {"type":"dummyPhone", "x":16, "y":3, "level": 41,"color":"red"},
+            {"type":"dummyPhone", "x":13, "y":16, "level": 43,"color":"red"},
+            {"type":"dummyPhone", "x":14, "y":10, "level": 42,"color":"red"},
+            {"type":"dummyPhone", "x":29, "y":10, "level": 45,"color":"red"},
+            {"type": "grassgoober", "x": 7, "y": 11, "speed": 0.02},
+            {"type": "grassgoober", "x": 3, "y": 21, "speed": 0.02},
+            {"type": "grassgoober", "x": 7, "y": 24, "speed": 0.02},
+            {"type": "grassgoober", "x": 15, "y": 26, "speed": 0.02},
+            {"type": "spring", "x": 26, "y": 26, "speed": 0.02},
+            {"type": "spring", "x": 43, "y": 27, "speed": 0.02},
+            {"type": "spring", "x": 48, "y": 28, "speed": 0.02}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 0,
+            "fireflyDensity": 0.3
+        },
+        "labelColor":"#FFFFFF55",
+        "extensions":[
+            {"edge":"bottom","size":21},
+            {"edge":"right","size":38}
+        ],
+        "text":"Getting lost..."
+   },
+   "45": {
+        "world":"jungle",
+        "entityGriefing": false,
+        "cameraMode":"follow",
+        "origin": [0, 36],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 39,
+        "playerY": 12,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":3, "y": 9},
+            {"x":25, "y": 11},
+            {"x":22, "y": 2},
+            {"x":40, "y": 12},
+            {"x":10, "y": 25},
+            {"x":5, "y": 20, "amount":2}
+        ],
+        "phones":[
+            {"x":29, "y": 10, "maxCharge": 1, "goto": 41, "multi":false}
+        ],
+        "enemies":[
+            {"type":"tnt", "x":13, "y":9, "stayUntil": 41},
+            {"type":"tnt", "x":13, "y":10, "stayUntil": 41},
+            {"type":"tnt", "x":13, "y":11, "stayUntil": 41},
+            {"type":"tnt", "x":13, "y":12, "stayUntil": 41},
+            {"type":"tnt", "x":8, "y":15, "stayUntil": 41},
+            {"type":"tnt", "x":10, "y":20, "stayUntil": 41},
+            {"type":"tnt", "x":16, "y":19, "stayUntil": 41},
+            {"type":"glass", "x":20, "y":12},
+            {"type":"glass", "x":42, "y":15},
+            {"type":"glass", "x":35, "y":15},
+            {"type":"glass", "x":8, "y":10},
+            {"type":"glass", "x":9, "y":10},
+            {"type":"glass", "x":10, "y":10},
+            {"type":"glass", "x":11, "y":10},
+            {"type":"glass", "x":12, "y":10},
+            {"type":"dummyPhone", "x":16, "y":3, "level": 41,"color":"red"},
+            {"type":"dummyPhone", "x":13, "y":16, "level": 43,"color":"red"},
+            {"type":"dummyPhone", "x":14, "y":10, "level": 42,"color":"red"},
+            {"type":"dummyPhone", "x":9, "y":11, "level": 44,"color":"red"},
+            {"type": "grassgoober", "x": 7, "y": 11, "speed": 0.02},
+            {"type": "grassgoober", "x": 3, "y": 21, "speed": 0.02},
+            {"type": "grassgoober", "x": 7, "y": 24, "speed": 0.02},
+            {"type": "grassgoober", "x": 15, "y": 26, "speed": 0.02},
+            {"type": "spring", "x": 26, "y": 26, "speed": 0.02},
+            {"type": "spring", "x": 43, "y": 27, "speed": 0.02},
+            {"type": "spring", "x": 48, "y": 28, "speed": 0.02}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 0,
+            "fireflyDensity": 0.3
+        },
+        "labelColor":"#FFFFFF55",
+        "extensions":[
+            {"edge":"bottom","size":21},
+            {"edge":"right","size":38}
+        ],
+        "text":"Completing the path"
    }
 }

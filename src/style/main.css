@@ -40,6 +40,26 @@ html, body {
 #settings:hover {
     background-image: url("../../data/sprites/settings:hover.png");
 }
+button,
+a.button,
+a.setting-button {
+    transition: transform 0.1s ease;
+}
+button:hover,
+a.button:hover,
+a.setting-button:hover {
+    cursor: pointer;
+    transform: scale(1.04);
+}
+button:active,
+a.button:active,
+a.setting-button:active {
+    cursor: grabbing;
+    transform: scale(0.97);
+}
+#settings:active {
+    cursor: grabbing;
+}
 #message {
     color: white;
     font-family: "Pixelify Sans", sans-serif;
@@ -105,6 +125,12 @@ span.powery {
 
     gap: 10px;
     display: none;
+
+    user-select: none;
+    * {
+        user-select: none;
+        * {user-select: none;}
+    }
 }
 #mobileDpad legend {
     color: white;

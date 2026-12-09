@@ -22,6 +22,8 @@ export interface LevelParameters {
     tileSize: number;
     /** Tilemap layer used for player and projectile collision, usually `blocks`. */
     collisionLayer: string;
+    /** Whether entities can damage level scenery, such as TNT clearing `blockDecor`; defaults to true. */
+    entityGriefing?: boolean;
     /** Player spawn coordinates relative to the level view, in tiles. */
     playerX: number;
     playerY: number;
@@ -94,6 +96,8 @@ export interface EnemyParameters extends TilePoint {
     dir?: -1 | 1 | "up" | "down" | "left" | "right";
     /** Attack animation/movement speed. */
     attackSpeed?: number;
+    /** Level whose completion clears a TNT's saved explosion effect. */
+    stayUntil?: number;
     /** Initial on/off state for switchable entities. */
     state?: number;
     /** Whether a one-way platform permits the player to fall through. */

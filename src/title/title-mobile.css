@@ -34,13 +34,12 @@
 
     a.button:hover {
         background: #444444;
-        transform: scale(1.1);
+        transform: scale(1.04);
         cursor: pointer;
     }
-
     a.button:active {
         background: #000000;
-        transform: scale(0.9);
+        transform: scale(0.97);
         cursor: grabbing;
     }
 

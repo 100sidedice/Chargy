@@ -58,6 +58,17 @@ export default class Player {
         const y = this.input.getAxis(this.inputMap.y);
         if (x > 0) this.flip = false;
         else if (x < 0) this.flip = true;
+        if (window.flightMode) {
+            this.abilityWasPressed = abilityPressed;
+            this.inWire = false;
+            this.wireHash = null;
+            this.wireHitbox = null;
+            this.vx = 0;
+            this.vy = 0;
+            this.x += x * 0.1;
+            this.y += y * 0.1;
+            return;
+        }
         const canUseAbility = useAbility && this.name === "chargy" && this.charge >= 2;
         const abilityColor = this.charge >= 2 && this.charge < 3 ? "#ff0000" : "#00FFFF";
         // charge particles
@@ -199,6 +210,7 @@ export default class Player {
         return this.overchargedImage;
     }
     collide(extraCollisions = [], onCollide = ()=>{}) {
+        if (window.flightMode) return;
         this.collidingSides = {top: false, bottom: false, left: false, right: false};
         for (let poly of this.world.getCollisions()){
             let bounce = 0;

@@ -16,6 +16,9 @@ export default class Phone {
         this.charge = 0;
         this.maxCharge = maxCharge;
         this.connectedPlayers = [];
+        this.completed = Boolean(
+            this.load && window.saver?.getData("completedLevels", this.load, this.goto)
+        );
         this.attackHitbox = {
             "shape": "circle",
             "x": this.x + this.w/2,
@@ -96,9 +99,12 @@ export default class Phone {
         if (this.load === "spacestation") image = this.world.images["purplephone"];
         if (this.load === "factory") image = this.world.images["orangephone"];
         const frameWidth = image.width / 12; // assuming 11 frames in a row
-        if(this.charge>0) ctx.drawImage(image, this.frame * frameWidth, 0, frameWidth, image.height, this.x, this.y, this.w, this.h);
-        if(this.charge<=0) ctx.drawImage(image, 0 * frameWidth, 0, frameWidth, image.height, this.x, this.y, this.w, this.h);
-        if(this.charge>=this.maxCharge) ctx.drawImage(image, 11 * frameWidth, 0, frameWidth, image.height, this.x, this.y, this.w, this.h);
+        const frame = this.completed || this.charge >= this.maxCharge
+            ? 11
+            : this.charge > 0
+                ? this.frame
+                : 0;
+        ctx.drawImage(image, frame * frameWidth, 0, frameWidth, image.height, this.x, this.y, this.w, this.h);
         
         // if goto is set to a level, display level number on phone
         if (this.load) {

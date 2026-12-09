@@ -15,6 +15,20 @@ import CutsceneManager from "../camera/CutsceneManager.js";
 
 const CAMERA_EXTENSION_DELAY = 100;
 
+function drawPositionLabel(ctx, x, y, labelX, labelY) {
+    ctx.save();
+    ctx.font = "0.2px monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.lineWidth = 0.03;
+    ctx.strokeStyle = "black";
+    ctx.fillStyle = "white";
+    const label = `(${x.toFixed(2)}, ${y.toFixed(2)})`;
+    ctx.strokeText(label, labelX, labelY);
+    ctx.fillText(label, labelX, labelY);
+    ctx.restore();
+}
+
 export default class World {
     constructor(canvas, ctx, rasterizeCanvas){
         this.rasterizeCanvas = rasterizeCanvas;
@@ -617,6 +631,14 @@ export default class World {
                             ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
                             ctx.strokeRect(rect.x, rect.y, rect.w, rect.h);
                         }
+                        const positionX = Number.isFinite(entity.x) ? entity.x : entity.data?.x;
+                        const positionY = Number.isFinite(entity.y) ? entity.y : entity.data?.y;
+                        if (Number.isFinite(positionX) && Number.isFinite(positionY)) {
+                            const hitbox = entity.attackHitbox;
+                            const labelX = hitbox.shape === "circle" ? hitbox.x : hitbox.x + hitbox.w / 2;
+                            const labelY = hitbox.shape === "circle" ? hitbox.y + hitbox.r : hitbox.y + hitbox.h;
+                            drawPositionLabel(ctx, positionX, positionY, labelX, labelY + 0.08);
+                        }
                     }
                     // and paths
                     if(entity.path){
@@ -657,6 +679,7 @@ export default class World {
                                 ctx.beginPath();
                                 ctx.arc(hitbox.x+0.5, hitbox.y+0.5, hitbox.radius, 0, 2 * Math.PI);
                                 ctx.stroke();
+                                drawPositionLabel(ctx, hitbox.x, hitbox.y, hitbox.x + 0.5, hitbox.y + hitbox.radius + 0.08);
                             } else {
                                 ctx.strokeRect(hitbox.x, hitbox.y, hitbox.w, hitbox.h);
                             }
@@ -685,6 +708,7 @@ export default class World {
                     ctx.beginPath();
                     ctx.arc(player.x+0.5, player.y+0.5, 0.5, 0, 2 * Math.PI);
                     ctx.stroke();
+                    drawPositionLabel(ctx, player.x, player.y, player.x + 0.5, player.y + 1.08);
                 });
                 ctx.strokeStyle = "red";
                 ctx.lineWidth = 0.05;
@@ -730,6 +754,7 @@ export default class World {
         this.Camera.pop(ctx);
     }
     update(){ 
+        const flightMode = window.flightMode === true;
         // debug commands
         // instant level switch
         if (window.switchLevel){
@@ -738,7 +763,7 @@ export default class World {
                 window.switchLevel = null;
             });
         }
-        if (this.hoardMode){
+        if (this.hoardMode && !flightMode){
             // teleport random player to player1
             const now = performance.now();
             if (now - this.lastHoardTeleport > 100) {
@@ -799,6 +824,7 @@ export default class World {
             console.log("- window.displayLevels = true  | Displays all levels in console");
             console.log("- window.testCamera = 1  | test phone transition effect");
             console.log("- window.showHitboxes = true/false  | toggle hitbox display");
+            console.log("- window.flightMode = true/false  | fly freely through levels");
             window.debug = undefined;
         }
         
@@ -821,52 +847,59 @@ export default class World {
             const chargy = Object.values(this.players).find(player => player.name === "chargy");
             this.mobileAbilityButton.classList.toggle("hidden", !chargy || chargy.charge < 2);
         }
-        Object.values(this.entities).forEach(entity => entity.update());
-        Object.values(this.phones).forEach(phone => phone.update());
-        this.lighting.update();
-
-        // option 1,check all phones - if all are fully charged, start level transition
-        const allCharged = Object.values(this.phones)
-            .filter(e => e instanceof Phone)
-            .filter(phone => phone.load === null || phone.load === undefined) // since phones with 'load' are more for secret/level-select purposes
-            .every(phone => phone.charge >= phone.maxCharge);
-
-        if (allCharged && !this.levelTransition.active) {
-            this.levelTransition.active = true;
-            console.log(this.phones)
-
-            const firstPhone = this.phones["phone0"];
-            queueMicrotask(() => {
-                this.startPhoneTransition(firstPhone);
-            });
+        if (flightMode) {
+            this.lighting.enabled = false;
+            this.lighting.signature = null;
+        } else {
+            Object.values(this.entities).forEach(entity => entity.update());
+            Object.values(this.phones).forEach(phone => phone.update());
+            this.lighting.update();
         }
-        // option 2, if a phone has 'load', then start transition immediately on charge, and load the specified world instead of next level
-        if (!this.levelTransition.active) {
-            let phoneGroup = this.phones;
-            phoneGroup = Object.values(phoneGroup).filter(phone => phone.load);
-            Object.values(this.phones).forEach(phone => {
-                if (phone.chargeable && !phone.otherData?.multi){
-                    // if the phone was charged, and has a hash + saveUntil, save state to window.saver
-                    if (phone.charge >= phone.maxCharge && phone.otherData?.hash && phone.otherData?.saveUntil) {
-                        let savedPhones = window.saver.getData("phones") ?? {};
-                        savedPhones[phone.otherData.hash] = {
-                            charge: phone.charge,
-                            saveUntil: phone.otherData.saveUntil
-                        };
-                        window.saver.setData(savedPhones, "phones");
+
+        if (!flightMode) {
+            // option 1,check all phones - if all are fully charged, start level transition
+            const allCharged = Object.values(this.phones)
+                .filter(e => e instanceof Phone)
+                .filter(phone => phone.load === null || phone.load === undefined) // since phones with 'load' are more for secret/level-select purposes
+                .every(phone => phone.charge >= phone.maxCharge);
+
+            if (allCharged && !this.levelTransition.active) {
+                this.levelTransition.active = true;
+                console.log(this.phones)
+
+                const firstPhone = this.phones["phone0"];
+                queueMicrotask(() => {
+                    this.startPhoneTransition(firstPhone);
+                });
+            }
+            // option 2, if a phone has 'load', then start transition immediately on charge, and load the specified world instead of next level
+            if (!this.levelTransition.active) {
+                let phoneGroup = this.phones;
+                phoneGroup = Object.values(phoneGroup).filter(phone => phone.load);
+                Object.values(this.phones).forEach(phone => {
+                    if (phone.chargeable && !phone.otherData?.multi){
+                        // if the phone was charged, and has a hash + saveUntil, save state to window.saver
+                        if (phone.charge >= phone.maxCharge && phone.otherData?.hash && phone.otherData?.saveUntil) {
+                            let savedPhones = window.saver.getData("phones") ?? {};
+                            savedPhones[phone.otherData.hash] = {
+                                charge: phone.charge,
+                                saveUntil: phone.otherData.saveUntil
+                            };
+                            window.saver.setData(savedPhones, "phones");
+                        }
+                        if(phone.charge >= phone.maxCharge) {
+                            this.levelTransition.active = true;
+                            queueMicrotask(() => {
+                                this.startPhoneTransition(phone);
+                            });
+                        }
                     }
-                    if(phone.charge >= phone.maxCharge) {
-                        this.levelTransition.active = true;
-                        queueMicrotask(() => {
-                            this.startPhoneTransition(phone);
-                        });
-                    }
-                }
-            });
+                });
+            }
         }
 
         // if multiple players, if they are close enough to each other, steal charge from the one with more charge to the one with less charge
-        Object.values(this.players).forEach(player => {
+        if (!flightMode) Object.values(this.players).forEach(player => {
             Object.values(this.players).forEach(otherPlayer => {
                 if (player === otherPlayer) return;
                 const dx = player.x - otherPlayer.x;
@@ -906,7 +939,7 @@ export default class World {
         }
 
         // update handlers
-        Object.values(this.updateHandlers).forEach(handler => handler());
+        if (!flightMode) Object.values(this.updateHandlers).forEach(handler => handler());
 
         // Camera test
         if (!window.testCamera) return; // only run if testCamera is set to true (for testing purposes, so we can easily turn it on and off without deleting code)
@@ -1138,6 +1171,7 @@ export default class World {
         });
         // create enemies based on level data
         if(this.levelData[this.level].enemies){
+            const savedTnt = window.saver.getData("tnt") ?? {};
             this.levelData[this.level].enemies.forEach((enemyData, index) => {
                 const resolvedEnemyData = { ...enemyData };
                 if (resolvedEnemyData.type === "rocktobot" && resolvedEnemyData.range === undefined) {
@@ -1145,6 +1179,15 @@ export default class World {
                 }
                 if (resolvedEnemyData.type === "grassgoober" && resolvedEnemyData.path === undefined) {
                     resolvedEnemyData.path = this.detectGrassGooberPath(resolvedEnemyData);
+                }
+                const tntId = `${this.world}_${resolvedEnemyData.x}_${resolvedEnemyData.y}`;
+                if (resolvedEnemyData.type === "tnt" && resolvedEnemyData.stayUntil !== undefined &&
+                    savedTnt[tntId]?.stayUntil === resolvedEnemyData.stayUntil) {
+                    if (savedTnt[tntId].blockDecor?.length) {
+                        const tnt = createMonsters(resolvedEnemyData.type, this, this.images[resolvedEnemyData.type], this.spriteData[resolvedEnemyData.type], resolvedEnemyData);
+                        tnt.clearBlockDecor();
+                    }
+                    return;
                 }
                 this.entities[`enemy${index}`] = createMonsters(resolvedEnemyData.type, this, this.images[resolvedEnemyData.type], this.spriteData[resolvedEnemyData.type], resolvedEnemyData);
                 this.entities[`enemy${index}`].onDeath = () => {
@@ -1195,6 +1238,26 @@ export default class World {
 
     }
     async startPhoneTransition(phone) {
+        if (this.world !== "spacestation" && !phone.load && phone.goto !== this.level) {
+            const completedLevels = window.saver.getData("completedLevels") ?? {};
+            completedLevels[this.world] ??= {};
+            completedLevels[this.world][this.level] = true;
+            window.saver.setData(completedLevels, "completedLevels");
+            const savedTnt = window.saver.getData("tnt") ?? {};
+            for (const id in savedTnt) {
+                const tntData = savedTnt[id];
+                if (tntData.stayUntil !== this.level) continue;
+                if (tntData.world === this.world) {
+                    const layer = this.tilemap.layers.blockDecor;
+                    tntData.blockDecor.forEach(({ index, tile }) => {
+                        layer.tiles[index] = tile;
+                    });
+                }
+                delete savedTnt[id];
+            }
+            window.saver.setData(savedTnt, "tnt");
+            window.saver.save();
+        }
         await this.Camera.clearKeyframes();
         this.Camera.addKeyframe("start", createKeyframe({
             "name": "start",
