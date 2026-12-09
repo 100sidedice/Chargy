@@ -15,17 +15,21 @@ import CutsceneManager from "../camera/CutsceneManager.js";
 
 const CAMERA_EXTENSION_DELAY = 100;
 
-function drawPositionLabel(ctx, x, y, labelX, labelY) {
+function drawPositionLabel(ctx, x, y, labelX, labelY, trueTileSize) {
+    const transform = ctx.getTransform();
+    const screenX = transform.a * labelX + transform.c * labelY + transform.e;
+    const screenY = transform.b * labelX + transform.d * labelY + transform.f;
     ctx.save();
-    ctx.font = "0.2px monospace";
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.font = `${0.2 * trueTileSize}px Pixelify Sans`;
     ctx.textAlign = "center";
     ctx.textBaseline = "top";
-    ctx.lineWidth = 0.03;
+    ctx.lineWidth = 0.03 * trueTileSize;
     ctx.strokeStyle = "black";
     ctx.fillStyle = "white";
     const label = `(${x.toFixed(2)}, ${y.toFixed(2)})`;
-    ctx.strokeText(label, labelX, labelY);
-    ctx.fillText(label, labelX, labelY);
+    ctx.strokeText(label, screenX, screenY);
+    ctx.fillText(label, screenX, screenY);
     ctx.restore();
 }
 
@@ -637,7 +641,7 @@ export default class World {
                             const hitbox = entity.attackHitbox;
                             const labelX = hitbox.shape === "circle" ? hitbox.x : hitbox.x + hitbox.w / 2;
                             const labelY = hitbox.shape === "circle" ? hitbox.y + hitbox.r : hitbox.y + hitbox.h;
-                            drawPositionLabel(ctx, positionX, positionY, labelX, labelY + 0.08);
+                            drawPositionLabel(ctx, positionX, positionY, labelX, labelY + 0.08, trueTileSize);
                         }
                     }
                     // and paths
@@ -679,7 +683,7 @@ export default class World {
                                 ctx.beginPath();
                                 ctx.arc(hitbox.x+0.5, hitbox.y+0.5, hitbox.radius, 0, 2 * Math.PI);
                                 ctx.stroke();
-                                drawPositionLabel(ctx, hitbox.x, hitbox.y, hitbox.x + 0.5, hitbox.y + hitbox.radius + 0.08);
+                                drawPositionLabel(ctx, hitbox.x, hitbox.y, hitbox.x + 0.5, hitbox.y + hitbox.radius + 0.08, trueTileSize);
                             } else {
                                 ctx.strokeRect(hitbox.x, hitbox.y, hitbox.w, hitbox.h);
                             }
@@ -708,7 +712,7 @@ export default class World {
                     ctx.beginPath();
                     ctx.arc(player.x+0.5, player.y+0.5, 0.5, 0, 2 * Math.PI);
                     ctx.stroke();
-                    drawPositionLabel(ctx, player.x, player.y, player.x + 0.5, player.y + 1.08);
+                    drawPositionLabel(ctx, player.x, player.y, player.x + 0.5, player.y + 1.08, trueTileSize);
                 });
                 ctx.strokeStyle = "red";
                 ctx.lineWidth = 0.05;
@@ -1026,8 +1030,7 @@ export default class World {
         // update text
         document.getElementById("Label").innerText = this.levelData[this.level]["text"];
 
-        document.getElementById("Label").style.color =
-            this.levelData[this.level].labelColor ?? "#000000AA";
+        document.getElementById("Label").style.color = this.levelData[this.level].labelColor ?? "#000000AA";
         const nextX = this.levelData[this.level].origin[0];
         const nextY = this.levelData[this.level].origin[1];
         const nextW = this.levelData[this.level].size[0];
@@ -1441,6 +1444,10 @@ window.addEventListener("keydown", (e) => {
         console.log("Stopped tracking player.");
         clearInterval(timer);
         timer = null;
+    }
+    if (e.ctrlKey && e.key === "d"){
+        window.showHitboxes = !window.showHitboxes;
+        window.flightMode = !window.flightMode;
     }
 });
 window.trackPlayer = (playery="player1")=>{

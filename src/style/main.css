@@ -12,7 +12,6 @@ html, body {
     overscroll-behavior-y: contain;
 }
 #Label {
-    /*pixilfy sans as font?*/
     font-family: "Pixelify Sans", sans-serif;
     font-size: 3em;
     color: #00000099;
@@ -28,7 +27,6 @@ html, body {
     background-color: transparent;
     background-image: url("../../data/sprites/settings.png");
     background-size: cover;
-    /*make it pixelated*/
     image-rendering: pixelated;
     width: 5em;
     height: 5em;
