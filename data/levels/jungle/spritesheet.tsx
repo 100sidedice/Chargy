@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.11.0" name="spritesheet" tilewidth="16" tileheight="16" tilecount="190" columns="10">
-  <image source="spritesheet.tileset.png" width="160" height="304"/>
+<tileset version="1.10" tiledversion="1.11.0" name="spritesheet" tilewidth="16" tileheight="16" tilecount="200" columns="10">
+  <image source="spritesheet.tileset.png" width="160" height="320"/>
   <tile id="0">
     <properties>
       <property name="source_anim" value="bg"/>
@@ -929,6 +929,24 @@
     <properties>
       <property name="source_anim" value="tnt"/>
       <property name="source_index" type="int" value="0"/>
+    </properties>
+  </tile>
+  <tile id="190">
+    <properties>
+      <property name="source_anim" value="bg"/>
+      <property name="source_index" type="int" value="35"/>
+    </properties>
+  </tile>
+  <tile id="191">
+    <properties>
+      <property name="source_anim" value="bg"/>
+      <property name="source_index" type="int" value="12"/>
+    </properties>
+  </tile>
+  <tile id="192">
+    <properties>
+      <property name="source_anim" value="bg"/>
+      <property name="source_index" type="int" value="33"/>
     </properties>
   </tile>
 </tileset>

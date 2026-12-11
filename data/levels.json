@@ -1772,5 +1772,89 @@
             {"edge":"right","size":38}
         ],
         "text":"Completing the path"
+   },
+   "46": {
+        "world":"jungle",
+        "entityGriefing": true,
+        "cameraMode":"follow",
+        "origin": [59, 0],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 8,
+        "playerY": 11,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":8, "y": 6},
+            {"x":10, "y": 7, "amount": 2},
+            {"x":20, "y": 14, "amount": 2},
+            {"x":6, "y": 11} 
+        ],
+        "phones":[
+            {"x":16, "y": 3, "maxCharge": 1, "goto": 37, "multi":false}
+        ],
+        "enemies":[
+            {"type":"tnt", "x":9, "y":7, "stayUntil": 46},
+            {"type":"tnt", "x":14, "y":4, "stayUntil": 41},
+            {"type":"tnt", "x":10, "y":13, "stayUntil": 41},
+            {"type":"glass", "x":11, "y":7},
+            {"type":"glass", "x":8, "y":13},
+            {"type":"dummyPhone", "x":10, "y":16, "level": 47,"color":"red"},
+            {"type": "spring", "x": 2, "y": 14, "speed": 0.02},
+            {"type": "spring", "x": 14, "y": 21, "speed": 0.02}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 0,
+            "fireflyDensity": 0.3
+        },
+        "labelColor":"#FFFFFF55",
+        "extensions":[
+            {"edge":"bottom","size":14},
+            {"edge":"right","size":6}
+        ],
+        "text":"Setting up for success"
+   },
+   "47": {
+        "world":"jungle",
+        "entityGriefing": true,
+        "cameraMode":"follow",
+        "origin": [59, 0],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 9,
+        "playerY": 6,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":8, "y": 6},
+            {"x":10, "y": 7, "amount": 2},
+            {"x":20, "y": 14, "amount": 2},
+            {"x":6, "y": 11} 
+        ],
+        "phones":[
+            {"x":10, "y": 16, "maxCharge": 1, "goto": 46, "multi":false}
+        ],
+        "enemies":[
+            {"type":"tnt", "x":9, "y":7, "stayUntil": 46},
+            {"type":"tnt", "x":14, "y":4, "stayUntil": 41},
+            {"type":"tnt", "x":10, "y":13, "stayUntil": 41},
+            {"type":"glass", "x":11, "y":7},
+            {"type":"glass", "x":8, "y":13},
+            {"type":"dummyPhone", "x":16, "y":3, "level": 46,"color":"red"},
+            {"type": "spring", "x": 2, "y": 14, "speed": 0.02},
+            {"type": "spring", "x": 14, "y": 21, "speed": 0.02}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 0,
+            "fireflyDensity": 0.3
+        },
+        "labelColor":"#FFFFFF55",
+        "extensions":[
+            {"edge":"bottom","size":14},
+            {"edge":"right","size":6}
+        ],
+        "text":"Finishing things off"
    }
 }
