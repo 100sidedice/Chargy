@@ -3,6 +3,7 @@ const MAX_RADIUS = 24;
 const LIGHT_DEFAULTS = {
     "player": {"radius": 3, "intensity": 0.95},
     "battery": {"radius": 4, "intensity": 0.75},
+    "spawn": {"radius": 1, "intensity": 0.75},
     "roboGoober": {"radius": 4, "intensity": 0.65},
     "rocktobot": {"radius": 4, "intensity": 0.7},
     "lava": {"radius": 5, "intensity": 0.75},

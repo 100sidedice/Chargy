@@ -15,24 +15,6 @@ import CutsceneManager from "../camera/CutsceneManager.js";
 
 const CAMERA_EXTENSION_DELAY = 100;
 
-function drawPositionLabel(ctx, x, y, labelX, labelY, trueTileSize) {
-    const transform = ctx.getTransform();
-    const screenX = transform.a * labelX + transform.c * labelY + transform.e;
-    const screenY = transform.b * labelX + transform.d * labelY + transform.f;
-    ctx.save();
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.font = `${0.2 * trueTileSize}px Pixelify Sans`;
-    ctx.textAlign = "center";
-    ctx.textBaseline = "top";
-    ctx.lineWidth = 0.03 * trueTileSize;
-    ctx.strokeStyle = "black";
-    ctx.fillStyle = "white";
-    const label = `(${x.toFixed(2)}, ${y.toFixed(2)})`;
-    ctx.strokeText(label, screenX, screenY);
-    ctx.fillText(label, screenX, screenY);
-    ctx.restore();
-}
-
 export default class World {
     constructor(canvas, ctx, rasterizeCanvas){
         this.rasterizeCanvas = rasterizeCanvas;
@@ -44,6 +26,7 @@ export default class World {
         this.images = {};
         this.canvas = canvas;
         this.ctx = ctx;
+        this.textRenderQueue = [];
         this.viewSize = null;
         this.extensionPadding = { left: 0, right: 0, top: 0, bottom: 0 };
         this.regionBounds = { left: 0, top: 0, right: 0, bottom: 0 };
@@ -154,7 +137,7 @@ export default class World {
         }
         return range;
     }
-    detectGrassGooberPath(enemyData) {
+    detectGooberPatrolPath(enemyData) {
         const y = Math.floor(enemyData.y);
         let left = Math.floor(enemyData.x);
         let right = left;
@@ -495,12 +478,46 @@ export default class World {
             trueTileSize
         ];
     }
+    /** Queue centered text at world coordinates; size is measured in tiles. */
+    drawText(text, x, y, color = "white", size = 0.2, outlineColor = null) {
+        const transform = this.ctx.getTransform();
+        this.textRenderQueue.push({
+            text: String(text),
+            x: transform.a * x + transform.c * y + transform.e,
+            y: transform.b * x + transform.d * y + transform.f,
+            color,
+            size,
+            outlineColor
+        });
+    }
+    drawTextLayer(ctx) {
+        if (this.textRenderQueue.length === 0) return;
+
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        this.textRenderQueue.forEach(({ text, x, y, color, size, outlineColor }) => {
+            const fontSize = size * this.trueTileSize;
+            ctx.font = `${fontSize}px Pixelify Sans`;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "top";
+            ctx.fillStyle = color;
+            if (outlineColor) {
+                ctx.lineWidth = 0.03 * this.trueTileSize;
+                ctx.strokeStyle = outlineColor;
+                ctx.strokeText(text, x, y);
+            }
+            ctx.fillText(text, x, y);
+        });
+        ctx.restore();
+        this.textRenderQueue.length = 0;
+    }
     draw(ctx) {
+        this.textRenderQueue.length = 0;
         ctx.fillStyle = "black";    
         ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
         const { xOffset, yOffset, trueTileSize } = this.getBaseCamera();
-
+        this.trueTileSize = trueTileSize;
         this.Camera.push(ctx, {
             cameraX: xOffset,
             cameraY: yOffset,
@@ -641,10 +658,16 @@ export default class World {
                             const hitbox = entity.attackHitbox;
                             const labelX = hitbox.shape === "circle" ? hitbox.x : hitbox.x + hitbox.w / 2;
                             const labelY = hitbox.shape === "circle" ? hitbox.y + hitbox.r : hitbox.y + hitbox.h;
-                            drawPositionLabel(ctx, positionX, positionY, labelX, labelY + 0.08, trueTileSize);
+                            this.drawText(
+                                `(${positionX.toFixed(2)}, ${positionY.toFixed(2)})`,
+                                labelX,
+                                labelY + 0.08,
+                                "white",
+                                0.2,
+                                "black"
+                            );
                         }
                     }
-                    // and paths
                     if(entity.path){
                         ctx.strokeStyle = "purple";
                         ctx.lineWidth = 0.05;
@@ -683,7 +706,14 @@ export default class World {
                                 ctx.beginPath();
                                 ctx.arc(hitbox.x+0.5, hitbox.y+0.5, hitbox.radius, 0, 2 * Math.PI);
                                 ctx.stroke();
-                                drawPositionLabel(ctx, hitbox.x, hitbox.y, hitbox.x + 0.5, hitbox.y + hitbox.radius + 0.08, trueTileSize);
+                                this.drawText(
+                                    `(${hitbox.x.toFixed(2)}, ${hitbox.y.toFixed(2)})`,
+                                    hitbox.x + 0.5,
+                                    hitbox.y + hitbox.radius + 0.08,
+                                    "white",
+                                    0.2,
+                                    "black"
+                                );
                             } else {
                                 ctx.strokeRect(hitbox.x, hitbox.y, hitbox.w, hitbox.h);
                             }
@@ -712,7 +742,14 @@ export default class World {
                     ctx.beginPath();
                     ctx.arc(player.x+0.5, player.y+0.5, 0.5, 0, 2 * Math.PI);
                     ctx.stroke();
-                    drawPositionLabel(ctx, player.x, player.y, player.x + 0.5, player.y + 1.08, trueTileSize);
+                    this.drawText(
+                        `(${player.x.toFixed(2)}, ${player.y.toFixed(2)})`,
+                        player.x + 0.5,
+                        player.y + 1.08,
+                        "white",
+                        0.2,
+                        "black"
+                    );
                 });
                 ctx.strokeStyle = "red";
                 ctx.lineWidth = 0.05;
@@ -752,6 +789,7 @@ export default class World {
             regionY - this.extensionPadding.top * trueTileSize,
             trueTileSize
         );
+        this.drawTextLayer(ctx);
         ctx.restore();
         this.Camera.pop(ctx);
         this.Camera.push(ctx);
@@ -1180,8 +1218,9 @@ export default class World {
                 if (resolvedEnemyData.type === "rocktobot" && resolvedEnemyData.range === undefined) {
                     resolvedEnemyData.range = this.detectRocktobotRange(resolvedEnemyData);
                 }
-                if (resolvedEnemyData.type === "grassgoober" && resolvedEnemyData.path === undefined) {
-                    resolvedEnemyData.path = this.detectGrassGooberPath(resolvedEnemyData);
+                if ((resolvedEnemyData.type === "grassgoober" || resolvedEnemyData.type === "roboGoober") &&
+                    resolvedEnemyData.path === undefined) {
+                    resolvedEnemyData.path = this.detectGooberPatrolPath(resolvedEnemyData);
                 }
                 const tntId = `${this.world}_${resolvedEnemyData.x}_${resolvedEnemyData.y}`;
                 if (resolvedEnemyData.type === "tnt" && resolvedEnemyData.stayUntil !== undefined &&
@@ -1198,6 +1237,15 @@ export default class World {
                     this.updateCollisions();
                 };
             });
+        }
+        // Spawn points
+        if (this.levelData[this.level].connectedTo){
+            for (let level of this.levelData[this.level].connectedTo){
+                console.log(level)
+                this.entities[`spawn${level}`] = createMonsters("spawn", this, this.images["spawn"], this.spriteData["spawn"], {"x":this.levelData[level].playerX, "y":this.levelData[level].playerY, "level": level, "connectedTo": this.levelData[level].connectedTo ?? [level]})
+            }
+        } else {
+            this.entities[`spawn`] = createMonsters("spawn", this, this.images["spawn"], this.spriteData["spawn"], {"x":this.playerStart.x, "y":this.playerStart.y, "level":this.level})
         }
         // batteries
         if(this.levelData[this.level].batteries) {

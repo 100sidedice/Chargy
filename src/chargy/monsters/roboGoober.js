@@ -12,7 +12,9 @@ export default class RoboGoober {
         this.currentAnimation = "walk";
         this.frame = 0;
         this.path = data.path;
-        this.speed = data.speed;
+        this.patrolSpeed = data.speed ?? 0.02;
+        this.attackSpeed = data.attackSpeed ?? 0.1;
+        this.speed = this.patrolSpeed;
         this.nextPoint = 1;
         this.frameTimer = 0;
         this.lastDir = 1;
@@ -51,7 +53,7 @@ export default class RoboGoober {
             this.currentAnimation = "walk";
             this.frame = 0;
             this.frameTimer = 0;
-            this.speed = this.data.speed;
+            this.speed = this.patrolSpeed;
         }
     }
     update(){
@@ -61,6 +63,12 @@ export default class RoboGoober {
             this.currentAnimation = "off";
             this.frame = 0;
             return;
+        }
+        if (this.currentAnimation === "off") {
+            this.currentAnimation = "walk";
+            this.frame = 0;
+            this.frameTimer = 0;
+            this.speed = this.patrolSpeed;
         }
         const anim = this.animations[this.currentAnimation];
         const frameRate = anim.frameRate
@@ -77,12 +85,12 @@ export default class RoboGoober {
             this.currentAnimation = "attack";
             this.frame = 1;
             this.frameTimer = 0;
-            this.speed = this.data.attackSpeed;
+            this.speed = this.attackSpeed;
             this.attackLoops = 0;
         }
         if(this.currentAnimation === "attack" && this.frame === 0 && this.attackLoops >10){
             this.currentAnimation = "walk";
-            this.speed = this.data.speed;
+            this.speed = this.patrolSpeed;
             this.frame = 0;
             this.frameTimer = 0;
             this.attackLoops = 0;
@@ -125,11 +133,6 @@ export default class RoboGoober {
             }else {
                 this.rot = 0;
             }
-        }
-        if (this.currentAnimation === "off" && this.world.buttonState % 2 === this.state) {
-            this.currentAnimation = "walk";
-            this.frame = 0;
-            this.frameTimer = 0;
         }
         this.collide();
     }

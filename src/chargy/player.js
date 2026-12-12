@@ -12,7 +12,8 @@ export default class Player {
         this.canJump = false;
         this.canBounce = false;
         this.flip = false; 
-        this.abilityWasPressed = false;
+        this.hotKey = false;
+        this.hotKeyPressed = false;
         this.chargePulses = [];
         this.gravity = 0.008;
         this.inputMap = inputMap;
@@ -48,8 +49,9 @@ export default class Player {
     }
     update(){
         const abilityPressed = this.input.getAxis("Ability") > 0;
-        const useAbility = abilityPressed && !this.abilityWasPressed;
-        this.abilityWasPressed = abilityPressed;
+        this.hotKeyPressed = abilityPressed && !this.hotKey;
+        const useAbility = this.hotKeyPressed;
+        this.hotKey = abilityPressed;
         if(this.world.levelTransition.active) {
             this.chargePulses = [];
             return;
@@ -59,7 +61,6 @@ export default class Player {
         if (x > 0) this.flip = false;
         else if (x < 0) this.flip = true;
         if (window.flightMode) {
-            this.abilityWasPressed = abilityPressed;
             this.inWire = false;
             this.wireHash = null;
             this.wireHitbox = null;

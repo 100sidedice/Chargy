@@ -161,6 +161,7 @@ export interface LevelLighting {
 export type LightSourceKind =
     | "player"       // 6 tiles / 0.95; radius increases by 1 while charged
     | "battery"      // 4 tiles / 0.75
+    | "spawn"        // 2 tiles / 0.75
     | "roboGoober"   // 4 tiles / 0.65
     | "rocktobot"    // 4 tiles / 0.7
     | "lava"         // 5 tiles / 0.75

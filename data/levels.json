@@ -1473,6 +1473,7 @@
         "collisionLayer": "blocks",
         "playerX": 12,
         "playerY": 6,
+        "connectedTo":[41,42,43,44,45],
         "startingCharge": 0,
         "batteries":[
             {"x":3, "y": 9},
@@ -1535,6 +1536,7 @@
         "collisionLayer": "blocks",
         "playerX": 8,
         "playerY": 4,
+        "connectedTo":[41,42,43,44,45],
         "startingCharge": 0,
         "batteries":[
             {"x":3, "y": 9},
@@ -1597,6 +1599,7 @@
         "collisionLayer": "blocks",
         "playerX": 22,
         "playerY": 2,
+        "connectedTo":[41,42,43,44,45],
         "startingCharge": 0,
         "batteries":[
             {"x":3, "y": 9},
@@ -1659,6 +1662,7 @@
         "collisionLayer": "blocks",
         "playerX": 23,
         "playerY": 11,
+        "connectedTo":[41,42,43,44,45],
         "startingCharge": 0,
         "batteries":[
             {"x":3, "y": 9},
@@ -1721,6 +1725,7 @@
         "collisionLayer": "blocks",
         "playerX": 39,
         "playerY": 12,
+        "connectedTo":[41,42,43,44,45],
         "startingCharge": 0,
         "batteries":[
             {"x":3, "y": 9},
@@ -1783,6 +1788,7 @@
         "collisionLayer": "blocks",
         "playerX": 8,
         "playerY": 11,
+        "connectedTo":[46, 47],
         "startingCharge": 0,
         "batteries":[
             {"x":8, "y": 6},
@@ -1825,6 +1831,7 @@
         "collisionLayer": "blocks",
         "playerX": 9,
         "playerY": 6,
+        "connectedTo":[46, 47],
         "startingCharge": 0,
         "batteries":[
             {"x":8, "y": 6},
@@ -1854,6 +1861,65 @@
         "extensions":[
             {"edge":"bottom","size":14},
             {"edge":"right","size":6}
+        ],
+        "text":"Finishing things off"
+   },
+   "48": {
+        "world":"jungle",
+        "entityGriefing": true,
+        "cameraMode":"follow",
+        "origin": [28, 20],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 10,
+        "playerY": 7,
+        "startingCharge": 0,
+        "batteries":[
+            {"x":41, "y": 11},
+            {"x":34, "y": 12, "amount": 2}
+        ],
+        "phones":[
+            {"x":-16, "y": 6, "maxCharge": 1, "goto": 41, "multi":false},
+            {"x":16, "y": 6, "maxCharge": 1, "goto": 101, "load":"spacestation","multi":false}
+        ],
+        "enemies":[
+            {"type":"tnt", "x":14, "y":6},
+            {"type":"tnt", "x":23, "y":12},
+            {"type":"tnt", "x":25, "y":12},
+            {"type":"tnt", "x":26, "y":12},
+            {"type":"tnt", "x":27, "y":12},
+            {"type":"tnt", "x":28, "y":12},
+            {"type":"tnt", "x":29, "y":12},
+            {"type":"tnt", "x":30, "y":12},
+            {"type":"tnt", "x":31, "y":12},
+            {"type":"tnt", "x":32, "y":12},
+            {"type":"tnt", "x":33, "y":12},
+            {"type":"glass", "x":20, "y":6},
+            {"type": "grassgoober", "x": 34, "y": 9, "speed": 0.02},
+            {"type": "grassgoober", "x": 35, "y": 9, "speed": 0.02},
+            {"type": "grassgoober", "x": 36, "y": 9, "speed": 0.02},
+            {"type": "grassgoober", "x": 31, "y": 7, "speed": 0.02},
+            {"type": "grassgoober", "x": 28, "y": 7, "speed": 0.02},
+            {"type": "grassgoober", "x": 9, "y": 10, "speed": 0.02},
+            {"type": "grassgoober", "x": 11, "y": 10, "speed": 0.02},
+            {"type": "roboGoober", "x": 44, "y": 14, "speed": 0.02},
+            {"type": "spring", "x": 16, "y": 14, "speed": 0.02},
+            {"type": "spring", "x": 21, "y": 15, "speed": 0.02},
+            {"type": "spring", "x": 24, "y": 14, "speed": 0.02},
+            {"type": "rocktobot", "x":38, "y": 14, "dir":1},
+            {"type": "button", "x":45, "y":15, "state": 1},
+            {"type": "button", "x":46, "y":14, "state": 0}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 0,
+            "fireflyDensity": 0.3
+        },
+        "labelColor":"#FFFFFF55",
+        "extensions":[
+            {"edge":"bottom","size":15},
+            {"edge":"right","size":35}
         ],
         "text":"Finishing things off"
    }

@@ -15,6 +15,7 @@ import Spring from "./spring.js";
 import TNT from "./tnt.js";
 import Firefly from "./firefly.js";
 import DummyPhone from "./dummyPhone.js";
+import Spawn from "./spawn.js"
 
 export default function createMonsters(type, world, img=null, spriteData=null, monsterData=null){
     switch(type){
@@ -35,6 +36,7 @@ export default function createMonsters(type, world, img=null, spriteData=null, m
         case "tnt": return new TNT(world, img, spriteData, monsterData);
         case "firefly": return new Firefly(monsterData);
         case "dummyPhone": return new DummyPhone(world, monsterData);
+        case "spawn": return new Spawn(world, img, spriteData, monsterData);
         default: throw new Error(`Unknown monster type: ${type}`);
     }
 }
