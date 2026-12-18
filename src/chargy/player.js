@@ -231,6 +231,7 @@ export default class Player {
                 }
                 if (bounce === 1) this.canBounce = false; // cannot bounce again until player lands fully
                 else this.canBounce = true;
+                if (bounce === 1) this.input.releaseAutoBounce();
                 this.canJump = true;
                 this.jumpedSinceGround = false;
                 this.jumpPeakSoundPlayed = false;
@@ -261,6 +262,7 @@ export default class Player {
                 }
                 if (bounce === 1) this.canBounce = false; // cannot bounce again until player lands fully
                 else this.canBounce = true;
+                if (bounce === 1) this.input.releaseAutoBounce();
                 this.canJump = true;
                 this.jumpedSinceGround = false;
                 this.jumpPeakSoundPlayed = false;

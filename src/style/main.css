@@ -114,12 +114,12 @@ span.powery {
     transform: translateX(-50%);
 
     display: grid;
-    grid-template-columns: 70px 20px 70px 70px;
+    grid-template-columns: 100px 20px 100px 100px;
     grid-template-rows: 70px 70px;
 
     grid-template-areas:
         "up . ability ."
-        "down . left right";
+        "bounce . left right";
 
     gap: 10px;
     display: none;
@@ -145,6 +145,11 @@ span.powery {
     background: rgb(34, 34, 34);
     border: 2px solid #00FFFF;
     user-select: none;
+    touch-action: none;
+    background-position: center;
+    background-size: 70px 70px;
+    padding: 0.5em;
+    background-repeat: no-repeat;
 }
 .mobile-dpad.hidden {
     display: none;
@@ -154,36 +159,26 @@ span.powery {
     grid-area: up; 
     background-image: url("../../data/sprites/UI/gamepad/up.png");
     image-rendering: pixelated;
-    background-repeat: no-repeat;
-    background-size: cover;
 }
 #left  { 
     grid-area: left; 
     background-image: url("../../data/sprites/UI/gamepad/left.png");
     image-rendering: pixelated;
-    background-repeat: no-repeat;
-    background-size: cover;
 }
 #right { 
     grid-area: right; 
     background-image: url("../../data/sprites/UI/gamepad/right.png");
     image-rendering: pixelated;
-    background-repeat: no-repeat;
-    background-size: cover;
 }
-#down  { 
-    grid-area: down; 
+#bounce {
+    grid-area: bounce;
     background-image: url("../../data/sprites/UI/gamepad/down.png");
     image-rendering: pixelated;
-    background-repeat: no-repeat;
-    background-size: cover;
 }
 #ability {
     grid-area: ability;
     background-image: url("../../data/sprites/UI/gamepad/hot.png");
     image-rendering: pixelated;
-    background-repeat: no-repeat;
-    background-size: cover;
 }
 #up:active {
     background-image: url("../../data/sprites/UI/gamepad/up-active.png");
@@ -197,7 +192,8 @@ span.powery {
     background-image: url("../../data/sprites/UI/gamepad/right-active.png");
     border: 2px solid #003333
 }
-#down:active {
+#bounce:active,
+#bounce[aria-pressed="true"] {
     background-image: url("../../data/sprites/UI/gamepad/down-active.png");
     border: 2px solid #003333
 }

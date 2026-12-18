@@ -2,6 +2,7 @@ export default class Input {
     constructor() {
         // currently pressed keys (normalized)
         this.keys = new Set();
+        this.autoBounce = false;
         // key => [{ action, direction }]
         this.actionmap = {};
         this.keymap = {
@@ -10,7 +11,7 @@ export default class Input {
                 "negative": ["arrowleft", "#left"]
             },
             "Axis2": {
-                "positive": ["arrowdown", "#down"],
+                "positive": ["arrowdown"],
                 "negative": ["arrowup", "#up"]
             },
             "Axis3": {
@@ -26,7 +27,7 @@ export default class Input {
                 "negative": ["arrowleft", "a", "#left"]
             },
             "SoloY": {
-                "positive": ["arrowdown", "s", "#down"],
+                "positive": ["arrowdown", "s"],
                 "negative": ["arrowup", "w", "#up"]
             },
             "Ability": {
@@ -40,6 +41,28 @@ export default class Input {
 
     normalizeKey(key) {
         return key.toLowerCase();
+    }
+    isJumpKey(key) {
+        return this.actionmap[key]?.some(({ action, direction }) =>
+            direction === "negative" && (action === "Axis2" || action === "Axis4" || action === "SoloY")
+        ) ?? false;
+    }
+    clearJumpInputs() {
+        for (const key of this.keys) {
+            if (this.isJumpKey(key)) this.keys.delete(key);
+        }
+    }
+    cancelAutoBounceOnJump(key) {
+        if (this.autoBounce && this.isJumpKey(key)) this.releaseAutoBounce();
+    }
+    toggleAutoBounce() {
+        if (this.autoBounce) {
+            this.releaseAutoBounce();
+            return;
+        }
+        this.autoBounce = true;
+        this.clearJumpInputs();
+        document.getElementById("bounce")?.setAttribute("aria-pressed", "true");
     }
     convertKeymap() {
         this.actionmap = {};
@@ -65,7 +88,10 @@ export default class Input {
         document.addEventListener("keydown", (e) => {
             const key = this.normalizeKey(e.key);
 
-            this.keys.add(key);
+            if (!e.repeat) {
+                this.keys.add(key);
+                this.cancelAutoBounceOnJump(key);
+            }
 
             // prevent scrolling for mapped keys
             if (this.actionmap[key]) {
@@ -78,6 +104,18 @@ export default class Input {
             this.keys.delete(key);
         });
 
+        document.addEventListener("pointerdown", (e) => {
+            const el = e.target.closest?.("#bounce");
+            if (!el) return;
+            this.toggleAutoBounce();
+        });
+
+        document.addEventListener("click", (e) => {
+            const el = e.target.closest?.("#bounce");
+            if (!el || e.detail !== 0) return;
+            this.toggleAutoBounce();
+        });
+
         // TOUCH INPUT (mobile buttons with ids)
         document.addEventListener("touchstart", (e) => {
             const el = e.target.closest?.("[id]");
@@ -87,6 +125,7 @@ export default class Input {
 
             if (this.actionmap[key]) {
                 this.keys.add(key);
+                this.cancelAutoBounceOnJump(key);
             }
         });
 
@@ -107,7 +146,7 @@ export default class Input {
         const bindings = this.keymap[action];
         if (!bindings) return 0;
 
-        let positive = false;
+        let positive = this.autoBounce && (action === "Axis2" || action === "SoloY");
         let negative = false;
 
         for (const key of bindings.positive) {
@@ -131,6 +170,11 @@ export default class Input {
         if (negative) return -1;
 
         return 0;
+    }
+
+    releaseAutoBounce() {
+        this.autoBounce = false;
+        document.getElementById("bounce")?.setAttribute("aria-pressed", "false");
     }
 
     getActionState(action) {
