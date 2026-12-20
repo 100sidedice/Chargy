@@ -1,20 +1,13 @@
-export default class Rocktobot {
+import {AnimatedEntity} from "./entity.js";
+
+export default class Rocktobot extends AnimatedEntity {
     constructor(world, img, spriteData, data){
-        this.world = world;
-        this.img = img;
+        super(world, img, spriteData, data, "idle");
         this.lightType = "rocktobot";
         this.rockImg = world.images["rock"];
-        this.x = data.x;
-        this.y = data.y;
         this.data = data;
-        this.width = spriteData.w;
-        this.height = spriteData.h;
-        this.animations = spriteData.animations;
-        this.currentAnimation = "idle";
-        this.frame = 0;
         this.rockFrame = 0;
         this.rocks = [2, 4]; // single numbers; they don't need complex collision
-        this.frameTimer = 0;
         this.dir = data.dir;
         this.range = data.range;
         this.attackedPlayer = null;
@@ -66,7 +59,7 @@ export default class Rocktobot {
             this.frame = 0;
             this.frameTimer = 0;
         }
-        const anim = this.animations[this.currentAnimation];
+        const anim = this.getCurrentAnimation();
         const frameRate = anim.frameRate
         this.frameTimer++;
         if(this.frameTimer >= frameRate){
@@ -125,65 +118,22 @@ export default class Rocktobot {
             h: 1-0.8
         }
         Object.values(this.world.players).forEach(player => {
-            const playerHitbox = player.getHitbox();
-            if(playerHitbox.x < this.attackHitbox.x + this.attackHitbox.w&&
-                playerHitbox.x + playerHitbox.w > this.attackHitbox.x &&
-                playerHitbox.y < this.attackHitbox.y + this.attackHitbox.h &&
-                playerHitbox.y + playerHitbox.h > this.attackHitbox.y){
-                // keyframe shake effect
-                this.world.shakeCamera().then(() => {
-                    this.attackDir = player.x < this.x ? -1 : 1;
-                    this.attackedPlayer = player;
-                    // reset phones
-                    Object.values(this.world.phones).forEach(phone => {
-                        phone.charge = 0;
-                        phone.charging = false;
-                    });
-                    this.world.resetPlayer(this.attackedPlayer);
-                    this.attackedPlayer = null;
-                });
-            }
+            player.checkCollision(this.attackHitbox, {death: true}, 0);
             function isPlayerInRange(player, rocktobot) {
-                if (player.y < rocktobot.y || player.y > rocktobot.y + 1) {
-                    return false;
-                }
-                if (rocktobot.dir === 1 && player.x > rocktobot.x && player.x < rocktobot.x + rocktobot.range) {
-                    return true;
-                } else if (rocktobot.dir === -1 && player.x < rocktobot.x && player.x > rocktobot.x - rocktobot.range) {
-                    return true;
-                }
+                if (player.y < rocktobot.y || player.y > rocktobot.y + 1) return false;
+                if (rocktobot.dir === 1 && player.x > rocktobot.x && player.x < rocktobot.x + rocktobot.range) return true;
+                else if (rocktobot.dir === -1 && player.x < rocktobot.x && player.x > rocktobot.x - rocktobot.range) return true;
                 return false;
             }
-            if (isPlayerInRange(player, this)) {
-                this.startAttack();
-            }
+            if (isPlayerInRange(player, this)) this.startAttack();
+            
             // rock collision (simple distance check)
             this.rocks.forEach(rockDistance => {
-                const rockX = this.x + (this.dir === 1 ? rockDistance : -rockDistance);
-                const rockY = this.y + 0.1;
-                const collisionRange = 0.8; // same as rock width/height
-                const playerDist = Math.sqrt(Math.pow(player.x - rockX, 2) + Math.pow(player.y - rockY, 2));
-                if (!playerDist) playerDist = 0; // avoid NaN
-                if (playerDist < collisionRange) {
-                    // keyframe shake effect
-                    this.world.shakeCamera().then(() => {
-                        this.attackDir = player.x < this.x ? -1 : 1;
-                        this.attackedPlayer = player;
-                        // reset phones
-                        Object.values(this.world.phones).forEach(phone => {
-                            phone.charge = 0;
-                            phone.charging = false;
-                        });
-                        this.world.resetPlayer(this.attackedPlayer);
-                        this.attackedPlayer = null;
-                        // remove charge from player
-                        player.charge = 0;
-                        player.charging = false;
-                    });
+                if (player.checkRadialCollision(0.4, this.x + (this.dir === 1 ? rockDistance : -rockDistance) + 0.4, this.y + 0.4, {resetCharge: true},0)) {
                     // remove rock from array
                     this.rocks = this.rocks.filter(d => d !== rockDistance);
                 }
-            })
+            });
         });
     }
     startAttack() {

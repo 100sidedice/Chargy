@@ -137,10 +137,15 @@ export default class Player {
         }
         this.vx += x/60;
         // apply friction
-        this.vx *= 0.8;
-        
-
-        
+        this.vx *= 0.8;        
+    }
+    setCharge(amount, color){
+        if (this.charge < amount - 1) return;
+        if (this.charge < amount) {
+            this.world.ParticleManager.spawnAt(this.x+0.5, this.y+0.5, {"speed": 0.1, "colors": [color]});
+            window.soundMan.play("battery", 1);
+            this.charge = amount;
+        }
     }
     draw(ctx){
         if (!this.visible) return;
@@ -209,107 +214,6 @@ export default class Player {
         imageContext.putImageData(pixels, 0, 0);
         this.overchargedImage = canvas;
         return this.overchargedImage;
-    }
-    collide(extraCollisions = [], onCollide = ()=>{}) {
-        if (window.flightMode) return;
-        this.collidingSides = {top: false, bottom: false, left: false, right: false};
-        for (let poly of this.world.getCollisions()){
-            let bounce = 0;
-            let shrink = this.shrink;
-            let spawnParticles = false;
-            if (this.vy > 0.1 && this.input.getAxis(this.inputMap.y) > 0.5 && (this.canBounce || this.charge >= 1)) {
-                bounce = 1
-                spawnParticles = true;
-            }; 
-            const collision = Geometry.spriteToTile({x: this.x+shrink, y: this.y+shrink},{x: this.vx, y: this.vy}, {x: this.w-shrink*2, y: this.h-shrink*2}, {x: poly.x, y: poly.y}, {x: poly.w, y: poly.h}, this.buffer, bounce);
-            if(!collision.collided) continue;
-            if(!poly.ignoreX) this.x = collision.pos.x-shrink;
-            if(!poly.ignoreY) this.y = collision.pos.y-shrink;
-            if(collision.collided.bottom){
-                if (this.vy > 0.05){
-                    if (window.soundMan) window.soundMan.play("land", Math.min(1, this.vy/0.3)); // play land sound with volume based on fall speed
-                }
-                if (bounce === 1) this.canBounce = false; // cannot bounce again until player lands fully
-                else this.canBounce = true;
-                if (bounce === 1) this.input.releaseAutoBounce();
-                this.canJump = true;
-                this.jumpedSinceGround = false;
-                this.jumpPeakSoundPlayed = false;
-                if(spawnParticles) this.world.ParticleManager.spawnAt(this.x+1/2, this.y+1-this.shrink-0.1, {"speed": 0.1+this.vy, "accelY": 0, "accelX": 0.7, "colors": [this.chargeColor]});
-            }
-            this.vx = collision.vlos.x;
-            this.vy = collision.vlos.y;
-            for (let side in collision.collided) {
-                if (collision.collided[side]) this.collidingSides[side] = true;
-            }
-        }
-        for (let poly of extraCollisions){
-            let bounce = 0;
-            let shrink = this.shrink;
-            let spawnParticles = false;
-            if (this.vy > 0.3 && this.input.getAxis(this.inputMap.y) > 0.5 && (this.canBounce || this.charge >= 1)) {
-                bounce = 1
-                spawnParticles = true;
-            };
-            const collision = Geometry.spriteToTile({x: this.x+shrink, y: this.y+shrink},{x: this.vx, y: this.vy}, {x: this.w-shrink*2, y: this.h-shrink*2}, {x: poly.x, y: poly.y}, {x: poly.w, y: poly.h}, this.buffer, bounce);
-            if(!collision.collided) continue;
-            if(!poly.ignoreX) this.x = collision.pos.x-shrink;
-            if(!poly.ignoreY) this.y = collision.pos.y-shrink;
-            if(collision.collided.bottom){
-                if (this.vy > 0.05 && window.soundMan) {
-                    if (this.world.hoardMode) window.soundMan.play("land", Math.min(0.5, this.vy/0.1)); // theres 50 changys - so lower the volume portion to avoid cacophony
-                    else window.soundMan.play("land", Math.min(1, this.vy/0.3)); // play land sound with volume based on fall speed
-                }
-                if (bounce === 1) this.canBounce = false; // cannot bounce again until player lands fully
-                else this.canBounce = true;
-                if (bounce === 1) this.input.releaseAutoBounce();
-                this.canJump = true;
-                this.jumpedSinceGround = false;
-                this.jumpPeakSoundPlayed = false;
-                if(spawnParticles) this.world.ParticleManager.spawnAt(this.x+1/2, this.y+1-this.shrink-0.1, {"speed": 0.1+this.vy, "accelY": 0, "accelX": 0.7, "colors": [this.chargeColor]});
-            }
-            this.vx = collision.vlos.x;
-            this.vy = collision.vlos.y;
-            for (let side in collision.collided) {
-                if (collision.collided[side]) this.collidingSides[side] = true;
-            }
-            onCollide(collision);
-        } 
-
-        // check for collisions with other players 
-        if (this.world.ignorePlayerCollisionUntilSeparated) return;
-        Object.keys(this.world.players).forEach(key => {
-            const otherPlayer = this.world.players[key];
-            if (otherPlayer === this) return; // skip self
-            const collision = Geometry.spriteToTile({x: this.x+this.shrink, y: this.y+this.shrink},{x: this.vx, y: this.vy}, {x: this.w-this.shrink*2, y: this.h-this.shrink*2}, {x: otherPlayer.x+otherPlayer.shrink, y: otherPlayer.y+otherPlayer.shrink}, {x: otherPlayer.w-otherPlayer.shrink*2, y: otherPlayer.h-otherPlayer.shrink*2}, this.buffer, 0.2);
-            if(!collision.collided) return;
-            // treat other player as a solid object
-            this.x = collision.pos.x-this.shrink;
-            this.y = collision.pos.y-this.shrink;
-            // conservation of momentum
-            if (!this.collidingSides.bottom && collision.collided.top && otherPlayer.vy > 0) {
-                this.vy = otherPlayer.vy;
-            } else if (!this.collidingSides.top && collision.collided.bottom && otherPlayer.vy < 0) {
-                this.vy = otherPlayer.vy;
-            }  else {
-                this.vy = collision.vlos.y;
-            }
-            if (!this.collidingSides.top && collision.collided.bottom) {
-                this.canJump = true; // allow jump if player is on top of another player
-                this.jumpedSinceGround = false;
-                this.jumpPeakSoundPlayed = false;
-            }
-            if (!this.collidingSides.right && collision.collided.left && otherPlayer.vx > 0) {
-                this.vx = otherPlayer.vx;
-            } else if (!this.collidingSides.left && collision.collided.right && otherPlayer.vx < 0) {
-                this.vx = otherPlayer.vx;
-            } else {
-                this.vx = collision.vlos.x;
-            }
-            for (let side in collision.collided) {
-                if (collision.collided[side]) this.collidingSides[side] = true;
-            } 
-        });
     }
     spawnChargeParticles(){
         if (this.chargeParticles.length >= this.chargeParticleSettings.count) return;
@@ -498,6 +402,13 @@ export default class Player {
             }
         });
     }
+
+    //
+    // Collision methods
+    //
+    /**
+     * Returns the player's hitbox.
+     */
     getHitbox(){
         return {
             x: this.x+this.shrink,
@@ -505,5 +416,203 @@ export default class Player {
             w: this.w-this.shrink*2,
             h: this.h-this.shrink*2
         }
+    }
+    /**
+     * Check collision with the player, given a hitbox and options. If collision occurs, player is set to spawn, animation is played.
+     * @param {*} hitbox 
+     * @param {*} options
+     * @param {boolean} options.death - whether to kill the player on collision
+     * @param {number} options.buffer - buffer around hitbox for collision detection
+     * @param {boolean} options.resetPhones - whether to reset phones on collision
+     * @param {boolean} options.resetCharge - whether to reset charge on collision
+     * @param {object} options.sprite - the sprite that is colliding with the player
+     * @param {number} deathDelay - the delay before resetting the player
+     * @returns {boolean} - true if collision occurs, false otherwise
+     */
+    checkCollision(hitbox, {buffer=0.4,death=true,resetPhones = true,resetCharge = false,sprite=null} = {},deathDelay=100) {
+        if(this.world.levelTransition.active) return;
+        const playerHitbox = this.getHitbox();
+        if (playerHitbox.x < hitbox.x + hitbox.w &&
+            playerHitbox.x + playerHitbox.w > hitbox.x &&
+            playerHitbox.y < hitbox.y + hitbox.h &&
+            playerHitbox.y + playerHitbox.h > hitbox.y) {
+            if (death) {
+                this.world.animMan.shakeCamera().then(() => {
+                    if (sprite) {
+                        if (sprite.currentAnimation) sprite.currentAnimation = "attack"
+                        if (sprite.attackDir) sprite.attackDir = this.x < sprite.x ? -1 : 1;
+                        if (sprite.attackedPlayer) sprite.attackedPlayer = this;
+                        if (sprite.frame) sprite.frame = 1;
+                    }
+                    if (resetPhones) {
+                        Object.values(this.world.phones).forEach(phone => {
+                            phone.charge = 0;
+                            phone.charging = false;
+                        });
+                    }
+                    if (resetCharge) {
+                        this.charge = 0;
+                        this.charging = false;
+                    }
+                    setTimeout(() => {
+                        this.world.resetPlayer(this);
+                    }, deathDelay);
+                });
+            }
+            // otherwise we just return true for collision
+            return true;
+        }
+        return false;
+    }
+    /**
+     * Check radial collision with the player, given a radius and center point.
+     * @param {number} radius - the radius of the circle
+     * @param {number} centerX - the x-coordinate of the circle's center
+     * @param {number} centerY - the y-coordinate of the circle's center
+     * @param {object} options - the options for the radial collision
+     * @param {number} options.buffer - buffer around hitbox for collision detection
+     * @param {boolean} options.death - whether to kill the player on collision
+     * @param {boolean} options.resetPhones - whether to reset phones on collision
+     * @param {boolean} options.resetCharge - whether to reset charge on collision
+     * @param {object} options.sprite - the sprite that is colliding with the player
+     * @param {number} options.deathDelay - the delay before resetting the player
+     * @returns {boolean} - true if the player is colliding with the circle, false otherwise
+     */
+    checkRadialCollision(radius, centerX, centerY, {buffer=0,death=true,resetPhones = true,resetCharge = false,sprite=null} = {},deathDelay=100) {
+        const dist = Math.sqrt(Math.pow(this.x + this.w / 2 - centerX, 2) + Math.pow(this.y + this.h / 2 - centerY, 2));
+        if (dist < radius + buffer) {
+            if (death) {
+                this.world.animMan.shakeCamera().then(() => {
+                    if (sprite) {
+                        if (sprite.currentAnimation) sprite.currentAnimation = "attack"
+                        if (sprite.attackDir) sprite.attackDir = this.x < sprite.x ? -1 : 1;
+                        if (sprite.attackedPlayer) sprite.attackedPlayer = this;
+                        if (sprite.frame) sprite.frame = 1;
+                    }
+                    if (resetPhones) {
+                        Object.values(this.world.phones).forEach(phone => {
+                            phone.charge = 0;
+                            phone.charging = false;
+                        });
+                    }
+                    if (resetCharge) {
+                        this.charge = 0;
+                        this.charging = false;
+                    }
+                    setTimeout(() => {
+                        this.world.resetPlayer(this);
+                    }, deathDelay);
+                });
+            }
+            return true;
+        }
+        return dist < radius + buffer;
+    }
+    /**
+     * Collision with the terrain. Use this when a collision is ment to push around the player. Otherwise, use checkCollision or checkRadialCollision for more efficient collision detection.
+     * @param {*} extraCollisions Any extra collisions to check against
+     * @param {*} onCollide What to do when a collision occurs
+     * @returns {boolean} If a collision occurred
+     */
+    collide(extraCollisions = [], onCollide = ()=>{}) {
+        if (window.flightMode) return;
+        this.collidingSides = {top: false, bottom: false, left: false, right: false};
+        for (let poly of this.world.getCollisions()){
+            let bounce = 0;
+            let shrink = this.shrink;
+            let spawnParticles = false;
+            if (this.vy > 0.1 && this.input.getAxis(this.inputMap.y) > 0.5 && (this.canBounce || this.charge >= 1)) {
+                bounce = 1
+                spawnParticles = true;
+            }; 
+            const collision = Geometry.spriteToTile({x: this.x+shrink, y: this.y+shrink},{x: this.vx, y: this.vy}, {x: this.w-shrink*2, y: this.h-shrink*2}, {x: poly.x, y: poly.y}, {x: poly.w, y: poly.h}, this.buffer, bounce);
+            if(!collision.collided) continue;
+            if(!poly.ignoreX) this.x = collision.pos.x-shrink;
+            if(!poly.ignoreY) this.y = collision.pos.y-shrink;
+            if(collision.collided.bottom){
+                if (this.vy > 0.05){
+                    if (window.soundMan) window.soundMan.play("land", Math.min(1, this.vy/0.3)); // play land sound with volume based on fall speed
+                }
+                if (bounce === 1) this.canBounce = false; // cannot bounce again until player lands fully
+                else this.canBounce = true;
+                if (bounce === 1) this.input.releaseAutoBounce();
+                this.canJump = true;
+                this.jumpedSinceGround = false;
+                this.jumpPeakSoundPlayed = false;
+                if(spawnParticles) this.world.ParticleManager.spawnAt(this.x+1/2, this.y+1-this.shrink-0.1, {"speed": 0.1+this.vy, "accelY": 0, "accelX": 0.7, "colors": [this.chargeColor]});
+            }
+            this.vx = collision.vlos.x;
+            this.vy = collision.vlos.y;
+            for (let side in collision.collided) {
+                if (collision.collided[side]) this.collidingSides[side] = true;
+            }
+        }
+        for (let poly of extraCollisions){
+            let bounce = 0;
+            let shrink = this.shrink;
+            let spawnParticles = false;
+            if (this.vy > 0.3 && this.input.getAxis(this.inputMap.y) > 0.5 && (this.canBounce || this.charge >= 1)) {
+                bounce = 1
+                spawnParticles = true;
+            };
+            const collision = Geometry.spriteToTile({x: this.x+shrink, y: this.y+shrink},{x: this.vx, y: this.vy}, {x: this.w-shrink*2, y: this.h-shrink*2}, {x: poly.x, y: poly.y}, {x: poly.w, y: poly.h}, this.buffer, bounce);
+            if(!collision.collided) continue;
+            if(!poly.ignoreX) this.x = collision.pos.x-shrink;
+            if(!poly.ignoreY) this.y = collision.pos.y-shrink;
+            if(collision.collided.bottom){
+                if (this.vy > 0.05 && window.soundMan) {
+                    if (this.world.hoardMode) window.soundMan.play("land", Math.min(0.5, this.vy/0.1)); // theres 50 changys - so lower the volume portion to avoid cacophony
+                    else window.soundMan.play("land", Math.min(1, this.vy/0.3)); // play land sound with volume based on fall speed
+                }
+                if (bounce === 1) this.canBounce = false; // cannot bounce again until player lands fully
+                else this.canBounce = true;
+                if (bounce === 1) this.input.releaseAutoBounce();
+                this.canJump = true;
+                this.jumpedSinceGround = false;
+                this.jumpPeakSoundPlayed = false;
+                if(spawnParticles) this.world.ParticleManager.spawnAt(this.x+1/2, this.y+1-this.shrink-0.1, {"speed": 0.1+this.vy, "accelY": 0, "accelX": 0.7, "colors": [this.chargeColor]});
+            }
+            this.vx = collision.vlos.x;
+            this.vy = collision.vlos.y;
+            for (let side in collision.collided) {
+                if (collision.collided[side]) this.collidingSides[side] = true;
+            }
+            onCollide(collision);
+        } 
+
+        // check for collisions with other players 
+        if (this.world.ignorePlayerCollisionUntilSeparated) return;
+        Object.keys(this.world.players).forEach(key => {
+            const otherPlayer = this.world.players[key];
+            if (otherPlayer === this) return; // skip self
+            const collision = Geometry.spriteToTile({x: this.x+this.shrink, y: this.y+this.shrink},{x: this.vx, y: this.vy}, {x: this.w-this.shrink*2, y: this.h-this.shrink*2}, {x: otherPlayer.x+otherPlayer.shrink, y: otherPlayer.y+otherPlayer.shrink}, {x: otherPlayer.w-otherPlayer.shrink*2, y: otherPlayer.h-otherPlayer.shrink*2}, this.buffer, 0.2);
+            if(!collision.collided) return;
+            // treat other player as a solid object
+            this.x = collision.pos.x-this.shrink;
+            this.y = collision.pos.y-this.shrink;
+            // conservation of momentum
+            if (!this.collidingSides.bottom && collision.collided.top && otherPlayer.vy > 0) {
+                this.vy = otherPlayer.vy;
+            } else if (!this.collidingSides.top && collision.collided.bottom && otherPlayer.vy < 0) {
+                this.vy = otherPlayer.vy;
+            }  else {
+                this.vy = collision.vlos.y;
+            }
+            if (!this.collidingSides.top && collision.collided.bottom) {
+                this.canJump = true; // allow jump if player is on top of another player
+                this.jumpedSinceGround = false;
+                this.jumpPeakSoundPlayed = false;
+            }
+            if (!this.collidingSides.right && collision.collided.left && otherPlayer.vx > 0) {
+                this.vx = otherPlayer.vx;
+            } else if (!this.collidingSides.left && collision.collided.right && otherPlayer.vx < 0) {
+                this.vx = otherPlayer.vx;
+            } else {
+                this.vx = collision.vlos.x;
+            }
+            for (let side in collision.collided) {
+                if (collision.collided[side]) this.collidingSides[side] = true;
+            } 
+        });
     }
 }

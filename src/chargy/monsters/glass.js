@@ -9,6 +9,4 @@ export default class Glass {
             projectilePassThrough: true
         }];
     }
-    update() {}
-    draw() {}
 }

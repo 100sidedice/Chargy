@@ -1,12 +1,11 @@
-export default class OnewayLocked {
+
+import {Entity} from "./entity.js";
+export default class OnewayLocked extends Entity {
     constructor(world, img, spriteData, data){
-        this.world = world;
-        this.img = img;
-        this.spriteData = spriteData;
-        this.data = data;
+        super(world, img, spriteData, data);
         this.attackHitbox = {
-            x: this.data.x,
-            y: this.data.y,
+            x: this.x,
+            y: this.y,
             w: 1,
             h: 1,
             shape: "rect",
@@ -17,9 +16,7 @@ export default class OnewayLocked {
         this.lastChecked = 0;
     }
     update(){
-        for (const player of Object.values(this.world.players)){
-            this.collide(player);
-        }
+        for (const player of Object.values(this.world.players)) this.collide(player);
     }
     draw(ctx){
         let dir = this.data.dir;
@@ -37,24 +34,16 @@ export default class OnewayLocked {
     collide(player){
         let dir = this.data.dir;
         const hitbox = this.attackHitbox;
-        if (player.vy > 0 && dir === "down") {
-            return; 
-        }
-        if (player.vy < 0 && dir === "up") {
-            return; 
-        }
-        if (player.vx > 0 && dir === "right") {
-            return; 
-        }
-        if (player.vx < 0 && dir === "left") {
-            return; 
-        }
+        if (player.vy > 0 && dir === "down") return;
+        if (player.vy < 0 && dir === "up") return; 
+        if (player.vx > 0 && dir === "right") return; 
+        if (player.vx < 0 && dir === "left") return; 
+        
         if (this.data.allowFall && player.input.getAxis(player.inputMap.y) === 1) {
             this.lastChecked = performance.now();
             return; 
         }
         if (performance.now() - this.lastChecked < 100) return;
         player.collide([hitbox]);
-        
     }
 }

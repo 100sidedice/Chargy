@@ -1,4 +1,4 @@
-// fun fact, i've used this collision logic for almost 6 years now. Was actually made for the original version of chargy on khan academy back in 2020.
+// fun fact, this is the same collision logic from the original khan academy version!
 
 export default class Geometry { 
     /** Returns true if a point is in a rect */

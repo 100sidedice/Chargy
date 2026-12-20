@@ -1,21 +1,22 @@
-import GrassGoober from "./grassGoober.js";
-import Brunk from "./brunk.js";
-import Wire from "./wire.js";
-import Oneway from "./oneway.js";
-import OnewayLocked from "./oneway_locked.js";
-import RoboGoober from "./roboGoober.js";
-import Rocktobot from "./rocktobot.js";
-import Button from "./button.js";
-import GooberWorld from "./gooberworld.js";
-import Rocket from "./rocket.js";
-import ChargePanel from "./chargePanels.js";
-import Lava from "./lava.js";
-import Glass from "./glass.js";
-import Spring from "./spring.js";
-import TNT from "./tnt.js";
-import Firefly from "./firefly.js";
-import DummyPhone from "./dummyPhone.js";
-import Spawn from "./spawn.js"
+import GrassGoober from "./monsters/grassGoober.js";
+import Brunk from "./monsters/brunk.js";
+import Wire from "./monsters/wire.js";
+import Oneway from "./monsters/oneway.js";
+import OnewayLocked from "./monsters/oneway_locked.js";
+import RoboGoober from "./monsters/roboGoober.js";
+import Rocktobot from "./monsters/rocktobot.js";
+import Button from "./monsters/button.js";
+import GooberWorld from "./monsters/gooberworld.js";
+import Rocket from "./monsters/rocket.js";
+import ChargePanel from "./monsters/chargePanels.js";
+import Lava from "./monsters/lava.js";
+import Glass from "./monsters/glass.js";
+import Spring from "./monsters/spring.js";
+import TNT from "./monsters/tnt.js";
+import Firefly from "./monsters/firefly.js";
+import DummyPhone from "./monsters/dummyPhone.js";
+import Spawn from "./monsters/spawn.js"
+import Battery from "./monsters/battery.js";
 
 export default function createMonsters(type, world, img=null, spriteData=null, monsterData=null){
     switch(type){
@@ -37,6 +38,7 @@ export default function createMonsters(type, world, img=null, spriteData=null, m
         case "firefly": return new Firefly(monsterData);
         case "dummyPhone": return new DummyPhone(world, monsterData);
         case "spawn": return new Spawn(world, img, spriteData, monsterData);
+        case "battery": return new Battery(world, img, spriteData, monsterData);
         default: throw new Error(`Unknown monster type: ${type}`);
     }
 }

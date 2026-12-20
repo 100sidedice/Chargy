@@ -1,1 +1,3 @@
 /tools/cutsceneFiles/node_modules
+/.vscode
+.tokenmeterignore

@@ -24,7 +24,6 @@ export default class Lava {
             if (!player.charging && graceFrames > 0) this.chargeGrace.set(player, graceFrames - 1);
         }
     }
-    draw(ctx){}
     collide(player){
         const immuneCharge = this.data.immuneCharge ?? 2;
         const graceFrames = this.chargeGrace.get(player) ?? 0;
@@ -48,6 +47,6 @@ export default class Lava {
             phone.charging = false;
             phone.connectedPlayers = [];
         });
-        this.world.shakeCamera();
+        this.world.animMan.shakeCamera();
     }
 }

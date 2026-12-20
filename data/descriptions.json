@@ -1,4 +1,18 @@
 {
+    "battery":{
+        "name":"Battery",
+        "description":"A battery, the thing which makes chargy, well, charged.",
+        "filePath": "data/sprites/battery.png",
+        "w":16,
+        "h":16,
+        "animations": {
+            "idle": {
+                "frames":4,
+                "frameRate": 8,
+                "row": 0
+            }
+        }
+    },
     "grassgoober":{
         "name":"Grass Goober",
         "description":"A grass goober is a goober that lives in grassy areas. They cant jump because theyre plants but they are very happy lil goobers, and they dont like fire. Best friends of the brunk",

@@ -1,27 +1,17 @@
-export default class GrassGoober {
+import { AnimatedEntity } from "./entity.js";
+
+export default class GrassGoober extends AnimatedEntity {
     constructor(world, img, spriteData, data){
-        this.world = world;
-        this.img = img;
-        this.x = data.x;
-        this.y = data.y;
-        this.width = spriteData.w;
-        this.height = spriteData.h;
-        this.animations = spriteData.animations;
-        this.currentAnimation = "walk";
-        this.frame = 0;
+        super(world, img, spriteData, data, "walk");
         this.path = data.path;
         this.speed = data.speed;
         this.nextPoint = 1;
-        this.frameTimer = 0;
         this.lastDir = 1;
         this.attackDir = 1;
         this.attackedPlayer = null;
         this.pulseConfusedTimer = 0;
-
-        
     }
     update(){
-        if(this.world.levelTransition.active) return;
         if (this.pulseConfusedTimer > 0) {
             this.pulseConfusedTimer--;
             if (this.pulseConfusedTimer === 16 || this.pulseConfusedTimer === 8) {
@@ -29,18 +19,9 @@ export default class GrassGoober {
             }
             return;
         }
-        const anim = this.animations[this.currentAnimation];
-        const frameRate = anim.frameRate
-        this.frameTimer++;
-        if(this.frameTimer >= frameRate){
-            this.frame = (this.frame + 1) % anim.frames;
-            this.frameTimer = 0;
-        }
-        // if attack animation is done, switch back to walk
+        this.advanceAnimation();
         if(this.currentAnimation === "attack" && this.frame === 0){
-            this.currentAnimation = "walk";
-            // Collision detected, reset player position
-            this.world.resetPlayer(this.attackedPlayer);
+            this.setAnimation("walk");
         }
         const target = this.path[this.nextPoint];
         const dx = target.x - this.x;
@@ -54,11 +35,9 @@ export default class GrassGoober {
             this.x += (dx / dist) * this.speed;
             this.y += (dy / dist) * this.speed;
         }
-        if (dx > 0) {
-            this.lastDir = 1;
-        } else if (dx < 0) {
-            this.lastDir = -1;
-        }
+        if (dx > 0) this.lastDir = 1;
+        else if (dx < 0) this.lastDir = -1;
+
         this.collide();
     }
     getPulseHitbox() {
@@ -100,32 +79,9 @@ export default class GrassGoober {
     }
     collide(){
         if(this.currentAnimation === "attack")return;
-        this.attackHitbox = {
-            x: this.x+0.4,
-            y: this.y+0.4,
-            w: 1-0.8,
-            h: 1-0.8
-        }
+        this.attackHitbox = {x: this.x+0.4, y: this.y+0.4, w: 1-0.8, h: 1-0.8}
         Object.values(this.world.players).forEach(player => {
-            const buffer = 0.4; // Small buffer to make collision feel more fair
-            const playerHitbox = player.getHitbox();
-            if(playerHitbox.x < this.attackHitbox.x + this.attackHitbox.w&&
-                playerHitbox.x + playerHitbox.w > this.attackHitbox.x &&
-                playerHitbox.y < this.attackHitbox.y + this.attackHitbox.h &&
-                playerHitbox.y + playerHitbox.h > this.attackHitbox.y){
-                // keyframe shake effect
-                this.world.shakeCamera().then(() => {
-                    this.currentAnimation = "attack"
-                    this.attackDir = player.x < this.x ? -1 : 1;
-                    this.attackedPlayer = player;
-                    this.frame = 1; // so it does not reset to 0 immediately and switch back to walk right away
-                    // reset phones
-                    Object.values(this.world.phones).forEach(phone => {
-                        phone.charge = 0;
-                        phone.charging = false;
-                    });
-                });
-            }
+            player.checkCollision(this.attackHitbox, {buffer: 0.4, resetPhones: true, resetCharge: true, sprite: this});
         });
     }
 }

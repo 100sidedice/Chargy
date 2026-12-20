@@ -1,14 +1,10 @@
-export default class GooberWorld {
+import {Entity} from "./entity.js";
+
+export default class GooberWorld extends Entity{
     constructor(world, img, spriteData, data){
-        this.world = world;
-        this.img = img;
-        this.spriteData = spriteData;
-        this.data = data;
-    }
-    update(){
+        super(world, img, spriteData, data);
     }
     draw(ctx){
-        // static 
-        ctx.drawImage(this.img, 0, 0, this.spriteData.w, this.spriteData.h, this.data.x, this.data.y, 3, 3);
+        ctx.drawImage(this.img, 0, 0, this.spriteData.w, this.spriteData.h, this.x, this.y, 3, 3);
     }
 }

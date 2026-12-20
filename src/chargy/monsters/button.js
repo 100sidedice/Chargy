@@ -1,15 +1,14 @@
-export default class Button {
+import {Entity} from "./entity.js";
+
+export default class Button extends Entity {
     constructor(world, img, spriteData, data){
-        this.world = world;
-        this.img = img;
-        this.spriteData = spriteData;
-        this.data = data;
+        super(world, img, spriteData, data);
         this.state = data.state ?? 0
         this.type = "button";
         this.rot = data.rot ?? 0;
         this.attackHitbox = {
-            x: this.data.x,
-            y: this.data.y+0.5,
+            x: this.x,
+            y: this.y+0.5,
             w: 1,
             h: 0.5,
             shape: "rect",
@@ -34,9 +33,7 @@ export default class Button {
         this.lastChecked = 0;
     }
     update(){
-        for (const player of Object.values(this.world.players)){
-            this.collide(player);
-        }
+        for (const player of Object.values(this.world.players)) this.collide(player);
     }
     draw(ctx){
         let state = this.world.buttonState % 2;
@@ -57,11 +54,8 @@ export default class Button {
     collide(player){
         // we can only collide with un-pressed buttons
         if (this.world.buttonState % 2 !== this.state) return;
-        if (player.vy < 0.1) return; // only collide if player is moving down onto the button with sufficient speed
-        const hitbox = this.attackHitbox;
-        player.collide([hitbox], (collision)=>{
-            this.world.buttonState++;
-        });
+        if (player.vy < 0.1) return;
+        if (player.checkCollision(this.attackHitbox, {death:false})) this.world.buttonState++;
         
     }
 }

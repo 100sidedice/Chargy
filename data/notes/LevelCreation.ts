@@ -12,7 +12,7 @@ export type LevelCollection = Record<string, LevelParameters>;
 
 /** Configuration shared by a level's map, entities, camera, and lighting. */
 export interface LevelParameters {
-    /** World/tileset key, such as `world1`, `factory`, or `jungle`. */
+    /** World/tileset key, worlds are: `world1`, `factory`, `spacestation`, `lavaworld`, `jungle`, `river` */
     world?: string;
     /** Top-left tile coordinate of this level in its world's tilemap. */
     origin: [x: number, y: number];
@@ -36,7 +36,7 @@ export interface LevelParameters {
     /** Optional batteries placed in the level. */
     batteries?: BatteryParameters[];
     /** Optional enemies and other entities placed in the level. */
-    enemies?: EnemyParameters[];
+    entities?: EnemyParameters[];
     /** Optional playable regions connected to the main level view. */
     extensions?: LevelExtension[];
     /** Optional message played when entering this level. */

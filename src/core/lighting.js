@@ -39,7 +39,7 @@ export default class Lighting {
             return;
         }
 
-        const ambient = Math.max(MIN_AMBIENT, clamp(Number(settings.ambient ?? MIN_AMBIENT), 0, 1));
+        const ambient = clamp(Number(settings.ambient ?? MIN_AMBIENT), 0, 1);
         const sources = this.getSources(settings);
         const signature = [
             this.world.level,

@@ -27,15 +27,11 @@ export default class ChargePanel {
             this.collide(player);
         };
     }
-    draw(ctx){}
     collide(player){
-        player.collide([this.attackHitbox], (collision)=>{
-            if (collision){
-                // if player touching charge panel, they can move freely vertically
-                player.vy *= 0.98;
-                player.velY = player.input.getAxis(player.inputMap.y);
-                player.vy += player.velY * 0.01;
-            }
-        });
+        if (player.checkCollision(this.attackHitbox,{death:false})){
+            player.vy *= 0;
+            player.velY = player.input.getAxis(player.inputMap.y);
+            player.vy += player.velY * 0.1;
+        }
     }
 }

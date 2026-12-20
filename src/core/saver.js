@@ -172,7 +172,6 @@ export default class Saver {
 
         for (const key of path) {
             if (current == null || current[key] === undefined) {
-                console.log(`Didn't find key "${key}" in path "${path.join(" -> ")}"`);
                 return null;
             }
 

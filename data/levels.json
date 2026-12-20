@@ -35,8 +35,8 @@
         "phones":[
             {"x":13, "y": 5, "maxCharge": 1, "goto": 4}
         ],
-        "batteries":[
-            {"x":14, "y": 1}
+        "entities":[
+            {"x":14, "y":1}
         ],
         "playerX": 2,
         "playerY": 6,
@@ -52,8 +52,8 @@
         "phones":[
             {"x":14, "y": 4, "maxCharge": 1, "goto": 5}
         ],
-        "batteries":[
-            {"x":7, "y": 1}
+        "entities":[
+            {"x":7, "y":1}
         ],
         "playerX": 2,
         "playerY": 6,
@@ -68,8 +68,8 @@
         "phones":[
             {"x":1, "y": 4, "maxCharge": 1, "goto": 6}
         ],
-        "batteries":[
-            {"x":14, "y": 2}
+        "entities":[
+            {"x":14, "y":2}
         ],
         "playerX": 2,
         "playerY": 6,
@@ -84,7 +84,7 @@
         "phones":[
             {"x":14, "y": 1, "maxCharge": 1, "goto": 7}
         ],
-        "batteries":[
+        "entities":[
             {"x":1, "y": 1}
         ],
         "playerX": 1,
@@ -101,7 +101,7 @@
             {"x":2, "y": 2, "maxCharge": 1, "goto": 8, "multi":true},
             {"x":13, "y": 2, "maxCharge": 1, "goto": 8, "multi":true}
         ],
-        "batteries":[
+        "entities":[
             {"x":14, "y": 5}
         ],
         "playerX": 2,
@@ -117,10 +117,8 @@
         "phones":[
             {"x":1, "y": 2, "maxCharge": 1, "goto": 9}
         ],
-        "batteries":[
-            {"x":14, "y": 2}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":14, "y": 2},
             {"type": "grassgoober", "x": 7, "y": 7, "speed": 0.02, "path":[
                 {"x": 6, "y": 7},
                 {"x": 13, "y": 7}
@@ -143,7 +141,7 @@
         "batteries":[
             {"x":4, "y": 7}
         ],
-        "enemies":[
+        "entities":[
             {"type": "grassgoober", "x": 4, "y": 7, "speed": 0.02, "path":[
                 {"x": 2, "y": 7},
                 {"x": 6, "y": 7}
@@ -167,10 +165,8 @@
             {"x":2, "y": 2, "maxCharge": 1, "goto": 11},
             {"x":15, "y": 7, "maxCharge": 1, "goto": 13, "load":"factory"}
         ],
-        "batteries":[
-            {"x":1, "y": 2}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":1, "y": 2},
             {"type": "brunk", "x": 6, "y": 3, "dir": -1},
             {"type": "brunk", "x": 12, "y": 5, "dir": 1}
         ],
@@ -187,10 +183,8 @@
         "phones":[
             {"x":14, "y": 7, "maxCharge": 1, "goto": 12}
         ],
-        "batteries":[
-            {"x":9, "y": 1}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":9, "y": 1},
             {"type": "brunk", "x": 8, "y": 6, "dir": 1}
         ],
         "playerX": 1,
@@ -206,10 +200,8 @@
         "phones":[
             {"x":14, "y": 5, "maxCharge": 1, "goto": 12.1}
         ],
-        "batteries":[
-            {"x":7, "y": 6}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":7, "y": 6},
             {"type": "brunk", "x": 3, "y": 6, "dir": 1}
         ],
         "playerX": 1,
@@ -225,10 +217,8 @@
         "phones":[
             {"x":14, "y": 5, "maxCharge": 1, "goto": 12.2}
         ],
-        "batteries":[
-            {"x":9, "y":4}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":9, "y":4},
             {"type": "brunk", "x": 5, "y": 5, "dir": 1}
         ],
         "playerX": 1,
@@ -244,9 +234,7 @@
         "phones":[
             {"x":14, "y": 5, "maxCharge": 1, "goto": 12.3}
         ],
-        "batteries":[
-        ],
-        "enemies":[
+        "entities":[
             {"type": "grassgoober", "x": 9, "y": 6, "speed": 0.02}
         ],
         "playerX": 1,
@@ -264,10 +252,8 @@
             {"x":3, "y": 3, "maxCharge": 1, "goto": 12.4, "saveUntil":[12], "load":"world1", "hash":"dae136182c7ac0c03710998eff49d1ef"},
             {"x":13, "y": 5, "maxCharge": 1, "goto": 12.5, "saveUntil":[12], "load":"world1", "hash":"78dbf48cc45f6dedd7b1700895546cd9"}
         ],
-        "batteries":[
-            {"x":1, "y": 2}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":1, "y": 2},
             {"type": "brunk", "x": 9, "y": 3, "dir": -1},
             {"type":"rocket", "x": 7, "y": 1}
         ],
@@ -284,10 +270,8 @@
         "phones":[
             {"x":5, "y": 1, "maxCharge": 1, "goto": 12.3}
         ],
-        "batteries":[
-            {"x":1, "y": 1}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":1, "y": 1},
             {"type": "grassgoober", "x": 4, "y": 7, "speed": 0.02, "path":[
                 {"x": 4, "y": 7},
                 {"x": 11, "y": 7}
@@ -350,11 +334,9 @@
         "phones":[
             {"x":8, "y": 2, "maxCharge": 1, "goto": 12.3}
         ],
-        "batteries":[
+        "entities":[
             {"x":1, "y": 1},
-            {"x":9, "y": 2}
-        ],
-        "enemies":[
+            {"x":9, "y": 2},
             {"type": "brunk", "x": 10, "y": 1, "dir": -1},
             {"type": "brunk", "x": 7, "y": 1, "dir": -1},
             {"type": "brunk", "x": 6, "y": 6, "dir": 1},
@@ -394,10 +376,8 @@
             {"x":3, "y": 3, "maxCharge": 1 ,"load":"world1", "goto": 12},
             {"x":1, "y": 1, "maxCharge": 1 ,"load":"spacestation", "goto": 102}
         ],
-        "batteries":[
-            {"x":7, "y": 6}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":7, "y": 6},
             {"type":"oneway", "x":1,"y":7,"dir":"up", "allowFall": true},
             {"type":"oneway", "x":3,"y":7,"dir":"up", "allowFall": true},
             {"type":"oneway", "x":5,"y":7,"dir":"up", "allowFall": true},
@@ -440,10 +420,8 @@
             {"x":1, "y": 6, "maxCharge": 1 ,"load":"spacestation", "goto": 101},
             {"x":1, "y": 1, "maxCharge": 1 ,"load":"spacestation", "goto": 103}
         ],
-        "batteries":[
-            {"x":7, "y": 6}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":7, "y": 6},
             {"type":"oneway", "x":13,"y":2,"dir":"up", "allowFall": true},
             {"type":"oneway", "x":3,"y":7,"dir":"up", "allowFall": true},
             {"type":"oneway", "x":5,"y":7,"dir":"up", "allowFall": true},
@@ -493,10 +471,8 @@
             {"x":1, "y": 1, "maxCharge": 1 ,"load":"spacestation", "goto": 104},
             {"x":1, "y": 6, "maxCharge": 1 ,"load":"spacestation", "goto": 102}
         ],
-        "batteries":[
-            {"x":7, "y": 6}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":7, "y": 6},
             {"type":"oneway", "x":13,"y":2,"dir":"up", "allowFall": true},
             {"type":"oneway", "x":3,"y":7,"dir":"up", "allowFall": true},
             {"type":"oneway", "x":5,"y":7,"dir":"up", "allowFall": true},
@@ -543,12 +519,61 @@
             {"x":7, "y": 3, "maxCharge": 1 ,"load":"jungle", "goto": 46},
             {"x":5, "y": 3, "maxCharge": 1 ,"load":"jungle", "goto": 47},
             {"x":3, "y": 3, "maxCharge": 1 ,"load":"jungle", "goto": 48},
-            {"x":1, "y": 6, "maxCharge": 1 ,"load":"spacestation", "goto": 103}
+            {"x":1, "y": 6, "maxCharge": 1 ,"load":"spacestation", "goto": 103},
+            {"x":1, "y": 1, "maxCharge": 1 ,"load":"spacestation", "goto": 105}
         ],
-        "batteries":[
-            {"x":7, "y": 6}
+        "entities":[
+            {"x":7, "y": 6},
+            {"type":"oneway", "x":13,"y":2,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":3,"y":7,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":5,"y":7,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":7,"y":7,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":9,"y":7,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":11,"y":7,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":13,"y":7,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":3,"y":2,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":5,"y":2,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":7,"y":2,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":9,"y":2,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":11,"y":2,"dir":"up", "allowFall": true},
+            {"type":"chargePanel", "x":16, "y":1, "dir": 1},
+            {"type":"chargePanel", "x":16, "y":2, "dir": 1},
+            {"type":"chargePanel", "x":16, "y":3, "dir": 1},
+            {"type":"chargePanel", "x":16, "y":4, "dir": 1},
+            {"type":"chargePanel", "x":16, "y":5, "dir": 1},
+            {"type":"chargePanel", "x":16, "y":6, "dir": 1},
+            {"type":"chargePanel", "x":16, "y":7, "dir": 1}
+        ]
+    },
+    "105":{
+        "world":"spacestation",
+        "labelColor":"#FFFFFF55",
+        "origin": [19, 0],
+        "size": [18, 10],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 7,
+        "playerY": 6,
+        "startingCharge": 0,
+        "text":"The River",
+        "phones":[
+            {"x":-5, "y": 1, "maxCharge": 1 , "goto": 1},
+            {"x":3, "y": 8, "maxCharge": 1 ,"load":"river", "goto": 49},
+            {"x":5, "y": 8, "maxCharge": 1 ,"load":"river", "goto": 50},
+            {"x":7, "y": 8, "maxCharge": 1 ,"load":"river", "goto": 51},
+            {"x":9, "y": 8, "maxCharge": 1 ,"load":"river", "goto": 52},
+            {"x":11, "y": 8, "maxCharge": 1 ,"load":"river", "goto": 53},
+            {"x":13, "y": 8, "maxCharge": 1 ,"load":"river", "goto": 54},
+            {"x":13, "y": 3, "maxCharge": 1 ,"load":"river", "goto": 55},
+            {"x":11, "y": 3, "maxCharge": 1 ,"load":"river", "goto": 56},
+            {"x":9, "y": 3, "maxCharge": 1 ,"load":"river", "goto": 57},
+            {"x":7, "y": 3, "maxCharge": 1 ,"load":"river", "goto": 58},
+            {"x":5, "y": 3, "maxCharge": 1 ,"load":"river", "goto": 59},
+            {"x":3, "y": 3, "maxCharge": 1 ,"load":"river", "goto": 60},
+            {"x":1, "y": 6, "maxCharge": 1 ,"load":"spacestation", "goto": 104}
         ],
-        "enemies":[
+        "entities":[
+            {"x":7, "y": 6},
             {"type":"oneway", "x":13,"y":2,"dir":"up", "allowFall": true},
             {"type":"oneway", "x":3,"y":7,"dir":"up", "allowFall": true},
             {"type":"oneway", "x":5,"y":7,"dir":"up", "allowFall": true},
@@ -583,9 +608,7 @@
         "phones":[
             {"x":1, "y": 2, "maxCharge": 1, "goto": 14}
         ],
-         "batteries":[
-        ],
-        "enemies":[
+        "entities":[
             {"type": "roboGoober", "x": 6, "y": 7, "speed": 0.02, "attackSpeed":0.1,"dir": 1, "path":[
                 {"x": 6, "y": 7},
                 {"x": 10, "y": 7}
@@ -619,10 +642,8 @@
         "phones":[
             {"x":2, "y": 2, "maxCharge": 1, "goto": 15}
         ],
-         "batteries":[
-            {"x":4, "y": 7}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":4, "y": 7},
             {"type": "roboGoober", "x": 11, "y": 7, "speed": 0.02, "attackSpeed":0.1,"dir": 1, "path":[
                 {"x": 7, "y": 7},
                 {"x": 14, "y": 7}
@@ -642,10 +663,8 @@
         "phones":[
             {"x":3, "y": 4, "maxCharge": 1, "goto": 16}
         ],
-         "batteries":[
-            {"x":7, "y": 4}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":7, "y": 4},
             {"type": "roboGoober", "x": 8, "y": 7, "speed": 0.02, "attackSpeed":0.1,"dir": 1, "path":[
                 {"x": 5, "y": 7},
                 {"x": 11, "y": 7}
@@ -673,10 +692,8 @@
         "phones":[
             {"x":9, "y": 3, "maxCharge": 1, "goto": 17}
         ],
-         "batteries":[
-            {"x":14, "y": 3}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":14, "y": 3},
             {"type": "roboGoober", "x": 1, "y": 7, "speed": 0.02, "attackSpeed":0.1,"dir": 1, "path":[
                 {"x": 0.95, "y": 7},
                 {"x": 1.05, "y": 7}
@@ -711,10 +728,8 @@
         "phones":[
             {"x":14, "y": 4, "maxCharge": 1, "goto": 18}
         ],
-         "batteries":[
-            {"x":3, "y": 6}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":3, "y": 6},
             {"type": "roboGoober", "x": 7, "y": 7, "speed": 0.02, "attackSpeed":0.1,"dir": 1, "path":[
                 {"x": 6, "y": 7},
                 {"x": 14, "y": 7}
@@ -734,9 +749,7 @@
         "phones":[
             {"x":14, "y": 5, "maxCharge": 1, "goto": 19}
         ],
-         "batteries":[
-        ],
-        "enemies":[
+        "entities":[
             {"type": "roboGoober", "x": 9, "y": 7, "speed": 0.02, "attackSpeed":0.1,"dir": 1, "path":[
                 {"x": 7, "y": 7},
                 {"x": 14, "y": 7}
@@ -757,10 +770,8 @@
         "phones":[
             {"x":7, "y": 3, "maxCharge": 1, "goto": 20}
         ],
-         "batteries":[
-            {"x":3, "y": 3}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":3, "y": 3},
             {"type": "oneway", "x": 5,"y":1,"dir":"right", "allowFall": false},
             {"type": "oneway", "x": 5,"y":2,"dir":"right", "allowFall": false},
             {"type": "oneway", "x": 5,"y":3,"dir":"right", "allowFall": false},
@@ -779,10 +790,8 @@
         "phones":[
             {"x":4, "y": 7, "maxCharge": 1, "goto": 21}
         ],
-        "batteries":[
-            {"x":11, "y": 2}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":11, "y": 2},
             {"type": "rocktobot", "x":14, "y": 6, "dir":-1, "range": 4},
             {"type": "rocktobot", "x":14, "y": 3, "dir":-1, "range": 2},
             {"type": "rocktobot", "x":14, "y": 1, "dir":-1, "range": 13},
@@ -801,10 +810,8 @@
         "phones":[
             {"x":2, "y": 2, "maxCharge": 1, "goto": 22}
         ],
-        "batteries":[
-            {"x":11, "y": 4}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":11, "y": 4},
             {"type": "rocktobot", "x":4, "y": 1, "dir":1, "range": 14},
             {"type": "rocktobot", "x":10, "y": 7, "dir":-1, "range": 6},
             {"type":"button", "x":13, "y": 2, "state": 0},
@@ -823,10 +830,8 @@
         "phones":[
             {"x":14, "y": 1, "maxCharge": 1, "goto": 23}
         ],
-        "batteries":[
-            {"x":7, "y": 4}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":7, "y": 4},
             {"type":"button", "x":2, "y": 3, "state": 0},
             {"type":"button", "x":9, "y": 3, "state": 1, "rot": 180},
             {"type":"oneway", "x":11, "y": 1, "dir":"left", "allowFall": false},
@@ -866,10 +871,8 @@
         "phones":[
             {"x":14, "y": 1, "maxCharge": 1, "goto": 24}
         ],
-        "batteries":[
-            {"x":12, "y": 1}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":12, "y": 1},
             {"type":"button", "x":12, "y": 4, "state": 0},
             {"type":"button", "x":6, "y": 7, "state": 1},
             {"type":"roboGoober", "x": 6, "y": 7, "speed": 0.02, "attackSpeed":0.1,"dir": 1, "state":1, "path":[
@@ -899,11 +902,6 @@
         "phones":[
             {"x":13, "y": 5, "maxCharge": 1, "goto": 24.1}
         ],
-        "batteries":[
-        ],
-        "enemies":[
-
-        ],
         "playerX": 1,
         "playerY": 7,
         "startingCharge": 1,
@@ -925,14 +923,12 @@
             {"x":13, "y": 7, "maxCharge": 1, "goto": 24.4, "saveUntil":[24], "load":"factory", "hash":"0d3b79a4b88f2b234c19e5d5a58cf680"},
             {"x":2, "y": 7, "maxCharge": 1, "goto": 24.5, "saveUntil":[24], "load":"factory", "hash":"0d3b79a4b88f2b234c14e5d5a58cf680"}
         ],
-         "batteries":[
+        "entities":[
             {"x":8, "y": 5}
         ],
-        "enemies":[
-        ],
         "text":"The factory"
-   },
-   "24.2": {
+    },
+    "24.2": {
         "world":"factory",
         "origin": [34, 20],
         "size": [16, 9],
@@ -944,16 +940,14 @@
         "phones":[
             {"x":1, "y": 4, "maxCharge": 1, "goto": 24.1}
         ],
-         "batteries":[
-            {"x":14, "y": 2}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":14, "y": 2},
             {"type":"rocktobot", "x":2,"y":4, "dir":1, "range": 0},
             {"type":"button", "x":1, "y": 2, "state": 0}
         ],
         "text":"Dejavu?"
-   },
-   "24.3": {
+    },
+    "24.3": {
         "world":"factory",
         "origin": [0, 30],
         "size": [16, 9],
@@ -965,18 +959,16 @@
         "phones":[
             {"x":1, "y": 2, "maxCharge": 1, "goto": 24.1}
         ],
-         "batteries":[
-            {"x":14, "y": 2}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":14, "y": 2},
             {"type":"roboGoober", "x":6,"y":7, "speed": 0.02, "attackSpeed":0.1,"dir": 1, "path":[
                 {"x": 6, "y": 7},
-                {"x": 13, "y": 7}            
+                {"x": 13, "y": 7}
             ], "state":1}
         ],
         "text":"Dejavu?"
-   },
-   "24.4": {
+    },
+    "24.4": {
         "world":"factory",
         "origin": [17, 30],
         "size": [16, 9],
@@ -988,22 +980,20 @@
         "phones":[
             {"x":11, "y": 7, "maxCharge": 1, "goto": 24.1}
         ],
-         "batteries":[
-            {"x":4, "y": 7}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":4, "y": 7},
             {"type":"roboGoober", "x":2,"y":7, "speed": 0.02, "attackSpeed":0.1,"dir": 1, "path":[
                 {"x": 2, "y": 7},
-                {"x": 6, "y": 7}            
+                {"x": 6, "y": 7}
             ], "state":1},
             {"type":"roboGoober", "x":9,"y":7, "speed": 0.02, "attackSpeed":0.1,"dir": 1, "path":[
                 {"x": 9, "y": 7},
-                {"x": 13, "y": 7}            
+                {"x": 13, "y": 7}
             ], "state":1}
         ],
         "text":"Dejavu?"
-   },
-   "24.5": {
+    },
+    "24.5": {
         "world":"factory",
         "origin": [34, 30],
         "size": [16, 9],
@@ -1015,18 +1005,16 @@
         "phones":[
             {"x":1, "y": 2, "maxCharge": 1, "goto": 24.1}
         ],
-        "batteries":[
-            {"x":14, "y": 1}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":14, "y": 1},
             {"type":"roboGoober", "x":1,"y":7, "speed": 0.02, "attackSpeed":0.1,"dir": 1, "path":[
                 {"x": 1, "y": 7},
-                {"x": 4, "y": 7}            
+                {"x": 4, "y": 7}
             ], "state":1}
         ],
         "text":"Dejavu?"
-   },
-   "25": {
+    },
+    "25": {
         "world":"lavaworld",
         "origin": [0, 0],
         "size": [16, 9],
@@ -1038,16 +1026,14 @@
         "phones":[
             {"x":13, "y": 1, "maxCharge": 1, "goto": 26}
         ],
-        "batteries":[
-            {"x":10, "y": 1}
-        ],
-        "enemies":[
+        "entities":[
+            {"x":10, "y": 1},
             {"type":"lava", "x":3, "y":5, "w":4, "h":1, "immuneCharge":2},
             {"type":"lava", "x":11, "y":6, "w":4, "h":2, "immuneCharge":2}
         ],
         "text":"Lavaworld"
-   },
-   "26": {
+    },
+    "26": {
         "world":"lavaworld",
         "origin": [17, 0],
         "size": [16, 9],
@@ -1059,17 +1045,15 @@
         "phones":[
             {"x":4, "y": 6, "maxCharge": 1, "goto": 27}
         ],
-        "batteries":[
+        "entities":[
             {"x":7, "y": 1},
-            {"x":14, "y": 4, "amount": 2}
-        ],
-        "enemies":[
+            {"x":14, "y": 4, "amount": 2},
             {"type":"lava", "x":1, "y":4, "w":5, "h":4, "immuneCharge":2},
             {"type":"lava", "x":10, "y":6, "w":4, "h":2, "immuneCharge":2}
         ],
         "text":"Overcharged"
-   },
-   "27": {
+    },
+    "27": {
         "world":"lavaworld",
         "origin": [34, 0],
         "size": [16, 9],
@@ -1078,21 +1062,19 @@
         "playerX": 1,
         "playerY": 2,
         "startingCharge": 0,
-        "batteries":[
-            {"x":3, "y": 2},
-            {"x":8, "y": 3, "amount": 2}
-        ],
         "phones":[
             {"x":2, "y": 7, "maxCharge": 1, "goto": 28, "multi":true},
             {"x":14, "y": 4, "maxCharge": 1, "goto": 28, "multi":true}
         ],
-        "enemies":[
+        "entities":[
+            {"x":3, "y": 2},
+            {"x":8, "y": 3, "amount": 2},
             {"type":"lava", "x":2, "y":6, "w":2, "h":2, "immuneCharge":2},
             {"type":"lava", "x":7, "y":6, "w":4, "h":2, "immuneCharge":2}
         ],
         "text":"Resist the heat"
-   },
-   "28": {
+    },
+    "28": {
         "world":"lavaworld",
         "origin": [0, 10],
         "size": [16, 9],
@@ -1101,21 +1083,19 @@
         "playerX": 1,
         "playerY": 1,
         "startingCharge": 0,
-        "batteries":[
-            {"x":14, "y": 7},
-            {"x":5, "y": 5, "amount": 2}
-        ],
         "phones":[
             {"x":2, "y": 6, "maxCharge": 1, "goto": 29, "multi":true},
             {"x":12, "y": 5, "maxCharge": 1, "goto": 29, "multi":true}
         ],
-        "enemies":[
+        "entities":[
+            {"x":14, "y": 7},
+            {"x":5, "y": 5, "amount": 2},
             {"type":"lava", "x":1, "y":5, "w":3, "h":2, "immuneCharge":2},
             {"type":"lava", "x":7, "y":7, "w":5, "h":1, "immuneCharge":2}
         ],
         "text":"Heated platforming"
-   },
-   "29": {
+    },
+    "29": {
         "world":"lavaworld",
         "origin": [17, 10],
         "size": [16, 9],
@@ -1124,23 +1104,21 @@
         "playerX": 6,
         "playerY": 1,
         "startingCharge": 0,
-        "batteries":[
-            {"x":4, "y": 1},
-            {"x":9, "y": 1, "amount": 2},
-            {"x":12, "y": 2, "amount": 2},
-            {"x":14, "y": 4}
-        ],
         "phones":[
             {"x":3, "y": 5, "maxCharge": 1, "goto": 30, "multi":true},
             {"x":12, "y": 5, "maxCharge": 1, "goto": 30, "multi":true}
         ],
-        "enemies":[
+        "entities":[
+            {"x":4, "y": 1},
+            {"x":9, "y": 1, "amount": 2},
+            {"x":12, "y": 2, "amount": 2},
+            {"x":14, "y": 4},
             {"type":"lava", "x":1, "y":3, "w":9, "h":5, "immuneCharge":2},
             {"type":"lava", "x":10, "y":5, "w":4, "h":3, "immuneCharge":2}
         ],
         "text":"Lava bath"
-   },
-   "30": {
+    },
+    "30": {
         "world":"lavaworld",
         "origin": [34, 10],
         "size": [16, 9],
@@ -1149,20 +1127,18 @@
         "playerX": 1,
         "playerY": 2,
         "startingCharge": 0,
-        "batteries":[
-            {"x":3, "y": 1},
-            {"x":13, "y": 6, "amount": 2}
-        ],
         "phones":[
             {"x":10, "y": 7, "maxCharge": 1, "goto": 31, "multi":false}
         ],
-        "enemies":[
+        "entities":[
+            {"x":3, "y": 1},
+            {"x":13, "y": 6, "amount": 2},
             {"type":"lava", "x":1, "y":6, "w":14, "h":2, "immuneCharge":2},
             {"type":"rocktobot", "x":14, "y":1, "dir":-1,"range":11}
         ],
         "text":"Rock cycle"
-   },
-   "31": {
+    },
+    "31": {
         "world":"lavaworld",
         "origin": [0, 20],
         "size": [16, 9],
@@ -1171,23 +1147,21 @@
         "playerX": 1,
         "playerY": 3,
         "startingCharge": 0,
-        "batteries":[
-            {"x":3, "y": 3},
-            {"x":2, "y": 3, "amount": 2},
-            {"x":11, "y": 5, "amount": 2}
-        ],
         "phones":[
             {"x":9, "y": 7, "maxCharge": 1, "goto": 32, "multi":false}
         ],
-        "enemies":[
+        "entities":[
+            {"x":3, "y": 3},
+            {"x":2, "y": 3, "amount": 2},
+            {"x":11, "y": 5, "amount": 2},
             {"type":"lava", "x":2, "y":6, "w":13, "h":2, "immuneCharge":2},
             {"type":"rocktobot", "x":13, "y":1, "dir":-1,"range":12},
             {"type":"rocktobot", "x":5, "y":3, "dir":1,"range":9},
             {"type":"rocktobot", "x":1, "y":5, "dir":1,"range":10}
         ],
         "text":"Shield blast (Press space to use)"
-   },
-   "32": {
+    },
+    "32": {
         "world":"lavaworld",
         "origin": [17, 20],
         "size": [16, 9],
@@ -1196,23 +1170,21 @@
         "playerX": 14,
         "playerY": 2,
         "startingCharge": 0,
-        "batteries":[
-            {"x":11, "y": 2},
-            {"x":8, "y": 2, "amount": 2},
-            {"x":6, "y": 5, "amount": 2}
-        ],
         "phones":[
             {"x":8, "y": 4, "maxCharge": 1, "goto": 33, "multi":false}
         ],
-        "enemies":[
+        "entities":[
+            {"x":11, "y": 2},
+            {"x":8, "y": 2, "amount": 2},
+            {"x":6, "y": 5, "amount": 2},
             {"type":"rocktobot", "x":2, "y":1, "dir":1,"range":12},
             {"type":"rocktobot", "x":3, "y":5, "dir":1,"range":3},
             {"type":"rocktobot", "x":14, "y":4, "dir":-1,"range":6},
             {"type":"rocktobot", "x":14, "y":7, "dir":-1,"range":13}
         ],
         "text":"Firepower"
-   },
-   "33": {
+    },
+    "33": {
         "world":"lavaworld",
         "origin": [34, 20],
         "size": [16, 9],
@@ -1221,15 +1193,13 @@
         "playerX": 1,
         "playerY": 2,
         "startingCharge": 0,
-        "batteries":[
-            {"x":2, "y": 2},
-            {"x":3, "y": 2, "amount": 2},
-            {"x":6, "y": 6, "amount": 2}
-        ],
         "phones":[
             {"x":14, "y": 1, "maxCharge": 1, "goto": 34, "multi":false}
         ],
-        "enemies":[
+        "entities":[
+            {"x":2, "y": 2},
+            {"x":3, "y": 2, "amount": 2},
+            {"x":6, "y": 6, "amount": 2},
             {"type":"rocktobot", "x":10, "y":1, "dir":-1,"range":10},
             {"type":"rocktobot", "x":11, "y":6, "dir":-1,"range":8},
             {"type":"lava", "x":5, "y":3, "w":10, "h":1, "immuneCharge":2},
@@ -1239,8 +1209,8 @@
             {"type":"lava", "x":1, "y":7, "w":14, "h":1, "immuneCharge":2}
         ],
         "text":"Physics"
-   },
-   "34": {
+    },
+    "34": {
         "world":"lavaworld",
         "origin": [0, 30],
         "size": [16, 9],
@@ -1249,14 +1219,12 @@
         "playerX": 2,
         "playerY": 2,
         "startingCharge": 0,
-        "batteries":[
-            {"x":6, "y": 3},
-            {"x":11, "y": 3, "amount": 2}
-        ],
         "phones":[
             {"x":1, "y": 6, "maxCharge": 1, "goto": 35, "multi":false}
         ],
-        "enemies":[
+        "entities":[
+            {"x":6, "y": 3},
+            {"x":11, "y": 3, "amount": 2},
             {"type":"rocktobot", "x":13, "y":2, "dir":-1,"range":8},
             {"type":"rocktobot", "x":9, "y":6, "dir":-1,"range":0.5},
             {"type":"lava", "x":1, "y":5, "w":5, "h":3, "immuneCharge":3},
@@ -1265,8 +1233,8 @@
             {"type":"glass","x":13, "y":6}
         ],
         "text":"Red-hot"
-   },
-   "35": {
+    },
+    "35": {
         "world":"lavaworld",
         "origin": [17, 30],
         "size": [16, 9],
@@ -1275,15 +1243,13 @@
         "playerX": 13,
         "playerY": 2,
         "startingCharge": 0,
-        "batteries":[
-            {"x":2, "y": 1},
-            {"x":13, "y": 6, "amount": 2}
-        ],
         "phones":[
             {"x":6, "y": 7, "maxCharge": 1, "goto": 36, "multi":true},
             {"x":14, "y": 6, "maxCharge": 1, "goto": 36, "multi":true}
         ],
-        "enemies":[
+        "entities":[
+            {"x":2, "y": 1},
+            {"x":13, "y": 6, "amount": 2},
             {"type":"lava", "x":7, "y":3, "w":4, "h":1, "immuneCharge":3},
             {"type":"lava", "x":3, "y":7, "w":10, "h":1, "immuneCharge":3},
             {"type":"lava", "x":1, "y":5, "w":10, "h":3, "immuneCharge":2},
@@ -1291,8 +1257,8 @@
             {"type":"glass","x":11, "y":6}
         ],
         "text":"Through the heat"
-   },
-   "36": {
+    },
+    "36": {
         "world":"lavaworld",
         "origin": [34, 30],
         "size": [16, 9],
@@ -1301,15 +1267,13 @@
         "playerX": 14,
         "playerY": 3,
         "startingCharge": 0,
-        "batteries":[
-            {"x":1, "y": 1},
-            {"x":5, "y": 3, "amount": 2}
-        ],
         "phones":[
             {"x":8, "y": 7, "maxCharge": 1, "goto": 103, "multi":false, "load":"spacestation"},
             {"x":-10, "y": 7, "maxCharge": 1, "goto": 103, "multi":false}
         ],
-        "enemies":[
+        "entities":[
+            {"x":1, "y": 1},
+            {"x":5, "y": 3, "amount": 2},
             {"type":"rocktobot", "x":4, "y":4, "dir":-1,"range":2,"autofire":true},
             {"type":"rocktobot", "x":9, "y":4, "dir":1,"range":4, "autofire":true},
             {"type":"rocktobot", "x":9, "y":6, "dir":-1,"range":0.5, "autofire":true},
@@ -1318,8 +1282,8 @@
             {"type":"glass","x":4, "y":6}
         ],
         "text":"Guardians"
-   },
-   "37": {
+    },
+    "37": {
         "world":"jungle",
         "cameraMode":"follow",
         "origin": [0, 0],
@@ -1329,13 +1293,11 @@
         "playerX": 3,
         "playerY": 2,
         "startingCharge": 0,
-        "batteries":[
-            {"x":12, "y": 7}
-        ],
         "phones":[
             {"x":11, "y": 2, "maxCharge": 1, "goto": 38, "multi":false}
         ],
-        "enemies":[
+        "entities":[
+            {"x":12, "y": 7},
             {"type": "brunk", "x": 8, "y": 1, "dir": 1},
             {"type": "grassgoober", "x": 14, "y": 9, "speed": 0.02, "path":[
                 {"x": 13.9, "y": 9},
@@ -1353,9 +1315,8 @@
             {"edge":"bottom","size":2}
         ],
         "text":"Welcome to The jungle"
-   },
-   
-   "38": {
+    },
+    "38": {
         "world":"jungle",
         "cameraMode":"follow",
         "origin": [42, 6],
@@ -1365,9 +1326,6 @@
         "playerX": 4,
         "playerY": 1,
         "startingCharge": 0,
-        "batteries":[
-            {"x":-2, "y": -5}
-        ],
         "phones":[
             {"x":5, "y": 1, "maxCharge": 1, "goto": 39, "multi":true}
         ],
@@ -1377,7 +1335,8 @@
             "fireflyDensity": 0.15
         },
         "labelColor":"#FFFFFF55",
-        "enemies":[
+        "entities":[
+            {"x":-2, "y": -5},
             {"type": "spring", "x": 8, "y": 3},
             {"type": "spring", "x": 7, "y": 5},
             {"type": "spring", "x": 10, "y": 10}
@@ -1389,8 +1348,8 @@
             {"edge":"right","size":5}
         ],
         "text":"Different kinds of life"
-   },
-   "39": {
+    },
+    "39": {
         "world":"Jungle",
         "labelColor":"#FFFFFF55",
         "cameraMode":"follow",
@@ -1401,14 +1360,12 @@
         "playerX": 4,
         "playerY": 1,
         "startingCharge": 0,
-        "batteries":[
-            {"x":8, "y": 11},
-            {"x":4, "y": -4, "amount":2}
-        ],
         "phones":[
             {"x":13, "y": 5, "maxCharge": 1, "goto": 40, "multi":true}
         ],
-        "enemies":[
+        "entities":[
+            {"x":8, "y": 11},
+            {"x":4, "y": -4, "amount":2},
             {"type": "grassgoober", "x": -3, "y": 8, "speed": 0.02},
             {"type": "grassgoober", "x": 17, "y": 9, "speed": 0.02},
             {"type": "tnt", "x": 10, "y": 1, "speed": 0.02}
@@ -1425,8 +1382,8 @@
             {"edge":"right","size":13}
         ],
         "text":"Beneath the canopy"
-   },
-   "40": {
+    },
+    "40": {
         "world":"jungle",
         "cameraMode":"follow",
         "origin": [20, 0],
@@ -1436,15 +1393,13 @@
         "playerX": 9,
         "playerY": 1,
         "startingCharge": 0,
-        "batteries":[
-            {"x":11, "y": 7},
-            {"x":-1, "y": 1, "amount":2}
-        ],
         "phones":[
             {"x":9, "y": 7, "maxCharge": 1, "goto": 41, "multi":true},
             {"x":5, "y": 10, "maxCharge": 1, "goto": 41, "multi":true}
         ],
-        "enemies":[
+        "entities":[
+            {"x":11, "y": 7},
+            {"x":-1, "y": 1, "amount":2},
             {"type": "grassgoober", "x": 7, "y": 5, "speed": 0.02},
             {"type": "grassgoober", "x": 12, "y": 7, "speed": 0.02},
             {"type": "grassgoober", "x": 14, "y": 15, "speed": 0.02},
@@ -1462,8 +1417,8 @@
             {"edge":"bottom","size":8}
         ],
         "text":"In and out"
-   },
-   "41": {
+    },
+    "41": {
         "world":"jungle",
         "entityGriefing": false,
         "cameraMode":"follow",
@@ -1475,18 +1430,16 @@
         "playerY": 6,
         "connectedTo":[41,42,43,44,45],
         "startingCharge": 0,
-        "batteries":[
+        "phones":[
+            {"x":16, "y": 3, "maxCharge": 1, "goto": 42, "multi":false}
+        ],
+        "entities":[
             {"x":3, "y": 9},
             {"x":25, "y": 11},
             {"x":22, "y": 2},
             {"x":40, "y": 12},
             {"x":10, "y": 25},
-            {"x":5, "y": 20, "amount":2}
-        ],
-        "phones":[
-            {"x":16, "y": 3, "maxCharge": 1, "goto": 42, "multi":false}
-        ],
-        "enemies":[
+            {"x":5, "y": 20, "amount":2},
             {"type":"tnt", "x":13, "y":9, "stayUntil": 41},
             {"type":"tnt", "x":13, "y":10, "stayUntil": 41},
             {"type":"tnt", "x":13, "y":11, "stayUntil": 41},
@@ -1525,8 +1478,8 @@
             {"edge":"right","size":38}
         ],
         "text":"Impossible, for now."
-   },
-   "42": {
+    },
+    "42": {
         "world":"jungle",
         "entityGriefing": false,
         "cameraMode":"follow",
@@ -1538,18 +1491,16 @@
         "playerY": 4,
         "connectedTo":[41,42,43,44,45],
         "startingCharge": 0,
-        "batteries":[
+        "phones":[
+            {"x":14, "y": 10, "maxCharge": 1, "goto": 43, "multi":false}
+        ],
+        "entities":[
             {"x":3, "y": 9},
             {"x":25, "y": 11},
             {"x":22, "y": 2},
             {"x":40, "y": 12},
             {"x":10, "y": 25},
-            {"x":5, "y": 20, "amount":2}
-        ],
-        "phones":[
-            {"x":14, "y": 10, "maxCharge": 1, "goto": 43, "multi":false}
-        ],
-        "enemies":[
+            {"x":5, "y": 20, "amount":2},
             {"type":"tnt", "x":13, "y":9, "stayUntil": 41},
             {"type":"tnt", "x":13, "y":10, "stayUntil": 41},
             {"type":"tnt", "x":13, "y":11, "stayUntil": 41},
@@ -1588,8 +1539,8 @@
             {"edge":"right","size":38}
         ],
         "text":"Carving a path to freedom"
-   },
-   "43": {
+    },
+    "43": {
         "world":"jungle",
         "entityGriefing": false,
         "cameraMode":"follow",
@@ -1601,18 +1552,16 @@
         "playerY": 2,
         "connectedTo":[41,42,43,44,45],
         "startingCharge": 0,
-        "batteries":[
+        "phones":[
+            {"x":13, "y":16, "maxCharge": 1, "goto": 44, "multi":false}
+        ],
+        "entities":[
             {"x":3, "y": 9},
             {"x":25, "y": 11},
             {"x":22, "y": 2},
             {"x":40, "y": 12},
             {"x":10, "y": 25},
-            {"x":5, "y": 20, "amount":2}
-        ],
-        "phones":[
-            {"x":13, "y":16, "maxCharge": 1, "goto": 44, "multi":false}
-        ],
-        "enemies":[
+            {"x":5, "y": 20, "amount":2},
             {"type":"tnt", "x":13, "y":9, "stayUntil": 41},
             {"type":"tnt", "x":13, "y":10, "stayUntil": 41},
             {"type":"tnt", "x":13, "y":11, "stayUntil": 41},
@@ -1651,8 +1600,8 @@
             {"edge":"right","size":38}
         ],
         "text":"Opening things up"
-   },
-   "44": {
+    },
+    "44": {
         "world":"jungle",
         "entityGriefing": false,
         "cameraMode":"follow",
@@ -1664,18 +1613,16 @@
         "playerY": 11,
         "connectedTo":[41,42,43,44,45],
         "startingCharge": 0,
-        "batteries":[
+        "phones":[
+            {"x":9, "y": 11, "maxCharge": 1, "goto": 45, "multi":false}
+        ],
+        "entities":[
             {"x":3, "y": 9},
             {"x":25, "y": 11},
             {"x":22, "y": 2},
             {"x":40, "y": 12},
             {"x":10, "y": 25},
-            {"x":5, "y": 20, "amount":2}
-        ],
-        "phones":[
-            {"x":9, "y": 11, "maxCharge": 1, "goto": 45, "multi":false}
-        ],
-        "enemies":[
+            {"x":5, "y": 20, "amount":2},
             {"type":"tnt", "x":13, "y":9, "stayUntil": 41},
             {"type":"tnt", "x":13, "y":10, "stayUntil": 41},
             {"type":"tnt", "x":13, "y":11, "stayUntil": 41},
@@ -1714,8 +1661,8 @@
             {"edge":"right","size":38}
         ],
         "text":"Getting lost..."
-   },
-   "45": {
+    },
+    "45": {
         "world":"jungle",
         "entityGriefing": false,
         "cameraMode":"follow",
@@ -1728,17 +1675,17 @@
         "connectedTo":[41,42,43,44,45],
         "startingCharge": 0,
         "batteries":[
+        ],
+        "phones":[
+            {"x":29, "y": 10, "maxCharge": 1, "goto": 41, "multi":false}
+        ],
+        "entities":[
             {"x":3, "y": 9},
             {"x":25, "y": 11},
             {"x":22, "y": 2},
             {"x":40, "y": 12},
             {"x":10, "y": 25},
-            {"x":5, "y": 20, "amount":2}
-        ],
-        "phones":[
-            {"x":29, "y": 10, "maxCharge": 1, "goto": 41, "multi":false}
-        ],
-        "enemies":[
+            {"x":5, "y": 20, "amount":2},
             {"type":"tnt", "x":13, "y":9, "stayUntil": 41},
             {"type":"tnt", "x":13, "y":10, "stayUntil": 41},
             {"type":"tnt", "x":13, "y":11, "stayUntil": 41},
@@ -1777,8 +1724,8 @@
             {"edge":"right","size":38}
         ],
         "text":"Completing the path"
-   },
-   "46": {
+    },
+    "46": {
         "world":"jungle",
         "entityGriefing": true,
         "cameraMode":"follow",
@@ -1790,16 +1737,14 @@
         "playerY": 11,
         "connectedTo":[46, 47],
         "startingCharge": 0,
-        "batteries":[
-            {"x":8, "y": 6},
-            {"x":10, "y": 7, "amount": 2},
-            {"x":20, "y": 14, "amount": 2},
-            {"x":6, "y": 11} 
-        ],
         "phones":[
             {"x":16, "y": 3, "maxCharge": 1, "goto": 37, "multi":false}
         ],
-        "enemies":[
+        "entities":[
+            {"x":8, "y": 6},
+            {"x":10, "y": 7, "amount": 2},
+            {"x":20, "y": 14, "amount": 2},
+            {"x":6, "y": 11},
             {"type":"tnt", "x":9, "y":7, "stayUntil": 46},
             {"type":"tnt", "x":14, "y":4, "stayUntil": 41},
             {"type":"tnt", "x":10, "y":13, "stayUntil": 41},
@@ -1820,8 +1765,8 @@
             {"edge":"right","size":6}
         ],
         "text":"Setting up for success"
-   },
-   "47": {
+    },
+    "47": {
         "world":"jungle",
         "entityGriefing": true,
         "cameraMode":"follow",
@@ -1833,16 +1778,14 @@
         "playerY": 6,
         "connectedTo":[46, 47],
         "startingCharge": 0,
-        "batteries":[
-            {"x":8, "y": 6},
-            {"x":10, "y": 7, "amount": 2},
-            {"x":20, "y": 14, "amount": 2},
-            {"x":6, "y": 11} 
-        ],
         "phones":[
             {"x":10, "y": 16, "maxCharge": 1, "goto": 46, "multi":false}
         ],
-        "enemies":[
+        "entities":[
+            {"x":8, "y": 6},
+            {"x":10, "y": 7, "amount": 2},
+            {"x":20, "y": 14, "amount": 2},
+            {"x":6, "y": 11},
             {"type":"tnt", "x":9, "y":7, "stayUntil": 46},
             {"type":"tnt", "x":14, "y":4, "stayUntil": 41},
             {"type":"tnt", "x":10, "y":13, "stayUntil": 41},
@@ -1863,8 +1806,8 @@
             {"edge":"right","size":6}
         ],
         "text":"Finishing things off"
-   },
-   "48": {
+    },
+    "48": {
         "world":"jungle",
         "entityGriefing": true,
         "cameraMode":"follow",
@@ -1875,15 +1818,13 @@
         "playerX": 10,
         "playerY": 7,
         "startingCharge": 0,
-        "batteries":[
-            {"x":41, "y": 11},
-            {"x":34, "y": 12, "amount": 2}
-        ],
         "phones":[
             {"x":-16, "y": 6, "maxCharge": 1, "goto": 41, "multi":false},
             {"x":16, "y": 6, "maxCharge": 1, "goto": 101, "load":"spacestation","multi":false}
         ],
-        "enemies":[
+        "entities":[
+            {"x":41, "y": 11},
+            {"x":34, "y": 12, "amount": 2},
             {"type":"tnt", "x":14, "y":6},
             {"type":"tnt", "x":23, "y":12},
             {"type":"tnt", "x":25, "y":12},
@@ -1922,5 +1863,68 @@
             {"edge":"right","size":35}
         ],
         "text":"Finishing things off"
+    },
+    "49": {
+        "world":"river",
+        "entityGriefing": true,
+        "origin": [0, 0],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 2,
+        "playerY": 5,
+        "startingCharge": 0,
+        "phones":[
+            {"x":13, "y": 2, "maxCharge": 1, "goto": 50, "multi":false}
+        ],
+        "entities":[
+            {"x":10, "y": 7}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 1,
+            "fireflyDensity": 0.1
+        },
+        "labelColor":"#00000055",
+        "extensions":[
+        ],
+        "waterTiles":{
+            "surface":166,
+            "body":167
+        },
+        "text":"Water?"
+    },
+    "50": {
+        "world":"river",
+        "entityGriefing": true,
+        "cameraMode":"follow",
+        "origin": [17, 0],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 5,
+        "playerY": 3,
+        "startingCharge": 0,
+        "phones":[
+            {"x":13, "y": 2, "maxCharge": 1, "goto": 50, "multi":false}
+        ],
+        "entities":[
+            {"x":10, "y": 7},
+            {"type":"oneway", "x": 6, "y": 2, "dir":2}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 1,
+            "fireflyDensity": 0.1
+        },
+        "labelColor":"#00000055",
+        "extensions":[
+            {"edge":"bottom","size":3}
+        ],
+        "text":"Water?",
+        "waterTiles":{
+            "surface":148,
+            "body":149
+        }
    }
 }

@@ -1,12 +1,8 @@
-export default class Spring {
+import {AnimatedEntity} from "./entity.js";
+
+export default class Spring extends AnimatedEntity {
     constructor(world, img, spriteData, data) {
-        this.world = world;
-        this.img = img;
-        this.spriteData = spriteData;
-        this.data = data;
-        this.currentAnimation = "idle";
-        this.frame = 0;
-        this.frameTimer = 0;
+        super(world, img, spriteData, data, "idle");
         this.lastBounceTimes = new WeakMap();
         this.attackHitbox = {
             x: data.x,
@@ -18,6 +14,7 @@ export default class Spring {
     }
 
     prePlayerCollision(player) {
+        // marking for future update. This should be swapped to be a windswept collision (large AABB => if would collide on next frame, then collide) instead of putting before other collisions. (For consistency with other entities)
         const now = performance.now();
         if (now - (this.lastBounceTimes.get(player) ?? -Infinity) < 100) return;
         if (!player.canBounce && player.charge < 1) return;
@@ -54,30 +51,10 @@ export default class Spring {
     }
 
     update() {
-        const animation = this.spriteData.animations[this.currentAnimation];
-        this.frameTimer++;
-        if (this.frameTimer >= animation.frameRate) {
-            this.frameTimer = 0;
-            this.frame++;
-            if (this.frame >= animation.frames) {
-                this.currentAnimation = "idle";
-                this.frame = 0;
-            }
-        }
+        this.advanceAnimation();
     }
 
     draw(ctx) {
-        const animation = this.spriteData.animations[this.currentAnimation];
-        ctx.drawImage(
-            this.img,
-            this.frame * this.spriteData.w,
-            animation.row * this.spriteData.h,
-            this.spriteData.w,
-            this.spriteData.h,
-            this.data.x,
-            this.data.y,
-            1,
-            1
-        );
+        super.draw(ctx);
     }
 }

@@ -13,6 +13,25 @@ class Main {
             resizeCanvas(canvas);
             this.rasterizeCanvas();
         });
+        // When ctrl+/ is pressed, open prompt, toggle window.{text}
+        window.addEventListener("keydown", (event) => {
+            if (event.ctrlKey && event.key === "/") {
+                event.preventDefault();
+                const input = prompt("Enter window.{text} to toggle:");
+                if (input) {
+                    const text = input.trim();
+                    if (!window.hasOwnProperty(text)) {
+                        window[text] = true;
+                    }
+                    else if (typeof window[text] === "boolean") {
+                        window[text] = !window[text];
+                    }
+                    else {
+                        alert(`window.${text} is not a boolean and cannot be toggled.`);
+                    }
+                }
+            }
+        });
         this.world = new World(this.canvas, this.ctx, this.rasterizeCanvas);
         window.world = this.world; // for debugging
         await this.world.preload("data/dataKeys.json");

@@ -1,15 +1,9 @@
-export default class Spawn {
+import {AnimatedEntity} from "./entity.js"
+
+export default class Spawn extends AnimatedEntity{
     constructor(world, img, spriteData, data) {
-        this.world = world;
-        this.img = img;
-        this.spriteData = spriteData;
-        this.data = data;
+        super(world, img, spriteData, data);
         this.lightType = "spawn";
-        this.x = data.x;
-        this.y = data.y;
-        this.currentAnimation = "idle";
-        this.frame = 0;
-        this.frameTimer = 0;
         this.attackHitbox = {
             x: data.x,
             y: data.y,
@@ -21,21 +15,11 @@ export default class Spawn {
     }
 
     update() {
-        const animation = this.spriteData.animations[this.currentAnimation];
-        this.frameTimer++;
-        if (this.frameTimer >= animation.frameRate) {
-            this.frameTimer = 0;
-            this.frame++;
-            if (this.frame >= animation.frames) {
-                this.currentAnimation = "idle";
-                this.frame = 0;
-            }
-        }
+        this.advanceAnimation();
         this.collide();
     }
     collide(){
-        if(this.currentAnimation === "attack")return;
-        if (! this.data.connectedTo) return;
+        if (!this.data.connectedTo) return;
         this.attackHitbox = {
             x: this.x+0.4,
             y: this.y+0.4,
@@ -44,14 +28,7 @@ export default class Spawn {
         }
         Object.values(this.world.players).forEach(player => {
             this.showLabel = false;
-            const buffer = 0.4; // Small buffer to make collision feel more fair
-            const playerHitbox = player.getHitbox();
-            if(playerHitbox.x < this.attackHitbox.x + this.attackHitbox.w&&
-                playerHitbox.x + playerHitbox.w > this.attackHitbox.x &&
-                playerHitbox.y < this.attackHitbox.y + this.attackHitbox.h &&
-                playerHitbox.y + playerHitbox.h > this.attackHitbox.y &&
-                this.data.connectedTo.length > 1
-            ){
+            if (player.checkCollision(this.attackHitbox, {death:false}) && this.data.connectedTo.length > 1) {
                 this.showLabel = true;
                 const nextLevel = this.getNextLevel();
                 const selector = this.world.players[0];
@@ -69,18 +46,7 @@ export default class Spawn {
     }
 
     draw(ctx) {
-        const animation = this.spriteData.animations[this.currentAnimation];
-        ctx.drawImage(
-            this.img,
-            this.frame * this.spriteData.w,
-            animation.row * this.spriteData.h,
-            this.spriteData.w,
-            this.spriteData.h,
-            this.data.x,
-            this.data.y,
-            1,
-            1
-        );
+        super.draw(ctx);
         if (this.data.level !== this.world.level){
             this.world.drawText(this.data.level, this.x + 0.5, this.y + 0.5, "#FFFFFF99", 0.2, "#00000099");
         }

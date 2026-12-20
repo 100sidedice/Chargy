@@ -31,13 +31,10 @@ export function generateFireflySpawns(world, density) {
     const blocks = layers.blocks;
     const candidates = [];
     const isWithinLevelBounds = (x, y) => (
-        (x >= 0 && x < world.viewSize.width && y >= 0 && y < world.viewSize.height) ||
-        world.extensionRegions.some(extension =>
-            x >= extension.x &&
-            x < extension.x + extension.region.width &&
-            y >= extension.y &&
-            y < extension.y + extension.region.height
-        )
+        x >= world.regionBounds.left &&
+        x < world.regionBounds.right &&
+        y >= world.regionBounds.top &&
+        y < world.regionBounds.bottom
     );
 
     for (let mapY = 0; mapY < height; mapY++) {
