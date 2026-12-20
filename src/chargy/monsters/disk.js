@@ -13,6 +13,7 @@ export default class Disk extends AnimatedEntity {
 		this.creationSource = data.creationSource || "unknown";
 		this.charge = data.charge ?? 0;
 		this.pathMode = "initial";
+		this.targetPlayer = null;
 
 		this.charging = false;
 		this.chargeTarget = null;
@@ -30,6 +31,17 @@ export default class Disk extends AnimatedEntity {
 			homingStrength: 0.03
 		};
 		this.chargeCallback = () => {};
+	}
+
+	/**
+	 * Returns the player this disk should be passed to.
+	 */
+	getTargetPlayer() {
+		const players = Object.values(this.world.players);
+		if (this.creationSource === "unknown") return players[0] || null;
+        // if player count is 1, return that player
+        if (players.length === 1) return this.creationSource;
+		return players.find(player => player !== this.creationSource) || null;
 	}
 
 	/**
@@ -131,25 +143,24 @@ export default class Disk extends AnimatedEntity {
 	}
 
 	update() {
-        
 		this.collide();
 		if (!this.path && this.pathMode === "initial") this.initialPath();
-		if (this.pathMode === "seek") this.seekPath();
+		if (this.pathMode === "seek" && !this.path) this.seekPath();
 
 		this.followPath();
 		this.updateChargeParticles();
 		this.updateAnimation();
 		this.advanceAnimation(true);
 
-        if (window.soundMan && this.creationSource !== "unknown") {
-            if (this.pathMode === "initial"){
-                window.soundMan.play("disk-spin", 0.2, 0.5, 0.2);
-            }
-            if (this.pathMode === "seek") {
-                window.soundMan.play("disk-recoil", 0.5, 0.5);
-            }
-            this.soundPlaying = true;
-        }
+		if (window.soundMan && this.creationSource !== "unknown") {
+			if (this.pathMode === "initial") {
+				window.soundMan.play("disk-spin", 0.2, 0.5, 0.2);
+			}
+			if (this.pathMode === "seek") {
+				window.soundMan.play("disk-recoil", 0.5, 0.5);
+			}
+			this.soundPlaying = true;
+		}
 	}
 
 	updateAnimation() {
@@ -167,32 +178,31 @@ export default class Disk extends AnimatedEntity {
 	}
 
 	collide() {
-        this.attackHitbox = {x: this.x-0.2, y: this.y-0.3, w: 1.4, h: 1.4};
+		this.attackHitbox = {x: this.x - 0.2, y: this.y - 0.3, w: 1.4, h: 1.4};
 
-        Object.values(this.world.players).forEach(player => {
-            
-            if (this.pathMode === "seek") {
-                if (!player.checkCollision(this.attackHitbox, {death: false})) return;
-                
-                if (player.charge < this.charge) {
-                    player.charge = this.charge;
-                }
-                
-                player.hasDisk = true;
-                this.onDeath();
-            }
-            if (this.pathMode === "initial") {
-                if (player === this.creationSource) return;
+		Object.values(this.world.players).forEach(player => {
+			if (this.pathMode === "seek") {
+				if (player !== this.targetPlayer) return;
+				if (!player.checkCollision(this.attackHitbox, {death: false})) return;
 
-                if (player.checkCollision(this.attackHitbox, {death: false, buffer: 0.1})) {
-                    player.hasDisk = true;
-                    this.onDeath();
-                }
+				player.charge = Math.max(player.charge, this.charge);
+				player.hasDisk = true;
+				this.onDeath();
+			}
 
-                return;
-            }
-        });
-    }
+			if (this.pathMode === "initial") {
+				if (player === this.creationSource) return;
+
+				if (player.checkCollision(this.attackHitbox, {death: false, buffer: 0.1})) {
+					player.charge = Math.max(player.charge, this.charge);
+					player.hasDisk = true;
+					this.onDeath();
+				}
+
+				return;
+			}
+		});
+	}
 
 	draw(ctx) {
 		this.drawChargeParticles(ctx);
@@ -245,14 +255,16 @@ export default class Disk extends AnimatedEntity {
 
 	followPath() {
 		if (this.creationSource === "unknown") return;
+
 		const target = this.path?.[this.nextPoint];
+
 		if (!target) {
-            // immedatly seek
-            this.pathMode = "seek";
-            this.path = null;
-            this.nextPoint = 0;
-            return;
-        }
+			this.pathMode = "seek";
+			this.path = null;
+			this.nextPoint = 0;
+			return;
+		}
+
 		const dx = target.x - this.x;
 		const dy = target.y - this.y;
 		const dist = Math.hypot(dx, dy);
@@ -263,10 +275,11 @@ export default class Disk extends AnimatedEntity {
 			this.nextPoint++;
 
 			if (this.nextPoint >= this.path.length || this.path.length === 0) {
-                if (window.soundMan) {
-                    window.soundMan.stop("disk-spin");
-                    window.soundMan.play("disk-hit", 0.5, 0.5);
-                }
+				if (window.soundMan) {
+					window.soundMan.stop("disk-spin");
+					window.soundMan.play("disk-hit", 0.5, 0.5);
+				}
+
 				this.pathMode = "seek";
 				this.path = null;
 				this.nextPoint = 0;
@@ -279,8 +292,11 @@ export default class Disk extends AnimatedEntity {
 	}
 
 	seekPath() {
-		const startX = Math.floor(this.x+0.5);
-		const startY = Math.floor(this.y+0.5);
+		this.targetPlayer = this.getTargetPlayer();
+		if (!this.targetPlayer) return;
+
+		const startX = Math.floor(this.x + 0.5);
+		const startY = Math.floor(this.y + 0.5);
 		const visited = new Set();
 		const queue = [{x: startX, y: startY, path: []}];
 
@@ -290,12 +306,14 @@ export default class Disk extends AnimatedEntity {
 
 			if (visited.has(key)) continue;
 			visited.add(key);
-			for (const player of Object.values(this.world.players)) {
-				if (Math.floor(player.x+0.5) === current.x && Math.floor(player.y+0.5) === current.y) {
-					this.path = current.path;
-					this.nextPoint = 0;
-					return;
-				}
+
+			if (
+				Math.floor(this.targetPlayer.x + 0.5) === current.x &&
+				Math.floor(this.targetPlayer.y + 0.5) === current.y
+			) {
+				this.path = current.path;
+				this.nextPoint = 0;
+				return;
 			}
 
 			const neighbors = [
@@ -322,5 +340,8 @@ export default class Disk extends AnimatedEntity {
 				});
 			}
 		}
+
+		this.path = null;
+		this.nextPoint = 0;
 	}
 }

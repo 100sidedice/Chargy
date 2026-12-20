@@ -106,6 +106,7 @@ export default class World {
         return false;
     }
     resetPlayer(player) {
+        player.hasDisk = false;
         player.x = this.playerStart.x;
         player.y = this.playerStart.y;
     }
@@ -847,6 +848,7 @@ export default class World {
             player.inWire = false;
             player.wireHash = null;
             player.wireHitbox = null;
+            player.hasDisk = false;
         });
         this.ignorePlayerCollisionUntilSeparated = !this.hoardMode && Object.keys(this.players).length === 2 && this.hasOverlappingPlayers();
         this.entities = {};
