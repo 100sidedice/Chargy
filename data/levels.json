@@ -1902,15 +1902,15 @@
         "size": [16, 9],
         "tileSize": 16,
         "collisionLayer": "blocks",
-        "playerX": 5,
-        "playerY": 3,
+        "playerX": 11,
+        "playerY": 9,
         "startingCharge": 0,
         "phones":[
             {"x":13, "y": 2, "maxCharge": 1, "goto": 50, "multi":false}
         ],
         "entities":[
-            {"x":10, "y": 7},
-            {"type":"oneway", "x": 6, "y": 2, "dir":2}
+            {"x":7, "y": 9},
+            {"type":"disk","x":14,"y":9}
         ],
         "lighting": {
             "enabled": true,

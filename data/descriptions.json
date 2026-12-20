@@ -265,5 +265,44 @@
                 "row": 1
             }
         }
+    },
+    "disk":{
+        "name":"Disk",
+        "description":"A disk. Can be thrown! It will collect charge and return after hitting a wall+1 second.",
+        "filePath": "data/sprites/disk.png",
+        "w":16,
+        "h":16,
+        "animations": {
+            "idle": {
+                "frames":1,
+                "frameRate": 1,
+                "row": 0
+            },
+            "spin": {
+                "frames":4,
+                "frameRate": 8,
+                "row": 1
+            },
+            "charged": {
+                "frames":1,
+                "frameRate": 1,
+                "row": 2
+            },
+            "chargedSpin": {
+                "frames":4,
+                "frameRate": 8,
+                "row": 5
+            },
+            "shield": {
+                "frames":1,
+                "frameRate": 1,
+                "row": 3
+            },
+            "shieldSpin": {
+                "frames":4,
+                "frameRate": 8,
+                "row": 4
+            }
+        }
     }
 }

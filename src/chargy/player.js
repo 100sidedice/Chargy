@@ -1,4 +1,5 @@
 import Geometry from "../tilemaps/Geometry.js";
+import createMonsters from "./monsters.js";
 export default class Player {
     constructor(world, x, y, w, h, name, inputMap, input) {
         this.x = x;
@@ -14,15 +15,14 @@ export default class Player {
         this.flip = false; 
         this.hotKey = false;
         this.hotKeyPressed = false;
-        this.chargePulses = [];
         this.gravity = 0.008;
         this.inputMap = inputMap;
         this.name = name;
-
+        
         this.charge = 1;
-        this.charging = false; // 0 to 1, how much the player is currently charging
-        this.chargeX = 8;
-        this.chargeY = 5;
+        this.charging = false;
+        this.chargeTarget = null;
+        this.chargePulses = [];
         this.chargeParticleSettings = {
             count: 20,
             color: "#00FFFF",
@@ -33,19 +33,21 @@ export default class Player {
             speedHomeMax: 0.1,
             targetRadius: 0.1,
             homingStrength: 0.03
-        }
+        };
         this.chargeParticles = [];
         this.chargeColor = "#00FFFF";
+        this.chargeCallback = () => {};
+
+
         this.overchargedImage = null;
-        this.chargeCallback = (currCharge, amount)=>{
-           // for phones to hook into and update display
-        }; 
         this.shrink = 2/16; // shrink player hitbox to tiles for better feeling collisions
         this.buffer = 2/16;
         this.bounced = false; // whether the player has bounced on the current jump
         this.jumpedSinceGround = false;
         this.jumpPeakSoundPlayed = false;
         this.visible = true; // whether the player is visible (used for rocket countdown)
+
+        this.hasDisk = false;
     }
     update(){
         const abilityPressed = this.input.getAxis("Ability") > 0;
@@ -70,14 +72,33 @@ export default class Player {
             this.y += y * 0.1;
             return;
         }
-        const canUseAbility = useAbility && this.name === "chargy" && this.charge >= 2;
+        const canUseAbility = useAbility && (this.charge >= 2 || this.hasDisk);
         const abilityColor = this.charge >= 2 && this.charge < 3 ? "#ff0000" : "#00FFFF";
         // charge particles
         this.updateChargeParticles();
         this.chargeColor = this.charge >= 2 && this.charge < 3 ? "#ff0000" : "#00FFFF";
         if (canUseAbility) {
-            this.charge -= 1;
-            this.fireChargePulse(this.flip ? -1 : 1, abilityColor);
+            const inputX = this.input.getAxis(this.inputMap.x);
+            const inputY = this.input.getAxis(this.inputMap.y);
+            let dir = "right";
+            if (this.flip) dir = "left";
+            if (this.hasDisk) {
+                if (inputX > 0.5) dir = "right";
+                if (inputX < -0.5) dir = "left";
+                if (inputY < -0.5) dir = "up";
+                if (inputY > 0.5) dir = "down";
+                if (window.soundMan) window.soundMan.play("disk-throw", 0.5);
+                let key = `disk${Math.random()}`;
+                this.world.entities[key] = createMonsters("disk", this.world, this.world.images["disk"], this.world.spriteData["disk"], {x: Math.floor(this.x+0.5), y: Math.floor(this.y+0.5), direction: dir, creationSource:this, charge: this.charge});
+                this.charge = 0; // it's transferred to the disk
+                this.world.entities[key].onDeath = () => {
+                    delete this.world.entities[key];
+                };
+                this.hasDisk = false;
+            } else {
+                this.charge -= 1;
+                this.fireChargePulse(this.flip ? -1 : 1, abilityColor);
+            }
         }
         this.updateChargePulses();
         if (this.charge < 0 && this.charging) {
@@ -193,6 +214,9 @@ export default class Player {
 
         ctx.restore();
         this.drawChargePulses(ctx);
+        if (this.hasDisk) {
+            this.world.drawText("Use ability to throw disk", this.x + 0.5, this.y - 0.1, "#FFFFFF99", 0.2, "#00000099");
+        }
     }
     getOverchargedImage(image){
         if (this.overchargedImage) return this.overchargedImage;
@@ -215,64 +239,88 @@ export default class Player {
         this.overchargedImage = canvas;
         return this.overchargedImage;
     }
-    spawnChargeParticles(){
+    /**
+     * Spawns a charge particle at the player's center.
+     */
+    spawnChargeParticles() {
         if (this.chargeParticles.length >= this.chargeParticleSettings.count) return;
-        const angle = Math.random() * 2 * Math.PI;
-        const speed = Math.random() * (this.chargeParticleSettings.speedMax - this.chargeParticleSettings.speedMin) + this.chargeParticleSettings.speedMin;
-        const size = Math.random() * (this.chargeParticleSettings.sizeMax - this.chargeParticleSettings.sizeMin) + this.chargeParticleSettings.sizeMin;
+
+        const angle = Math.random() * Math.PI * 2;
+        const settings = this.chargeParticleSettings;
+        const speed = settings.speedMin + Math.random() * (settings.speedMax - settings.speedMin);
+        const size = settings.sizeMin + Math.random() * (settings.sizeMax - settings.sizeMin);
+
         this.chargeParticles.push({
-            x: this.x + this.w/2,
-            y: this.y + this.h/2,
+            x: this.x + this.w / 2,
+            y: this.y + this.h / 2,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
-            size: size,
+            size,
             lifetime: 0
-        }); 
+        });
     }
-    updateChargeParticles(){
-        if (this.charge > 0 && this.charging) {
+
+    /**
+     * Updates particles travelling toward the current charge target.
+     */
+    updateChargeParticles() {
+        if (this.charge > 0 && this.charging && this.chargeTarget) {
             this.spawnChargeParticles();
-        };
-        // hone in on target pos (grid pos, for target location of the thing to charge)
-        const targetX = this.chargeX + 0.5;
-        const targetY = this.chargeY + 0.5;
+        }
+
+        if (!this.chargeTarget || typeof this.chargeTarget.getChargeTarget !== "function") {
+            this.chargeParticles = [];
+            return;
+        }
+
+        const target = this.chargeTarget.getChargeTarget();
+        const settings = this.chargeParticleSettings;
+
         this.chargeParticles.forEach(p => {
-            const dx = targetX - p.x;
-            const dy = targetY - p.y;
-            const dist = Math.sqrt(dx*dx + dy*dy);
+            const dx = target.x - p.x;
+            const dy = target.y - p.y;
+            const dist = Math.hypot(dx, dy);
+
             if (dist > 0) {
-                const homingStrength = this.chargeParticleSettings.homingStrength; // adjust this for more or less homing
-                p.vx += (dx / dist) * (homingStrength);
-                p.vy += (dy / dist) * (homingStrength);
-                // limit speed
-                const speed = Math.sqrt(p.vx*p.vx + p.vy*p.vy);
-                const maxSpeed = this.chargeParticleSettings.speedHomeMax * 2; // max speed is higher than initial speed to allow homing acceleration
+                p.vx += (dx / dist) * settings.homingStrength;
+                p.vy += (dy / dist) * settings.homingStrength;
+
+                const speed = Math.hypot(p.vx, p.vy);
+                const maxSpeed = settings.speedHomeMax * 2;
+
                 if (speed > maxSpeed) {
                     p.vx = (p.vx / speed) * maxSpeed;
                     p.vy = (p.vy / speed) * maxSpeed;
                 }
             }
+
             p.x += p.vx;
             p.y += p.vy;
-            p.lifetime += 1/60;
+            p.lifetime += 1 / 60;
         });
-        // if particle reaches target, remove it & for now remove charge
+
         this.chargeParticles = this.chargeParticles.filter(p => {
-            const dx = targetX - p.x;
-            const dy = targetY - p.y;
-            const dist = Math.sqrt(dx*dx + dy*dy);
-            if (dist < this.chargeParticleSettings.targetRadius * (p.lifetime+1)) { // target radius increases over time for higher chance to hit as it gets closer
-                this.chargeCallback(this.charge, 1/this.chargeParticleSettings.count);
-                this.charge -= 1/this.chargeParticleSettings.count;
+            const dist = Math.hypot(target.x - p.x, target.y - p.y);
+
+            if (dist < settings.targetRadius * (p.lifetime + 1)) {
+                const amount = 1 / settings.count;
+                this.chargeCallback(this.charge, amount);
+                this.charge = Math.max(0, this.charge - amount);
                 return false;
             }
+
             return true;
         });
     }
-    drawChargeParticles(ctx){
+
+    /**
+     * Draws the player's active charge particles.
+     * @param {CanvasRenderingContext2D} ctx
+     */
+    drawChargeParticles(ctx) {
         this.chargeParticles.forEach(p => {
             ctx.fillStyle = this.chargeColor;
-            ctx.fillRect(p.x - p.size/2, p.y - p.size/2, p.size, p.size);
+            ctx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
         });
     }
     fireChargePulse(direction, color) {

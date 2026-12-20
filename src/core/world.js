@@ -13,6 +13,7 @@ import Texting from "./texting.js";
 import CutsceneManager from "../camera/CutsceneManager.js";
 import WaterManager from "./water.js";
 import AnimationManager from "./animMan.js";
+import SimpleShapes from "../canvas/simpleShapes.js";
 
 const WATER_FRAME_DURATION = 8;
 
@@ -367,8 +368,7 @@ export default class World {
     }
     draw(ctx) {
         this.textRenderQueue.length = 0;
-        ctx.fillStyle = "black";    
-        ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+        SimpleShapes.rect(ctx, 0, 0, this.canvas.width, this.canvas.height, "black");
 
         const { xOffset, yOffset, trueTileSize } = this.getBaseCamera();
         this.trueTileSize = trueTileSize;
@@ -473,18 +473,9 @@ export default class World {
                     if(entity.attackHitbox) {
                         ctx.fillStyle = "#FFA50033";
                         if(entity.attackHitbox.shape === "circle"){
-                            ctx.strokeStyle = "orange";
-                            ctx.lineWidth = 0.05;
-                            ctx.beginPath();
-                            ctx.arc(entity.attackHitbox.x, entity.attackHitbox.y, entity.attackHitbox.r, 0, 2 * Math.PI);
-                            ctx.fill();
-                            ctx.stroke();
+                            SimpleShapes.circle(ctx, entity.attackHitbox.x, entity.attackHitbox.y, entity.attackHitbox.r, "#FFA50033", "orange", 0.05);
                         }else{
-                            ctx.strokeStyle = "orange";
-                            ctx.lineWidth = 0.05;
-                            const rect = entity.attackHitbox;
-                            ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
-                            ctx.strokeRect(rect.x, rect.y, rect.w, rect.h);
+                            SimpleShapes.rect(ctx, entity.attackHitbox.x, entity.attackHitbox.y, entity.attackHitbox.w, entity.attackHitbox.h, "#FFA50033", "orange", 0.05);
                         }
                         const positionX = Number.isFinite(entity.x) ? entity.x : entity.data?.x;
                         const positionY = Number.isFinite(entity.y) ? entity.y : entity.data?.y;
@@ -503,51 +494,18 @@ export default class World {
                         }
                     }
                     if(entity.path){
-                        ctx.strokeStyle = "purple";
-                        ctx.lineWidth = 0.05;
-                        ctx.beginPath();
-                        ctx.moveTo(entity.x+0.5, entity.y+0.5);
-                        entity.path.forEach(point => {
-                            ctx.lineTo(point.x+0.5, point.y+0.5);
-                        });
-                        ctx.stroke();
-                        // show arrow for direction
-                        ctx.strokeStyle = "orange";
-                        ctx.lineWidth = 0.07;
-                        const target = entity.path[entity.nextPoint];
-                        const dx = target.x - entity.x;
-                        const dy = target.y - entity.y;
-                        const angle = Math.atan2(dy, dx);
-                        ctx.beginPath();
-                        ctx.moveTo(entity.x+0.5, entity.y+0.5);
-                        ctx.lineTo(entity.x+0.5 + Math.cos(angle)*0.3, entity.y+0.5 + Math.sin(angle)*0.5);
-                        ctx.stroke();
-                        ctx.strokeStyle = "purple";
-                        ctx.fillStyle = "purple";
-                        // draw circle at next point
-                        ctx.beginPath();
-                        ctx.arc(target.x+0.5, target.y+0.5, 0.1, 0, 2 * Math.PI);
-                        ctx.fill();
+                        SimpleShapes.path(ctx, entity.x, entity.y, entity.path, entity.nextPoint, "purple");
                     }
                 });
                 // show wire hitboxes
                 this.getEntities().forEach(entity => {
-                    if(entity.type && entity.type === "wire"){
+                    if(entity.type === "wire"){
                         ctx.strokeStyle = "blue";
                         ctx.lineWidth = 0.05;
                         entity.hitboxes.forEach(hitbox => {
                             if(hitbox.shape === "circle"){
-                                ctx.beginPath();
-                                ctx.arc(hitbox.x+0.5, hitbox.y+0.5, hitbox.radius, 0, 2 * Math.PI);
-                                ctx.stroke();
-                                this.drawText(
-                                    `(${hitbox.x.toFixed(2)}, ${hitbox.y.toFixed(2)})`,
-                                    hitbox.x + 0.5,
-                                    hitbox.y + hitbox.radius + 0.08,
-                                    "white",
-                                    0.2,
-                                    "black"
-                                );
+                                SimpleShapes.circle(ctx, hitbox.x+0.5, hitbox.y+0.5, hitbox.radius, null, "blue", 0.05);
+                                this.drawText(`(${hitbox.x.toFixed(2)}, ${hitbox.y.toFixed(2)})`,hitbox.x + 0.5,hitbox.y + hitbox.radius + 0.08,"white",0.2,"black");
                             } else {
                                 ctx.strokeRect(hitbox.x, hitbox.y, hitbox.w, hitbox.h);
                             }
@@ -556,39 +514,19 @@ export default class World {
                 });
 
                 // show player hitboxes
-                ctx.strokeStyle = "green";
-                ctx.lineWidth = 0.05;
                 Object.values(this.players).forEach(player => {
-                    if(player.charge >= 1) ctx.strokeStyle = "cyan";
-                    else ctx.strokeStyle = "green";
+                    const color = player.charge >= 1 ? "cyan" : "green";
                     const hitbox = player.getHitbox();
-                    const buffer = player.buffer; // 'roundness in pixels'
-                    ctx.beginPath();
-                    ctx.roundRect(
-                        hitbox.x,
-                        hitbox.y,
-                        hitbox.w,
-                        hitbox.h,
-                        buffer
-                    );
-                    ctx.stroke();
-                    // also stroke a circle for distance-based collisions
-                    ctx.beginPath();
-                    ctx.arc(player.x+0.5, player.y+0.5, 0.5, 0, 2 * Math.PI);
-                    ctx.stroke();
-                    this.drawText(
-                        `(${player.x.toFixed(2)}, ${player.y.toFixed(2)})`,
-                        player.x + 0.5,
-                        player.y + 1.08,
-                        "white",
-                        0.2,
-                        "black"
-                    );
+
+                    SimpleShapes.roundRect(ctx, hitbox.x, hitbox.y, hitbox.w, hitbox.h, player.buffer, null, color, 0.05);
+                    SimpleShapes.circle(ctx, player.x + 0.5, player.y + 0.5, 0.5, null, color, 0.05);
+
+                    this.drawText(`(${player.x.toFixed(2)}, ${player.y.toFixed(2)})`, player.x + 0.5, player.y + 1.08, "white", 0.2, "black");
                 });
-                ctx.strokeStyle = "red";
-                ctx.lineWidth = 0.05;
+
+                // Show world collision rectangles
                 this.collisions.forEach(rect => {
-                    ctx.strokeRect(rect.x, rect.y, rect.w, rect.h);
+                    SimpleShapes.rect(ctx, rect.x, rect.y, rect.w, rect.h, null, "red", 0.05);
                 });
             }
         ctx.restore();
@@ -660,40 +598,6 @@ export default class World {
                 console.log("teleporting player1 to starting position", player1.x, player1.y);
             }
         }
-        // displays all levels
-        if (window.displayLevels){
-            // display all levels available in level data as a grid in the console, with current level highlighted
-            console.log("Available levels:");
-            const levelNumbers = Object.keys(this.levelData).map(num => parseInt(num));
-            const maxLevel = Math.max(...levelNumbers);
-            let output = "";
-            for (let i = 1; i <= maxLevel; i++) {
-                if (this.levelData[i] && this.levelData[i].world) {
-                    output += "\n";
-                    output += `${this.levelData[i].world}`.toWellFormed().padStart(6) + "\n";
-                }
-                if (i === this.level) {
-                    output += `[${i}] `.padStart(6);
-                } else if (levelNumbers.includes(i)) {
-                    output += `${i} `.padStart(6);
-                } else {
-                    output += `- `.padStart(6);
-                }
-            }
-            console.log(output);
-            window.displayLevels = undefined;
-        }
-        // show all debug commands
-        if (window.debug){
-            console.log("All debug commands");
-            console.log("- window.switchLevel = [levelNum, loadWorld?]  | Goes to specified level");
-            console.log("- window.displayLevels = true  | Displays all levels in console");
-            console.log("- window.testCamera = 1  | test phone transition effect");
-            console.log("- window.showHitboxes = true/false  | toggle hitbox display");
-            console.log("- window.flightMode = true/false  | fly freely through levels");
-            window.debug = undefined;
-        }
-        
         this.waterManager.update();
 
         if (this.ignorePlayerCollisionUntilSeparated && !this.hasOverlappingPlayers()) {
@@ -702,10 +606,7 @@ export default class World {
         this.ParticleManager.update();
         if(!this.hoardMode) Object.values(this.players).forEach(player => player.update());
         else {
-            // update all players, but player1 last
-            for (let i = 1; i < Object.keys(this.players).length; i++) {
-                this.players[i].update();
-            }
+            for (let i = 1; i < Object.keys(this.players).length; i++) this.players[i].update();
             this.players[0].update();
         }
         this.updateCamera();
@@ -741,7 +642,7 @@ export default class World {
             if (!this.levelTransition.active) {
                 let phoneGroup = this.phones;
                 phoneGroup = Object.values(phoneGroup).filter(phone => phone.load);
-                Object.values(this.phones).forEach(phone => {
+                Object.values(this.phones).find(phone => {
                     if (phone.chargeable && !phone.otherData?.multi){
                         // if the phone was charged, and has a hash + saveUntil, save state to window.saver
                         if (phone.charge >= phone.maxCharge && phone.otherData?.hash && phone.otherData?.saveUntil) {
@@ -773,7 +674,7 @@ export default class World {
                 if (dist < 1 && Math.abs(player.charge - otherPlayer.charge) > 0.1 && performance.now() - this.lastChargeSteal > this.chargeStealCooldown) {
                     this.lastChargeSteal = performance.now();
                     const chargeDiff = player.charge - otherPlayer.charge;
-                    const transferAmount = chargeDiff; // transfer 10% of the difference
+                    const transferAmount = chargeDiff;
                     player.charge -= transferAmount;
                     otherPlayer.charge += transferAmount;
                 }
@@ -885,10 +786,8 @@ export default class World {
                 });
             }
         }
-        //window.saver.setData(savedPhones, "phones");
         // update text
         document.getElementById("Label").innerText = this.levelData[this.level]["text"];
-
         document.getElementById("Label").style.color = this.levelData[this.level].labelColor ?? "#000000AA";
         const nextX = this.levelData[this.level].origin[0];
         const nextY = this.levelData[this.level].origin[1];
@@ -949,8 +848,7 @@ export default class World {
             player.wireHash = null;
             player.wireHitbox = null;
         });
-        this.ignorePlayerCollisionUntilSeparated =
-            !this.hoardMode && Object.keys(this.players).length === 2 && this.hasOverlappingPlayers();
+        this.ignorePlayerCollisionUntilSeparated = !this.hoardMode && Object.keys(this.players).length === 2 && this.hasOverlappingPlayers();
         this.entities = {};
         this.phones = {};
         // create phones based on level data
@@ -1004,32 +902,6 @@ export default class World {
         });
         
         this.updateCollisions();
-
-        // if a level has a miniMessage key, play the message when the player gets close to the specified coordinates
-        if (this.levelData[this.level]?.miniMessage) {
-            console.log("Setting up mini message with key '" + this.levelData[this.level].miniMessage.message + "'");
-            const miniMessage = this.levelData[this.level].miniMessage;
-            const checkProximity = async () => {
-                for (let playerId in this.players) {
-                    const player = this.players[playerId];
-                    const dx = player.x - miniMessage.x;
-                    const dy = player.y - miniMessage.y;
-                    const dist = Math.sqrt(dx*dx + dy*dy);
-                    if (dist < miniMessage.radius) {
-                        // set gap to 0.2 to condense message
-                        const messageDiv = document.getElementById("message");
-                        messageDiv.setAttribute("style", "gap: 0.1em;");
-                        console.log(`Playing mini message with key '${miniMessage.message}'`);
-                        await this.texting.playMessage(miniMessage.message);
-                        // remove this event listener after triggering the message, so it doesn't spam
-                        delete this.updateHandlers[`miniMessage${miniMessage.message}`];
-                        messageDiv.setAttribute("style", "gap: 1em;");
-                    }
-                }
-            };
-            this.updateHandlers[`miniMessage${miniMessage.message}`] = checkProximity;
-        }
-        
     }
     getEntities(type = ""){
         const entities = Object.fromEntries(Object.entries(this.entities).filter(([key]) => !type || key.startsWith(type)));

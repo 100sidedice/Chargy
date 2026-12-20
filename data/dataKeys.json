@@ -51,7 +51,11 @@
 		"rocket": "sounds/rocket.mp3",
 		"brunkLift": "sounds/brunkLift.mp3",
 		"robotShock": "sounds/robot-shock.mp3",
-		"shockHit": "sounds/shock-hit.mp3"
+		"shockHit": "sounds/shock-hit.mp3",
+		"disk-throw": "sounds/throw.mp3",
+		"disk-hit": "sounds/hit.mp3",
+		"disk-spin": "sounds/swirl.mp3",
+		"disk-recoil": "sounds/boing.mp3"
 	},
 	"cutscenes": {
 		"toSpacestation": "cutscenes/toSpacestation.mp4"

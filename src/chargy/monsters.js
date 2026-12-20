@@ -17,6 +17,7 @@ import Firefly from "./monsters/firefly.js";
 import DummyPhone from "./monsters/dummyPhone.js";
 import Spawn from "./monsters/spawn.js"
 import Battery from "./monsters/battery.js";
+import Disk from "./monsters/disk.js";
 
 export default function createMonsters(type, world, img=null, spriteData=null, monsterData=null){
     switch(type){
@@ -39,6 +40,7 @@ export default function createMonsters(type, world, img=null, spriteData=null, m
         case "dummyPhone": return new DummyPhone(world, monsterData);
         case "spawn": return new Spawn(world, img, spriteData, monsterData);
         case "battery": return new Battery(world, img, spriteData, monsterData);
+        case "disk": return new Disk(world, img, spriteData, monsterData);
         default: throw new Error(`Unknown monster type: ${type}`);
     }
 }
