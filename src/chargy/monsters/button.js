@@ -37,6 +37,7 @@ export default class Button extends Entity {
     }
     draw(ctx){
         let state = this.world.buttonState % 2;
+        if (this.world.waterHeld) state = 1; // if water is held, button is pressed
         if (this.state === 1) state = 1 - state; // invert state if this button is inverted
 
         // 2 frames, 16x16, first is state 0, second is state 1
@@ -52,6 +53,7 @@ export default class Button extends Entity {
         }
     }
     collide(player){
+        if (this.world.waterHeld) return;
         // we can only collide with un-pressed buttons
         if (this.world.buttonState % 2 !== this.state) return;
         if (player.vy < 0.1) return;

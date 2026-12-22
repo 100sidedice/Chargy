@@ -4,7 +4,7 @@ export default class GrassGoober extends AnimatedEntity {
     constructor(world, img, spriteData, data){
         super(world, img, spriteData, data, "walk");
         this.path = data.path;
-        this.speed = data.speed;
+        this.speed = data.speed ?? 0.02;
         this.nextPoint = 1;
         this.lastDir = 1;
         this.attackDir = 1;
@@ -81,7 +81,7 @@ export default class GrassGoober extends AnimatedEntity {
         if(this.currentAnimation === "attack")return;
         this.attackHitbox = {x: this.x+0.4, y: this.y+0.4, w: 1-0.8, h: 1-0.8}
         Object.values(this.world.players).forEach(player => {
-            player.checkCollision(this.attackHitbox, {buffer: 0.4, resetPhones: true, resetCharge: true, sprite: this});
+            player.checkCollision(this.attackHitbox, {buffer: 0.4, resetPhones: true, resetCharge: false, sprite: this});
         });
     }
 }

@@ -29,9 +29,9 @@ export default class Battery {
 				const dy = entity.y + 0.5 - (this.y + 0.5);
 				const distance = Math.sqrt(dx * dx + dy * dy);
 				const colliding = distance < this.radius + 0.5; // Disk radius is 0.5
-				if (colliding) entity.charge = this.amount;
-				// Spawn particles when a disk collides with the battery
 				if (colliding && entity.charge < this.amount) {
+					entity.charge = this.amount;
+					window.soundMan.play("battery",1)
 					this.world.ParticleManager.spawnAt(this.x+0.5, this.y+0.5, {"speed": 0.1, "colors": ["#41c9ff", "#ff0000"][this.amount-1]});
 				}
 			}

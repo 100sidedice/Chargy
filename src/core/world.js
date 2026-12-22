@@ -180,6 +180,7 @@ export default class World {
             orangephone: data.sprites.orangephone,
             overcharge: data.sprites.overcharge,
             rock: data.sprites.rock,
+            oneway_river: data.sprites.oneway_river,
             ...data.sprites.players
         };
         delete imagePaths.data;
@@ -250,6 +251,7 @@ export default class World {
         const loadingText = document.getElementById("loading-text");
         if (loadingText) loadingText.style.display = "none";
         loading.innerHTML = "Loading!!! <br> Heading to level " + this.level + "!";
+        this.waterManager = new WaterManager(this);
         await this.switchLevel(this.level, this.level, this.world, true);
 
         window.musicMan = this.musicMan;
@@ -268,7 +270,7 @@ export default class World {
             if (this.world === "spacestation") this.switchLevel(this.level, this.level, this.world, true);
         });
 
-        this.waterManager = new WaterManager(this);
+        
     }
     getBaseCamera() {
         const region = this.region;
@@ -768,6 +770,7 @@ export default class World {
             await this.texting.playMessage(this.levelData[this.level].message);
         }
         if (switchId !== this.levelSwitchId) return;
+        this.waterManager.reset();
         this.buttonState = 0; // reset button state on level switch
         this.rasterizeCanvas()
         if (!this.levelData[this.level]) {
@@ -882,9 +885,11 @@ export default class World {
                     }
                     return;
                 }
-                this.entities[`enemy${index}`] = createMonsters(resolvedEnemyData.type, this, this.images[resolvedEnemyData.type], this.spriteData[resolvedEnemyData.type], resolvedEnemyData);
-                this.entities[`enemy${index}`].onDeath = () => {
-                    delete this.entities[`enemy${index}`];
+                // use name of enemy instead of 
+                const name = resolvedEnemyData.type + index;
+                this.entities[name] = createMonsters(resolvedEnemyData.type, this, this.images[resolvedEnemyData.type], this.spriteData[resolvedEnemyData.type], resolvedEnemyData);
+                this.entities[name].onDeath = () => {
+                    delete this.entities[name];
                     this.updateCollisions();
                     
                 };

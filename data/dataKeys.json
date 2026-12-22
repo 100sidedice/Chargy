@@ -14,6 +14,7 @@
 		"orangephone": "data/sprites/orange_phone.png",
 		"overcharge": "data/sprites/overcharge.png",
 		"rock": "data/sprites/rock.png",
+		"oneway_river": "data/sprites/oneway_river.png",
 		"players": {
 			"chargy_charged": "data/sprites/players/chargy_charged.png",
 			"chargy_eye_down": "data/sprites/players/chargy_eye_down.png",

@@ -8,5 +8,10 @@ export default class Glass {
             h: data.h ?? 1,
             projectilePassThrough: true
         }];
+        this.x = data.x;
+        this.y = data.y;
+        this.w = data.w ?? 1;
+        this.h = data.h ?? 1;
+        this.type = "glass";
     }
 }

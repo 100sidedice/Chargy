@@ -2,6 +2,9 @@ import {Entity} from "./entity.js";
 export default class Oneway extends Entity {
     constructor(world, img, spriteData, data){
         super(world, img, spriteData, data);
+        if (data.varient){
+            this.img = world.images[`oneway_${data.varient}`];
+        }
         this.attackHitbox = {
             x: this.x,
             y: this.y,
@@ -20,7 +23,7 @@ export default class Oneway extends Entity {
     draw(ctx){
         let dir = this.data.dir;
         // if button state is active (mod 2 === 1), reverse the direction of the one-way
-        if (this.world.buttonState % 2 === 1) {
+        if (this.world.buttonState % 2 === 1 || this.world.waterHeld) {
             if (dir === "up") dir = "down";
             else if (dir === "down") dir = "up";
             else if (dir === "left") dir = "right";
@@ -40,7 +43,7 @@ export default class Oneway extends Entity {
     collide(player){
         let dir = this.data.dir;
         // if button state is active (mod 2 === 1), reverse the direction of the one-way
-        if (this.world.buttonState % 2 === 1) {
+        if (this.world.buttonState % 2 === 1 || this.world.waterHeld) {
             if (dir === "up") dir = "down";
             else if (dir === "down") dir = "up";
             else if (dir === "left") dir = "right";

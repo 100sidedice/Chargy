@@ -1906,18 +1906,19 @@
         "playerY": 9,
         "startingCharge": 0,
         "phones":[
-            {"x":13, "y": 2, "maxCharge": 1, "goto": 50, "multi":false}
+            {"x":13, "y": 2, "maxCharge": 1, "goto": 51}
         ],
         "entities":[
             {"x":7, "y": 9},
-            {"type":"disk","x":14,"y":9}
+            {"type":"disk","x":14,"y":9},
+            {"type":"glass","x":6,"y":2}
         ],
         "lighting": {
             "enabled": true,
             "ambient": 1,
             "fireflyDensity": 0.1
         },
-        "labelColor":"#00000055",
+        "labelColor":"#FFFFFF55",
         "extensions":[
             {"edge":"bottom","size":3}
         ],
@@ -1926,5 +1927,254 @@
             "surface":148,
             "body":149
         }
-   }
+    },
+    "51": {
+        "world":"river",
+        "entityGriefing": true,
+        "cameraMode":"follow",
+        "origin": [34, 0],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 2,
+        "playerY": 8,
+        "startingCharge": 0,
+        "phones":[
+            {"x":13, "y": 2, "maxCharge": 1, "goto": 52}
+        ],
+        "entities":[
+            {"x":1, "y": 5},
+            {"type":"disk","x":14,"y":8},
+            {"type":"oneway","x":5,"y":4,"dir":"down","varient":"river"}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 1,
+            "fireflyDensity": 0.1
+        },
+        "labelColor":"#000000BB",
+        "extensions":[
+            {"edge":"bottom","size":3}
+        ],
+        "text":"Water and electricity do? mix.",
+        "waterTiles":{
+            "surface":166,
+            "body":167
+        }
+    },
+    "52": {
+        "world":"river",
+        "entityGriefing": true,
+        "cameraMode":"follow",
+        "origin": [0, 13],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 3,
+        "playerY": 6,
+        "startingCharge": 0,
+        "phones":[
+            {"x":6, "y": 3, "maxCharge": 1, "goto": 52}
+        ],
+        "entities":[
+            {"x":9, "y": 3},
+            {"type":"oneway","x":8,"y":3,"dir":"right","varient":"river"},
+            {"type":"glass","x":8,"y":3},
+            {"type":"oneway","x":12,"y":4,"dir":"up","varient":"river"},
+            {"type":"disk","x":14,"y":5},
+            {"type":"pump","x":12,"y":5,"wX":12,"wY":3},
+            {"type":"button","x":14,"y":3,"state":0}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 1,
+            "fireflyDensity": 0.1
+        },
+        "labelColor":"#000000BB",
+        "extensions":[
+        ],
+        "text":"Moving the current",
+        "waterTiles":{
+            "surface":166,
+            "body":167,
+            "surface2":168,
+            "body2":169
+        }
+    },
+    "53": {
+        "world":"river",
+        "entityGriefing": true,
+        "cameraMode":"follow",
+        "origin": [17, 13],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 11,
+        "playerY": 9,
+        "startingCharge": 0,
+        "phones":[
+            {"x":13, "y": 2, "maxCharge": 1, "goto": 51}
+        ],
+        "entities":[
+            {"x":7, "y": 9},
+            {"type":"disk","x":14,"y":9},
+            {"type":"glass","x":6,"y":2}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 1,
+            "fireflyDensity": 0.1
+        },
+        "labelColor":"#00000055",
+        "extensions":[
+            {"edge":"bottom","size":10}
+        ],
+        "text":"Disks!!!",
+        "waterTiles":{
+            "surface":148,
+            "body":149
+        }
+    },
+    "54": {
+        "world":"river",
+        "entityGriefing": true,
+        "cameraMode":"follow",
+        "origin": [34, 13],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 1,
+        "playerY": 6,
+        "startingCharge": 0,
+        "phones":[
+            {"x":1, "y": 1, "maxCharge": 1, "goto": 52}
+        ],
+        "entities":[
+            {"x":5, "y": 5},
+            {"type":"grassgoober","x":7, "y": 5},
+            {"type":"grassgoober","x":9, "y": 5},
+            {"type":"ice","x":0,"y":2,"w":10},
+            {"type":"disk","x":13,"y":5}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 1,
+            "fireflyDensity": 0.1
+        },
+        "labelColor":"#00000055",
+        "extensions":[
+        ],
+        "text":"Disks!!!",
+        "waterTiles":{
+            "surface":148,
+            "body":149
+        }
+    },
+    "55": {
+        "world":"river",
+        "entityGriefing": true,
+        "cameraMode":"follow",
+        "origin": [0, 23],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 1,
+        "playerY": 6,
+        "startingCharge": 0,
+        "phones":[
+            {"x":1, "y": 1, "maxCharge": 1, "goto": 52}
+        ],
+        "entities":[
+            {"x":5, "y": 5},
+            {"type":"grassgoober","x":7, "y": 5},
+            {"type":"grassgoober","x":9, "y": 5},
+            {"type":"ice","x":0,"y":2,"w":10},
+            {"type":"disk","x":13,"y":5}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 1,
+            "fireflyDensity": 0.1
+        },
+        "labelColor":"#00000055",
+        "extensions":[
+            {"edge":"bottom","size":10}
+        ],
+        "text":"Disks!!!",
+        "waterTiles":{
+            "surface":148,
+            "body":149
+        }
+    },
+    "56": {
+        "world":"river",
+        "entityGriefing": true,
+        "cameraMode":"follow",
+        "origin": [34, 23],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 1,
+        "playerY": 6,
+        "startingCharge": 0,
+        "phones":[
+            {"x":1, "y": 1, "maxCharge": 1, "goto": 52}
+        ],
+        "entities":[
+            {"x":5, "y": 5},
+            {"type":"grassgoober","x":7, "y": 5},
+            {"type":"grassgoober","x":9, "y": 5},
+            {"type":"ice","x":0,"y":2,"w":10},
+            {"type":"disk","x":13,"y":5}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 1,
+            "fireflyDensity": 0.1
+        },
+        "labelColor":"#00000055",
+        "extensions":[
+        ],
+        "text":"Disks!!!",
+        "waterTiles":{
+            "surface":148,
+            "body":149
+        }
+    },
+    "57": {
+        "world":"river",
+        "entityGriefing": true,
+        "cameraMode":"follow",
+        "origin": [17, 33],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 1,
+        "playerY": 6,
+        "startingCharge": 0,
+        "phones":[
+            {"x":1, "y": 1, "maxCharge": 1, "goto": 52}
+        ],
+        "entities":[
+            {"x":5, "y": 5},
+            {"type":"grassgoober","x":7, "y": 5},
+            {"type":"grassgoober","x":9, "y": 5},
+            {"type":"ice","x":0,"y":2,"w":10},
+            {"type":"disk","x":13,"y":5}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 1,
+            "fireflyDensity": 0.1
+        },
+        "labelColor":"#00000055",
+        "extensions":[
+            {"edge":"right","size":17}
+        ],
+        "text":"Disks!!!",
+        "waterTiles":{
+            "surface":148,
+            "body":149
+        }
+    }
 }
