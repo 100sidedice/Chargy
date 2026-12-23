@@ -11,9 +11,10 @@ export default class Pump extends AnimatedEntity {
             h: data.h ?? 1,
             shape: "rect"
         };
-		this.wx = data.wX ?? data.x;
-		this.wy = data.wY ?? data.y-2;
+		this.wx = data.wx;
+		this.wy = data.wy;
         this.showLabel = false;
+		this.blockedTiles = data.blocked ?? []
     }
 
     update() {
@@ -36,7 +37,7 @@ export default class Pump extends AnimatedEntity {
 		const water = this.world.waterManager;
 		if (this.triggered || water.simulationActive) return;
 		this.triggered = true;
-		const started = water.startSimulation(this.wx, this.wy, () => {this.setAnimation("idle");});
+		const started = water.startSimulation(this.wx, this.wy, () => {this.setAnimation("idle");},this.blockedTiles);
 		if (started) this.setAnimation("pump");
 	}
 }

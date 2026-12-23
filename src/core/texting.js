@@ -46,9 +46,6 @@ export default class Texting {
         this.messageElement.appendChild(br);
     }
 }
-function isRight(who){
-    return ["Chargy"].includes(who);
-}
 function fadeIn(element) {
     return new Promise(resolve => {
         void element.offsetWidth;

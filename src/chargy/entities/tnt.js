@@ -1,13 +1,9 @@
-export default class TNT {
+import {AnimatedEntity} from "./entity.js";
+
+export default class TNT extends AnimatedEntity {
     constructor(world, img, spriteData, data) {
-        this.world = world;
-        this.img = img;
-        this.spriteData = spriteData;
-        this.data = data;
+        super(world, img, spriteData, data);
         this.lightType = "tnt";
-        this.currentAnimation = "idle";
-        this.frame = 0;
-        this.frameTimer = 0;
         this.exploded = false;
         this.removed = false;
         this.hitboxes = [{
@@ -19,14 +15,12 @@ export default class TNT {
     }
 
     getPulseHitbox() {
-        return { x: this.data.x, y: this.data.y, w: 1, h: 1 };
+        return { x: this.x, y: this.y, w: 1, h: 1 };
     }
 
     onChargePulseHit() {
         if (this.currentAnimation !== "idle") return;
-        this.currentAnimation = "explode";
-        this.frame = 0;
-        this.frameTimer = 0;
+        this.setAnimation("explode");
     }
 
     update() {
@@ -120,20 +114,5 @@ export default class TNT {
             extension.overlayRegion = refreshOverlay(extension.overlayRegion);
         });
         return originalTiles;
-    }
-
-    draw(ctx) {
-        const animation = this.spriteData.animations[this.currentAnimation];
-        ctx.drawImage(
-            this.img,
-            this.frame * this.spriteData.w,
-            animation.row * this.spriteData.h,
-            this.spriteData.w,
-            this.spriteData.h,
-            this.data.x,
-            this.data.y,
-            1,
-            1
-        );
     }
 }

@@ -1,5 +1,9 @@
 import Geometry from "../tilemaps/Geometry.js";
-import createMonsters from "./monsters.js";
+import createEntity from "./entities.js";
+
+const MARKABLE = new Set(["grassgoober", "battery", "pump", "robogoober", "rocktobot"]);
+const isMarkable = entity => MARKABLE.has(entity.constructor.name.toLowerCase());
+
 export default class Player {
     constructor(world, x, y, w, h, name, inputMap, input) {
         this.x = x;
@@ -38,7 +42,6 @@ export default class Player {
         this.chargeColor = "#00FFFF";
         this.chargeCallback = () => {};
 
-
         this.overchargedImage = null;
         this.shrink = 2/16; // shrink player hitbox to tiles for better feeling collisions
         this.buffer = 2/16;
@@ -46,10 +49,16 @@ export default class Player {
         this.jumpedSinceGround = false;
         this.jumpPeakSoundPlayed = false;
         this.visible = true; // whether the player is visible (used for rocket countdown)
+        this.immunity = 0; 
+        this.lastTimeSinceImmunity = 0;
 
         this.hasDisk = false;
     }
     update(){
+        this.immunity -= performance.now() - this.lastTimeSinceImmunity;
+        this.lastTimeSinceImmunity = performance.now();
+        if (this.charge >= 2) this.immunity = 200;
+        if (this.charging && this.immunity > 0) this.immunity = 200;
         const abilityPressed = this.input.getAxis("Ability") > 0;
         this.hotKeyPressed = abilityPressed && !this.hotKey;
         const useAbility = this.hotKeyPressed;
@@ -63,9 +72,7 @@ export default class Player {
         if (x > 0) this.flip = false;
         else if (x < 0) this.flip = true;
         if (window.flightMode) {
-            this.inWire = false;
-            this.wireHash = null;
-            this.wireHitbox = null;
+            this.wire = null;
             this.vx = 0;
             this.vy = 0;
             this.x += x * 0.1;
@@ -89,11 +96,9 @@ export default class Player {
                 if (inputY > 0.5) dir = "down";
                 if (window.soundMan) window.soundMan.play("disk-throw", 0.5);
                 let key = `disk${Math.random()}`;
-                this.world.entities[key] = createMonsters("disk", this.world, this.world.images["disk"], this.world.spriteData["disk"], {x: Math.floor(this.x+0.5), y: Math.floor(this.y+0.5), direction: dir, creationSource:this, charge: this.charge});
-                this.charge = 0; // it's transferred to the disk
-                this.world.entities[key].onDeath = () => {
-                    delete this.world.entities[key];
-                };
+                this.world.entities[key] = createEntity("disk", this.world, this.world.images["disk"], this.world.spriteData["disk"], {x: Math.floor(this.x+0.5), y: Math.floor(this.y+0.5), direction: dir, creationSource:this, charge: this.charge});
+                if (this.charge === 1) this.charge = 0;
+                this.world.entities[key].onDeath = () => {delete this.world.entities[key];};
                 this.hasDisk = false;
             } else {
                 this.charge -= 1;
@@ -106,8 +111,7 @@ export default class Player {
             this.charging = false;
         }
         if (this.charge < 0) this.charge = 0;
-        // simple input handling for testing
-        if (this.inWire) return; // skip normal movement if in wire, since wire handles movement
+        if (this.wire) return; // skip normal movement if in wire, since wire handles movement
         Object.values(this.world.entities).forEach(entity => entity.prePlayerCollision?.(this));
         this.collide()
         const bounds = this.world.regionBounds ?? {
@@ -192,7 +196,6 @@ export default class Player {
         let eyeImage = this.world.images[`${player}${dir}`];
         ctx.save();
         ctx.translate(this.x + this.w * 0.5,this.y + this.h * 0.5);
-        // ctx.rotate(this.rotation);
         ctx.scale(1-(this.shrink*2), 1-(this.shrink*2)); // scale up to tile size based on shrink amount
         if (this.flip) {
             ctx.scale(-1, 1);
@@ -301,14 +304,12 @@ export default class Player {
 
         this.chargeParticles = this.chargeParticles.filter(p => {
             const dist = Math.hypot(target.x - p.x, target.y - p.y);
-
             if (dist < settings.targetRadius * (p.lifetime + 1)) {
                 const amount = 1 / settings.count;
                 this.chargeCallback(this.charge, amount);
                 this.charge = Math.max(0, this.charge - amount);
                 return false;
             }
-
             return true;
         });
     }
@@ -371,9 +372,10 @@ export default class Player {
             };
 
             Object.values(this.world.entities).forEach(entity => {
-                if (typeof entity.getPulseHitbox !== "function" ||
-                    (typeof entity.toggleFromPulse !== "function" && typeof entity.onChargePulseHit !== "function")) return;
-                considerHit("enemy", entity, entity.getPulseHitbox());
+                const reacts = typeof entity.getPulseHitbox === "function" &&
+                    (typeof entity.toggleFromPulse === "function" || typeof entity.onChargePulseHit === "function");
+                if (!reacts && !isMarkable(entity)) return;
+                considerHit("enemy", entity, entity.getPulseHitbox?.() ?? { x: entity.x, y: entity.y, w: 1, h: 1 });
             });
             this.world.getCollisions().forEach(rect => {
                 if (!rect.projectilePassThrough) considerHit("terrain", null, rect);
@@ -396,6 +398,11 @@ export default class Player {
                     firstHit.target.toggleFromPulse?.();
                     firstHit.target.onChargePulseHit?.();
                     const enemyName = firstHit.target.constructor?.name;
+                    if (isMarkable(firstHit.target)) {
+                        for (const disk of this.world.getEntities("disk")) {
+                            if (disk.creationSource === this) disk.mark(firstHit.target);
+                        }
+                    }
                     if (enemyName === "RoboGoober" || enemyName === "Rocktobot") {
                         if (window.soundMan) window.soundMan.play("robotShock", 0.5);
                     } else if (window.soundMan) {
@@ -432,23 +439,16 @@ export default class Player {
         return Math.max(0, pulse.x - (rect.x + rect.w));
     }
     drawChargePulses(ctx) {
-        const pixel = 1 / 16;
-        this.chargePulses.forEach(pulse => {
+        const p = 1 / 16;
+        for (const pulse of this.chargePulses) {
             const x = Math.floor(pulse.x * 16) / 16;
             const y = Math.floor(pulse.y * 16) / 16;
             ctx.fillStyle = pulse.color;
-            if (pulse.direction > 0) {
-                ctx.fillRect(x, y + pixel, pixel * 3, pixel);
-                ctx.fillRect(x + pixel * 2, y, pixel, pixel);
-                ctx.fillRect(x + pixel * 2, y + pixel * 2, pixel, pixel);
-                ctx.fillRect(x + pixel * 3, y + pixel, pixel, pixel);
-            } else {
-                ctx.fillRect(x + pixel, y + pixel, pixel * 3, pixel);
-                ctx.fillRect(x + pixel, y, pixel, pixel);
-                ctx.fillRect(x + pixel, y + pixel * 2, pixel, pixel);
-                ctx.fillRect(x, y + pixel, pixel, pixel);
+            for (const [dx, dy, w] of [[0, 1, 3], [2, 0, 1], [2, 2, 1], [3, 1, 1]]) {
+                const px = pulse.direction > 0 ? dx : 4 - dx - w;
+                ctx.fillRect(x + px * p, y + dy * p, w * p, p);
             }
-        });
+        }
     }
 
     //
@@ -465,6 +465,33 @@ export default class Player {
             h: this.h-this.shrink*2
         }
     }
+    kill({resetPhones = true,resetCharge = false,sprite=null},deathDelay=100) {
+        if (window.flightMode) return;
+        if (this.world.levelTransition.active) return;
+        if (sprite === "lava" && this.immunity > 0) return;
+        this.world.animMan.shakeCamera().then(() => {
+            if (sprite && typeof sprite === "object") {
+                if (sprite.currentAnimation) sprite.currentAnimation = "attack"
+                if (sprite.attackDir) sprite.attackDir = this.x < sprite.x ? -1 : 1;
+                if (sprite.attackedPlayer) sprite.attackedPlayer = this;
+                if (sprite.frame) sprite.frame = 1;
+            }
+            if (resetPhones) {
+                Object.values(this.world.phones).forEach(phone => {
+                    phone.disconnectSource(this);
+                    phone.charge = 0;
+                });
+                this.chargeParticles = [];
+                this.charging = false;
+            }
+            if (resetCharge) {
+                this.charge = 0;
+            }
+            setTimeout(() => {
+                this.world.resetPlayer(this);
+            }, deathDelay);
+        });
+    }
     /**
      * Check collision with the player, given a hitbox and options. If collision occurs, player is set to spawn, animation is played.
      * @param {*} hitbox 
@@ -477,37 +504,14 @@ export default class Player {
      * @param {number} deathDelay - the delay before resetting the player
      * @returns {boolean} - true if collision occurs, false otherwise
      */
-    checkCollision(hitbox, {buffer=0.4,death=true,resetPhones = true,resetCharge = false,sprite=null} = {},deathDelay=100) {
+    checkCollision(hitbox, {death=true,resetPhones = true,resetCharge = false,sprite=null} = {},deathDelay=100) {
         if(this.world.levelTransition.active) return;
         const playerHitbox = this.getHitbox();
         if (playerHitbox.x < hitbox.x + hitbox.w &&
             playerHitbox.x + playerHitbox.w > hitbox.x &&
             playerHitbox.y < hitbox.y + hitbox.h &&
             playerHitbox.y + playerHitbox.h > hitbox.y) {
-            if (death) {
-                this.world.animMan.shakeCamera().then(() => {
-                    if (sprite) {
-                        if (sprite.currentAnimation) sprite.currentAnimation = "attack"
-                        if (sprite.attackDir) sprite.attackDir = this.x < sprite.x ? -1 : 1;
-                        if (sprite.attackedPlayer) sprite.attackedPlayer = this;
-                        if (sprite.frame) sprite.frame = 1;
-                    }
-                    if (resetPhones) {
-                        Object.values(this.world.phones).forEach(phone => {
-                            phone.charge = 0;
-                            phone.charging = false;
-                        });
-                    }
-                    if (resetCharge) {
-                        this.charge = 0;
-                        this.charging = false;
-                    }
-                    setTimeout(() => {
-                        this.world.resetPlayer(this);
-                    }, deathDelay);
-                });
-            }
-            // otherwise we just return true for collision
+            if (death) this.kill({resetPhones,resetCharge,sprite},deathDelay);
             return true;
         }
         return false;
@@ -527,140 +531,81 @@ export default class Player {
      * @returns {boolean} - true if the player is colliding with the circle, false otherwise
      */
     checkRadialCollision(radius, centerX, centerY, {buffer=0,death=true,resetPhones = true,resetCharge = false,sprite=null} = {},deathDelay=100) {
-        const dist = Math.sqrt(Math.pow(this.x + this.w / 2 - centerX, 2) + Math.pow(this.y + this.h / 2 - centerY, 2));
-        if (dist < radius + buffer) {
-            if (death) {
-                this.world.animMan.shakeCamera().then(() => {
-                    if (sprite) {
-                        if (sprite.currentAnimation) sprite.currentAnimation = "attack"
-                        if (sprite.attackDir) sprite.attackDir = this.x < sprite.x ? -1 : 1;
-                        if (sprite.attackedPlayer) sprite.attackedPlayer = this;
-                        if (sprite.frame) sprite.frame = 1;
-                    }
-                    if (resetPhones) {
-                        Object.values(this.world.phones).forEach(phone => {
-                            phone.charge = 0;
-                            phone.charging = false;
-                        });
-                    }
-                    if (resetCharge) {
-                        this.charge = 0;
-                        this.charging = false;
-                    }
-                    setTimeout(() => {
-                        this.world.resetPlayer(this);
-                    }, deathDelay);
-                });
-            }
-            return true;
-        }
-        return dist < radius + buffer;
+        const hit = Math.hypot(this.x + this.w / 2 - centerX, this.y + this.h / 2 - centerY) < radius + buffer;
+        if (hit && death) this.kill({resetPhones, resetCharge, sprite}, deathDelay);
+        return hit;
     }
-    /**
-     * Collision with the terrain. Use this when a collision is ment to push around the player. Otherwise, use checkCollision or checkRadialCollision for more efficient collision detection.
-     * @param {*} extraCollisions Any extra collisions to check against
-     * @param {*} onCollide What to do when a collision occurs
-     * @returns {boolean} If a collision occurred
-     */
-    collide(extraCollisions = [], onCollide = ()=>{}) {
+    collide(extraCollisions = [], onCollide = () => {}) {
         if (window.flightMode) return;
         this.collidingSides = {top: false, bottom: false, left: false, right: false};
-        for (let poly of this.world.getCollisions()){
-            let bounce = 0;
-            let shrink = this.shrink;
-            let spawnParticles = false;
-            if (this.vy > 0.1 && this.input.getAxis(this.inputMap.y) > 0.5 && (this.canBounce || this.charge >= 1)) {
-                bounce = 1
-                spawnParticles = true;
-            }; 
-            const collision = Geometry.spriteToTile({x: this.x+shrink, y: this.y+shrink},{x: this.vx, y: this.vy}, {x: this.w-shrink*2, y: this.h-shrink*2}, {x: poly.x, y: poly.y}, {x: poly.w, y: poly.h}, this.buffer, bounce);
-            if(!collision.collided) continue;
-            if(!poly.ignoreX) this.x = collision.pos.x-shrink;
-            if(!poly.ignoreY) this.y = collision.pos.y-shrink;
-            if(collision.collided.bottom){
-                if (this.vy > 0.05){
-                    if (window.soundMan) window.soundMan.play("land", Math.min(1, this.vy/0.3)); // play land sound with volume based on fall speed
-                }
-                if (bounce === 1) this.canBounce = false; // cannot bounce again until player lands fully
-                else this.canBounce = true;
-                if (bounce === 1) this.input.releaseAutoBounce();
-                this.canJump = true;
-                this.jumpedSinceGround = false;
-                this.jumpPeakSoundPlayed = false;
-                if(spawnParticles) this.world.ParticleManager.spawnAt(this.x+1/2, this.y+1-this.shrink-0.1, {"speed": 0.1+this.vy, "accelY": 0, "accelX": 0.7, "colors": [this.chargeColor]});
+        for (const poly of this.world.getCollisions()) this.collideTile(poly, 0.1);
+        for (const poly of extraCollisions) {
+            const collision = this.collideTile(poly, 0.3);
+            if (collision) onCollide(collision);
+        }
+        if (!this.world.ignorePlayerCollisionUntilSeparated) this.collidePlayers();
+    }
+
+    resolve(rect, bounce) {
+        const {x, y, w, h} = this.getHitbox();
+        return Geometry.spriteToTile({x, y}, {x: this.vx, y: this.vy}, {x: w, y: h},
+            {x: rect.x, y: rect.y}, {x: rect.w, y: rect.h}, this.buffer, bounce);
+    }
+
+    markSides(collided) {
+        for (const side in collided) this.collidingSides[side] ||= collided[side];
+    }
+
+    land() {
+        this.canJump = true;
+        this.jumpedSinceGround = false;
+        this.jumpPeakSoundPlayed = false;
+    }
+
+    collideTile(poly, minBounceSpeed) {
+        const bounce = this.vy > minBounceSpeed && this.input.getAxis(this.inputMap.y) > 0.5 &&
+            (this.canBounce || this.charge >= 1);
+        const collision = this.resolve(poly, bounce ? 1 : 0);
+        if (!collision.collided) return;
+
+        if (!poly.ignoreX) this.x = collision.pos.x - this.shrink;
+        if (!poly.ignoreY) this.y = collision.pos.y - this.shrink;
+        if (collision.collided.bottom) {
+            if (this.vy > 0.05) {
+                const hoard = this.world.hoardMode;
+                window.soundMan?.play("land", Math.min(hoard ? 0.5 : 1, this.vy / (hoard ? 0.1 : 0.3)));
             }
-            this.vx = collision.vlos.x;
-            this.vy = collision.vlos.y;
-            for (let side in collision.collided) {
-                if (collision.collided[side]) this.collidingSides[side] = true;
+            this.canBounce = !bounce;
+            this.land();
+            if (bounce) {
+                this.input.releaseAutoBounce();
+                this.world.ParticleManager.spawnAt(this.x + 0.5, this.y + 0.9 - this.shrink,
+                    {speed: 0.1 + this.vy, accelY: 0, accelX: 0.7, colors: [this.chargeColor]});
             }
         }
-        for (let poly of extraCollisions){
-            let bounce = 0;
-            let shrink = this.shrink;
-            let spawnParticles = false;
-            if (this.vy > 0.3 && this.input.getAxis(this.inputMap.y) > 0.5 && (this.canBounce || this.charge >= 1)) {
-                bounce = 1
-                spawnParticles = true;
-            };
-            const collision = Geometry.spriteToTile({x: this.x+shrink, y: this.y+shrink},{x: this.vx, y: this.vy}, {x: this.w-shrink*2, y: this.h-shrink*2}, {x: poly.x, y: poly.y}, {x: poly.w, y: poly.h}, this.buffer, bounce);
-            if(!collision.collided) continue;
-            if(!poly.ignoreX) this.x = collision.pos.x-shrink;
-            if(!poly.ignoreY) this.y = collision.pos.y-shrink;
-            if(collision.collided.bottom){
-                if (this.vy > 0.05 && window.soundMan) {
-                    if (this.world.hoardMode) window.soundMan.play("land", Math.min(0.5, this.vy/0.1)); // theres 50 changys - so lower the volume portion to avoid cacophony
-                    else window.soundMan.play("land", Math.min(1, this.vy/0.3)); // play land sound with volume based on fall speed
-                }
-                if (bounce === 1) this.canBounce = false; // cannot bounce again until player lands fully
-                else this.canBounce = true;
-                if (bounce === 1) this.input.releaseAutoBounce();
-                this.canJump = true;
-                this.jumpedSinceGround = false;
-                this.jumpPeakSoundPlayed = false;
-                if(spawnParticles) this.world.ParticleManager.spawnAt(this.x+1/2, this.y+1-this.shrink-0.1, {"speed": 0.1+this.vy, "accelY": 0, "accelX": 0.7, "colors": [this.chargeColor]});
-            }
-            this.vx = collision.vlos.x;
-            this.vy = collision.vlos.y;
-            for (let side in collision.collided) {
-                if (collision.collided[side]) this.collidingSides[side] = true;
-            }
-            onCollide(collision);
-        } 
+        this.vx = collision.vlos.x;
+        this.vy = collision.vlos.y;
+        this.markSides(collision.collided);
+        return collision;
+    }
 
-        // check for collisions with other players 
-        if (this.world.ignorePlayerCollisionUntilSeparated) return;
-        Object.keys(this.world.players).forEach(key => {
-            const otherPlayer = this.world.players[key];
-            if (otherPlayer === this) return; // skip self
-            const collision = Geometry.spriteToTile({x: this.x+this.shrink, y: this.y+this.shrink},{x: this.vx, y: this.vy}, {x: this.w-this.shrink*2, y: this.h-this.shrink*2}, {x: otherPlayer.x+otherPlayer.shrink, y: otherPlayer.y+otherPlayer.shrink}, {x: otherPlayer.w-otherPlayer.shrink*2, y: otherPlayer.h-otherPlayer.shrink*2}, this.buffer, 0.2);
-            if(!collision.collided) return;
-            // treat other player as a solid object
-            this.x = collision.pos.x-this.shrink;
-            this.y = collision.pos.y-this.shrink;
+    collidePlayers() {
+        for (const other of Object.values(this.world.players)) {
+            if (other === this) continue;
+            const collision = this.resolve(other.getHitbox(), 0.2);
+            if (!collision.collided) continue;
+
+            const {top, bottom, left, right} = collision.collided;
+            const sides = this.collidingSides;
+            this.x = collision.pos.x - this.shrink;
+            this.y = collision.pos.y - this.shrink;
             // conservation of momentum
-            if (!this.collidingSides.bottom && collision.collided.top && otherPlayer.vy > 0) {
-                this.vy = otherPlayer.vy;
-            } else if (!this.collidingSides.top && collision.collided.bottom && otherPlayer.vy < 0) {
-                this.vy = otherPlayer.vy;
-            }  else {
-                this.vy = collision.vlos.y;
-            }
-            if (!this.collidingSides.top && collision.collided.bottom) {
-                this.canJump = true; // allow jump if player is on top of another player
-                this.jumpedSinceGround = false;
-                this.jumpPeakSoundPlayed = false;
-            }
-            if (!this.collidingSides.right && collision.collided.left && otherPlayer.vx > 0) {
-                this.vx = otherPlayer.vx;
-            } else if (!this.collidingSides.left && collision.collided.right && otherPlayer.vx < 0) {
-                this.vx = otherPlayer.vx;
-            } else {
-                this.vx = collision.vlos.x;
-            }
-            for (let side in collision.collided) {
-                if (collision.collided[side]) this.collidingSides[side] = true;
-            } 
-        });
+            this.vy = (!sides.bottom && top && other.vy > 0) || (!sides.top && bottom && other.vy < 0)
+                ? other.vy : collision.vlos.y;
+            this.vx = (!sides.right && left && other.vx > 0) || (!sides.left && right && other.vx < 0)
+                ? other.vx : collision.vlos.x;
+            if (!sides.top && bottom) this.land();
+            this.markSides(collision.collided);
+        }
     }
 }

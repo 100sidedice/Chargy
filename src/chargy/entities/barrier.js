@@ -1,4 +1,4 @@
-export default class Glass {
+export default class barrier {
     constructor(world, data) {
         this.world = world;
         this.hitboxes = [{
@@ -12,6 +12,6 @@ export default class Glass {
         this.y = data.y;
         this.w = data.w ?? 1;
         this.h = data.h ?? 1;
-        this.type = "glass";
+        this.type = "barrier";
     }
 }

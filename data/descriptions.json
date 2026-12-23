@@ -105,14 +105,13 @@
         "description":"A block that can only be passed through in one direction.",
         "filePath": "data/sprites/oneway.png",
         "w":16,
-        "h":16
-    },
-    "oneway_locked":{
-        "name":"Locked One Way",
-        "description":"A oneway that is locked in place. Buttons do not affect it.",
-        "filePath": "data/sprites/oneway_locked.png",
-        "w":16,
-        "h":16
+        "h":16,
+        "variants": {
+            "oneway":0,
+            "locked":1,
+            "river":2,
+            "river_locked":3
+        }
     },
     "button":{
         "name":"Button",

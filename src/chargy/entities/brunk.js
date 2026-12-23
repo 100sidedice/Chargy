@@ -18,6 +18,7 @@ export default class Brunk extends AnimatedEntity {
 			w: 1,
 			h: 1.1
 		};
+		this.lifted = [];
 
 		this.onDeath = () => {};
 		this.isPlatform = false;
@@ -35,6 +36,7 @@ export default class Brunk extends AnimatedEntity {
 		this.attackedPlayer = null;
 		this.isPlatform = false;
 		this.hitboxes = this.hitboxes.slice(0, 1);
+		this.dropGoobers();
 		this.pulseLoweredTimer = 30;
 		this.world.updateCollisions();
 	}
@@ -56,19 +58,19 @@ export default class Brunk extends AnimatedEntity {
 		if (this.currentAnimation === "attack" && this.frame === anim.frames - 1 && !this.isPlatform) {
 			this.isPlatform = true;
 
-			const platformHitbox = {
+			this.hitboxes.push({
 				x: this.x + (this.dir === -1 ? 1 : 0),
 				y: this.y + 1,
 				w: 1,
 				h: 1
-			};
-
-			this.hitboxes.push(platformHitbox);
+			});
+			this.liftGoobers();
 			this.world.updateCollisions();
 		}
 
 		if (this.currentAnimation === "death" && this.frame === anim.frames - 1) {
 			this.hitboxes = [];
+			this.dropGoobers();
 			this.world.updateCollisions();
 			this.onDeath();
 			return;
@@ -124,11 +126,44 @@ export default class Brunk extends AnimatedEntity {
 				});
 			}
 
-			if (this.frame === this.animations.attack.frames - 1 && (player.charge || 0) >= 1) {
-				this.setAnimation("death");
-				this.frame = 1;
-				window.soundMan.play("brunkKill", 0.5);
-			}
+			if (this.frame === this.animations.attack.frames - 1 && (player.charge || 0) >= 1) this.kill()
 		});
+	}
+	kill() {
+		if (this.currentAnimation === "death") return;
+
+		this.attackedPlayer = null;
+		this.setAnimation("death");
+		this.frame = 1;
+		window.soundMan.play("brunkKill", 0.5);
+	}
+	liftGoobers() {
+		const armX = this.x + (this.dir === -1 ? 1 : 0);
+
+		for (const goober of Object.values(this.world.entities)) {
+			if (goober.constructor.name !== "GrassGoober") continue;
+
+			// Is the goober's center over the arm, and does it overlap the arm's height?
+			const centerX = goober.x + 0.5;
+			if (centerX < armX || centerX >= armX + 1) continue;
+			if (goober.y + 1 <= this.y + 0.9 || goober.y >= this.y + 2) continue;
+
+			this.lifted.push({goober, path: goober.path, speed: goober.speed, y: goober.y});
+
+			const pos = {x: armX, y: this.y}; // standing on the platform
+			goober.path = [pos, {...pos}];
+			goober.nextPoint = 0;
+			goober.speed = 0.1; // rise quickly with the arm
+		}
+	}
+
+	dropGoobers() {
+		for (const {goober, path, speed, y} of this.lifted) {
+			goober.path = path;
+			goober.speed = speed;
+			goober.y = y;
+			goober.nextPoint = 0;
+		}
+		this.lifted = [];
 	}
 }

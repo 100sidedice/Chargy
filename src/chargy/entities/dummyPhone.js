@@ -1,3 +1,5 @@
+import {SimpleEntity} from "./entity.js";
+
 const PHONE_IMAGES = {
     red: "phone",
     green: "greenphone",
@@ -5,10 +7,9 @@ const PHONE_IMAGES = {
     purple: "purplephone"
 };
 
-export default class DummyPhone {
+export default class DummyPhone extends SimpleEntity {
     constructor(world, data) {
-        this.world = world;
-        this.data = data;
+        super(world, data);
         const imageKey = PHONE_IMAGES[data.color];
         const levelWorld = world.levelData[data.level]?.world;
         if (!imageKey || !levelWorld) {

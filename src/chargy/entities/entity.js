@@ -16,6 +16,17 @@ export class Entity {
 	}
 }
 
+export class SimpleEntity {
+	constructor(world,data){
+		this.world = world;
+		this.data = data;
+		this.x = data.x;
+		this.y = data.y;
+		if (data.w) this.w = data.w;
+		if (data.h) this.h = data.h;
+	}
+}
+
 /**
  * Base class for entities with sprite-sheet animations.
  */
@@ -94,4 +105,14 @@ export class AnimatedEntity extends Entity {
             this.height/16
         );
     }
+	drawAnimation(ctx) {
+		const anim = this.animations[this.currentAnimation];
+		if (!anim || !this.img) return;
+		const frameX = this.width * this.frame;
+		const frameY = this.height * anim.row;
+		const drawSize = 1 / 16;
+		ctx.save();
+		ctx.drawImage(this.img, frameX, frameY, this.width, this.height, this.x, this.y, this.width * drawSize, this.height * drawSize);
+		ctx.restore();
+	}
 }

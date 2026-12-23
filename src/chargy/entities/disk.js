@@ -1,4 +1,5 @@
 import { AnimatedEntity } from "./entity.js";
+import SimpleShapes from "../../canvas/simpleShapes.js";
 
 export default class Disk extends AnimatedEntity {
 	constructor(world, img, spriteData, data = {}) {
@@ -14,6 +15,7 @@ export default class Disk extends AnimatedEntity {
 		this.charge = data.charge ?? 0;
 		this.pathMode = "initial";
 		this.targetPlayer = null;
+		this.markedEntity = null;
 
 		this.charging = false;
 		this.chargeTarget = null;
@@ -182,58 +184,29 @@ export default class Disk extends AnimatedEntity {
 			this.pathMode = "collected";
 			this.onDeath();
 		});
-		// Entity collision - disk kills anything it touches
+		// Entity collision - a charged disk kills what it touches
+		const killableEntities = ["GrassGoober", "RoboGoober", "Brunk", "Rocktobot", "Spring", "Firefly"];
 		Object.values(this.world.entities).forEach(entity => {
 			if (this.charge < 1) return;
-			if (entity === this) return;
-			if (entity.constructor.name === "Disk") return;
-			const killableEntities = ["GrassGoober", "RoboGoober", "Brunk", "Rocktobot", "Spring", "Firefly"];
 			if (!killableEntities.includes(entity.constructor.name)) return;
-			// Check collision with entity
+			if (entity.currentAnimation === "death") return;
+
 			const entityHitbox = {x: entity.x, y: entity.y, w: entity.width / 16, h: entity.height / 16};
-			// use aabb collision detection
 			if (this.attackHitbox.x < entityHitbox.x + entityHitbox.w &&
 				this.attackHitbox.x + this.attackHitbox.w > entityHitbox.x &&
 				this.attackHitbox.y < entityHitbox.y + entityHitbox.h &&
 				this.attackHitbox.y + this.attackHitbox.h > entityHitbox.y) {
-				if (entity.onDeath) {
-					window.soundMan.play("disk-hit", 1);
-					entity.onDeath();
-					this.world.ParticleManager.spawnAt(entity.x + entity.width / 32, entity.y + entity.height / 32, {
-						speed: 0.1,
-						colors: ["#41c9ff", "#ff0000"][this.charge - 1] || "#41c9ff",
-						lifetime: 0.5
-					});
-					this.charge = 0;
-				}
+				window.soundMan.play("disk-hit", 1);
+				if (entity.constructor.name === "Brunk") entity.kill();
+				else entity.onDeath?.();
+				this.world.ParticleManager.spawnAt(entity.x + entity.width / 32, entity.y + entity.height / 32, {
+					speed: 0.1,
+					colors: [["#41c9ff", "#ff0000"][this.charge - 1] || "#41c9ff"],
+					lifetime: 0.5
+				});
+				this.charge = 0;
 			}
 		});
-	}
-	setCharge(amount, color){
-        if (this.charge < amount - 1) return;
-        if (this.charge < amount) {
-            this.world.ParticleManager.spawnAt(this.x+0.5, this.y+0.5, {"speed": 0.1, "colors": [color]});
-            window.soundMan.play("battery", 1);
-            this.charge = amount;
-        }
-    }
-
-	draw(ctx) {
-		this.drawChargeParticles(ctx);
-
-		const anim = this.getCurrentAnimation();
-
-		ctx.drawImage(
-			this.img,
-			this.frame * this.spriteData.w,
-			anim.row * this.spriteData.h,
-			this.spriteData.w,
-			this.spriteData.h,
-			this.x + 0.1,
-			this.y + 0.1,
-			this.width / 16 - 0.2,
-			this.height / 16 - 0.2
-		);
 	}
 
 	initialPath() {
@@ -257,7 +230,8 @@ export default class Disk extends AnimatedEntity {
 			if (
 				tileX < 0 || tileX >= blocks.width ||
 				tileY < 0 || tileY >= blocks.height ||
-				this.world.isLevelTileBlocked(checkX, checkY)
+				this.world.isLevelTileBlocked(checkX, checkY) ||
+				this.isBrunkBlocked(tileX, tileY)
 			) break;
 			const prevX = tileX - Math.sign(checkX - centerX);
 			const prevY = tileY - Math.sign(checkY - centerY);
@@ -287,10 +261,13 @@ export default class Disk extends AnimatedEntity {
 		const dist = Math.hypot(dx, dy);
 
 		const t = dist > this.speed ? this.speed / dist : 1;
-		if (this.isOnewayBlocked(
-			Math.floor(this.x + 0.5), Math.floor(this.y + 0.5),
-			Math.floor(this.x + dx * t + 0.5), Math.floor(this.y + dy * t + 0.5)
-		)) {
+		const fromX = Math.floor(this.x + 0.5);
+		const fromY = Math.floor(this.y + 0.5);
+		const toX = Math.floor(this.x + dx * t + 0.5);
+		const toY = Math.floor(this.y + dy * t + 0.5);
+		const entersBrunk = (toX !== fromX || toY !== fromY) && this.isBrunkBlocked(toX, toY);
+
+		if (entersBrunk || this.isOnewayBlocked(fromX, fromY, toX, toY)) {
 			this.pathMode = "seek";
 			this.path = null;
 			this.nextPoint = 0;
@@ -302,21 +279,137 @@ export default class Disk extends AnimatedEntity {
 			this.y = target.y;
 			this.nextPoint++;
 
-			if (this.nextPoint >= this.path.length || this.path.length === 0) {
-				if (window.soundMan) {
-					window.soundMan.stop("disk-spin");
-					window.soundMan.play("disk-hit", 0.5, 0.5);
-				}
-
+			if (this.nextPoint >= this.path.length) {
+				window.soundMan?.stop("disk-spin");
+				window.soundMan?.play("disk-hit", 0.5, 0.5);
 				this.pathMode = "seek";
 				this.path = null;
 				this.nextPoint = 0;
-				return;
 			}
 		} else {
 			this.x += (dx / dist) * this.speed;
 			this.y += (dy / dist) * this.speed;
 		}
+	}
+
+	mark(entity) {
+		if (this.pathMode !== "initial" && this.pathMode !== "seek") return;
+		this.markedEntity = entity;
+		window.soundMan.play("compute", 0.5);
+		this.speed = 0;
+		setTimeout(() => {
+			this.speed = 0.3;
+		}, 500);
+	
+		// If already returning, reroute now
+		this.pathMode = "seek";
+		this.path = null;
+		this.targetPlayer = null;
+	}
+
+	findPath(target, allowBlockedGoal = false) {
+		const startX = Math.floor(this.x + 0.5);
+		const startY = Math.floor(this.y + 0.5);
+		const goalX = Math.floor(target.x + 0.5);
+		const goalY = Math.floor(target.y + 0.5);
+		const blocks = this.world.tilemap.layers.blocks;
+		const oneways = this.getOnewayBlocks();
+
+		const visited = new Set([`${startX},${startY}`]);
+		const queue = [{x: startX, y: startY, path: [{x: startX, y: startY}]}];
+
+		for (const current of queue) {
+			if (current.x === goalX && current.y === goalY) return current.path;
+
+			for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+				const x = current.x + dx;
+				const y = current.y + dy;
+				const key = `${x},${y}`;
+				// Glass and the like may sit on a solid tile
+				const openGoal = allowBlockedGoal && x === goalX && y === goalY;
+
+				if (
+					visited.has(key) ||
+					x < 0 || x >= blocks.width || y < 0 || y >= blocks.height ||
+					(!openGoal && (this.world.isLevelTileBlocked(x, y) || this.isBrunkBlocked(x, y))) ||
+					this.isOnewayBlocked(current.x, current.y, x, y, oneways)
+				) continue;
+
+				visited.add(key);
+				queue.push({x, y, path: [...current.path, {x, y}]});
+			}
+		}
+
+		return null;
+	}
+
+	seekPath() {
+		const mark = this.markedEntity;
+		if (mark) {
+			const alive = Object.values(this.world.entities).includes(mark) && mark.currentAnimation !== "death";
+			const path = alive ? this.findPath(mark, true) : null;
+
+			if (path?.length > 1) {
+				this.path = path;
+				this.nextPoint = 0;
+				this.targetPlayer = null;
+				return;
+			}
+
+			// Arrived, unreachable or gone, so head back
+			if (path) mark.onDiskHit?.(this);
+			this.markedEntity = null;
+		}
+
+		this.targetPlayer = this.getTargetPlayer();
+		if (!this.targetPlayer) return;
+
+		const path = this.findPath(this.targetPlayer);
+		if (path) {
+			this.path = path;
+			this.nextPoint = 0;
+			return;
+		}
+
+		this.path = null;
+		this.nextPoint = 0;
+		this.targetPlayer = null;
+		setTimeout(() => {
+			this.pathMode = "stopped";
+			window.soundMan?.stop("disk-spin");
+		}, 500);
+	}
+
+	setCharge(amount, color){
+        if (this.charge < amount - 1) return;
+        if (this.charge < amount) {
+            this.world.ParticleManager.spawnAt(this.x+0.5, this.y+0.5, {"speed": 0.1, "colors": [color]});
+            window.soundMan.play("battery", 1);
+            this.charge = amount;
+        }
+    }
+
+	draw(ctx) {
+		this.drawChargeParticles(ctx);
+		// if we have a marked entity, draw the path
+		if (this.speed === 0 && this.path) {
+			SimpleShapes.path(ctx, this.x,this.y,this.path,this.nextPoint,"red");
+		}
+
+		const anim = this.getCurrentAnimation();
+		
+		ctx.drawImage(
+			this.img,
+			this.frame * this.spriteData.w,
+			anim.row * this.spriteData.h,
+			this.spriteData.w,
+			this.spriteData.h,
+			this.x + 0.1,
+			this.y + 0.1,
+			this.width / 16 - 0.2,
+			this.height / 16 - 0.2
+		);
+
 	}
 
 	logSearch(startX, startY, visited) {
@@ -338,61 +431,13 @@ export default class Disk extends AnimatedEntity {
 		console.log(`Disk search: ${startX},${startY} -> ${tx},${ty}, found: ${visited.has(`${tx},${ty}`)}\n${rows.join("\n")}`);
 	}
 
-	seekPath() {
-		this.targetPlayer = this.getTargetPlayer();
-		if (!this.targetPlayer) return;
-
-		const startX = Math.floor(this.x + 0.5);
-		const startY = Math.floor(this.y + 0.5);
-		const goalX = Math.floor(this.targetPlayer.x + 0.5);
-		const goalY = Math.floor(this.targetPlayer.y + 0.5);
-		const blocks = this.world.tilemap.layers.blocks;
-		const oneways = this.getOnewayBlocks();
-
-		const visited = new Set([`${startX},${startY}`]);
-		const queue = [{x: startX, y: startY, path: [{x: startX, y: startY}]}];
-
-		for (const current of queue) {
-			if (current.x === goalX && current.y === goalY) {
-				this.path = current.path;
-				this.nextPoint = 0;
-				return;
-			}
-
-			for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
-				const x = current.x + dx;
-				const y = current.y + dy;
-				const key = `${x},${y}`;
-
-				if (
-					visited.has(key) ||
-					x < 0 || x >= blocks.width || y < 0 || y >= blocks.height ||
-					this.world.isLevelTileBlocked(x, y) ||
-					this.isOnewayBlocked(current.x, current.y, x, y, oneways)
-				) continue;
-
-				visited.add(key);
-				queue.push({x, y, path: [...current.path, {x, y}]});
-			}
-		}
-
-		this.path = null;
-		this.nextPoint = 0;
-		this.targetPlayer = null;
-		setTimeout(()=>{
-			this.pathMode = "stopped";
-			window.soundMan?.stop("disk-spin");
-		},500)
-	}
 	/** Map of "x,y" -> directions that oneways on that tile currently block. */
 	getOnewayBlocks() {
-		const flipped = this.world.buttonState % 2 === 1;
+		const flipped = (this.world.buttonState % 2 === 1) || (this.world.waterHeld);
 		const opposite = { up: "down", down: "up", left: "right", right: "left" };
 		const blocks = new Map();
 
-		for (const entity of Object.values(this.world.entities)) {
-			if (entity.constructor.name !== "Oneway") continue;
-
+		for (const entity of this.world.getEntities("oneway")) {
 			const { x, y, dir } = entity.data;
 			const key = `${Math.floor(x)},${Math.floor(y)}`;
 			if (!blocks.has(key)) blocks.set(key, new Set());
@@ -410,5 +455,15 @@ export default class Disk extends AnimatedEntity {
 			(toX < fromX && blocked.has("left")) ||
 			(toY > fromY && blocked.has("down")) ||
 			(toY < fromY && blocked.has("up"));
+	}
+	isBrunkBlocked(tileX, tileY) {
+		const x = tileX + 0.5;
+		const y = tileY + 0.5;
+
+		return Object.values(this.world.entities).some(entity =>
+			entity.constructor.name === "Brunk" &&
+			entity.currentAnimation !== "death" &&
+			entity.hitboxes.some(h => x > h.x && x < h.x + h.w && y > h.y && y < h.y + h.h)
+		);
 	}
 }

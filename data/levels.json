@@ -138,10 +138,8 @@
         "phones":[
             {"x":11, "y": 7, "maxCharge": 1, "goto": 10}
         ],
-        "batteries":[
-            {"x":4, "y": 7}
-        ],
         "entities":[
+            {"x":4, "y": 7},
             {"type": "grassgoober", "x": 4, "y": 7, "speed": 0.02, "path":[
                 {"x": 2, "y": 7},
                 {"x": 6, "y": 7}
@@ -240,6 +238,7 @@
         "playerX": 1,
         "playerY": 7,
         "startingCharge": 1,
+        "labelColor":"#000000BB",
         "text":"Countdown..."
     },
     "12.3": {
@@ -378,18 +377,18 @@
         ],
         "entities":[
             {"x":7, "y": 6},
-            {"type":"oneway", "x":1,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":3,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":5,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":7,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":9,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":11,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":13,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":3,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":5,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":7,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":9,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":11,"y":2,"dir":"up", "allowFall": true}
+            {"type":"oneway", "x":1,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":3,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":5,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":7,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":9,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":11,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":13,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":3,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":5,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":7,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":9,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":11,"y":2,"dir":"up", "variant": "locked"}
         ]
     },
     "102":{
@@ -422,18 +421,18 @@
         ],
         "entities":[
             {"x":7, "y": 6},
-            {"type":"oneway", "x":13,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":3,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":5,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":7,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":9,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":11,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":13,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":3,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":5,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":7,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":9,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":11,"y":2,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":13,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":3,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":5,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":7,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":9,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":11,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":13,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":3,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":5,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":7,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":9,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":11,"y":2,"dir":"up", "variant": "locked"},
             {"type":"chargePanel", "x":16, "y":1, "dir": 1},
             {"type":"chargePanel", "x":16, "y":2, "dir": 1},
             {"type":"chargePanel", "x":16, "y":3, "dir": 1},
@@ -473,18 +472,18 @@
         ],
         "entities":[
             {"x":7, "y": 6},
-            {"type":"oneway", "x":13,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":3,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":5,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":7,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":9,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":11,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":13,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":3,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":5,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":7,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":9,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":11,"y":2,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":13,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":3,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":5,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":7,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":9,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":11,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":13,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":3,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":5,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":7,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":9,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":11,"y":2,"dir":"up", "variant": "locked"},
             {"type":"chargePanel", "x":16, "y":1, "dir": 1},
             {"type":"chargePanel", "x":16, "y":2, "dir": 1},
             {"type":"chargePanel", "x":16, "y":3, "dir": 1},
@@ -524,18 +523,18 @@
         ],
         "entities":[
             {"x":7, "y": 6},
-            {"type":"oneway", "x":13,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":3,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":5,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":7,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":9,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":11,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":13,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":3,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":5,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":7,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":9,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":11,"y":2,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":13,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":3,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":5,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":7,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":9,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":11,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":13,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":3,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":5,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":7,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":9,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":11,"y":2,"dir":"up", "variant": "locked"},
             {"type":"chargePanel", "x":16, "y":1, "dir": 1},
             {"type":"chargePanel", "x":16, "y":2, "dir": 1},
             {"type":"chargePanel", "x":16, "y":3, "dir": 1},
@@ -574,18 +573,18 @@
         ],
         "entities":[
             {"x":7, "y": 6},
-            {"type":"oneway", "x":13,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":3,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":5,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":7,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":9,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":11,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":13,"y":7,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":3,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":5,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":7,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":9,"y":2,"dir":"up", "allowFall": true},
-            {"type":"oneway", "x":11,"y":2,"dir":"up", "allowFall": true},
+            {"type":"oneway", "x":13,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":3,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":5,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":7,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":9,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":11,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":13,"y":7,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":3,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":5,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":7,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":9,"y":2,"dir":"up", "variant": "locked"},
+            {"type":"oneway", "x":11,"y":2,"dir":"up", "variant": "locked"},
             {"type":"chargePanel", "x":16, "y":1, "dir": 1},
             {"type":"chargePanel", "x":16, "y":2, "dir": 1},
             {"type":"chargePanel", "x":16, "y":3, "dir": 1},
@@ -671,8 +670,8 @@
             ], "state": 1},
             {"type": "oneway", "x": 4,"y":6,"dir":"right", "allowFall": false},
             {"type": "oneway", "x": 5,"y":5,"dir":"down", "allowFall": false},
-            {"type": "oneway", "x": 7,"y":5,"dir":"up", "allowFall": true},
-            {"type": "oneway", "x": 7,"y":3,"dir":"up", "allowFall": true},
+            {"type": "oneway", "x": 7,"y":5,"dir":"up", "variant": "locked"},
+            {"type": "oneway", "x": 7,"y":3,"dir":"up", "variant": "locked"},
             {"type": "oneway", "x": 8,"y":5,"dir":"down", "allowFall": false},
             {"type": "oneway", "x": 9,"y":5,"dir":"down", "allowFall": false},
             {"type": "oneway", "x": 10,"y":5,"dir":"down", "allowFall": false},
@@ -777,7 +776,7 @@
             {"type": "oneway", "x": 5,"y":3,"dir":"right", "allowFall": false},
             {"type": "oneway", "x": 7,"y":6,"dir":"right", "allowFall": false},
             {"type": "oneway", "x": 7,"y":5,"dir":"right", "allowFall": false},
-            {"type": "oneway_locked", "x": 6,"y":4,"dir":"up", "allowFall": false},
+            {"type": "oneway", "x": 6,"y":4,"dir":"up", "allowFall": false},
             {"type": "button", "x":14, "y":2, "state": 0}
         ],
         "text":"Turn of events"
@@ -815,7 +814,7 @@
             {"type": "rocktobot", "x":4, "y": 1, "dir":1, "range": 14},
             {"type": "rocktobot", "x":10, "y": 7, "dir":-1, "range": 6},
             {"type":"button", "x":13, "y": 2, "state": 0},
-            {"type":"oneway_locked", "x":14, "y": 7, "dir":"up", "allowFall": true}
+            {"type":"oneway", "x":14, "y": 7, "dir":"up", "variant": "locked"}
         ],
         "playerX": 2,
         "playerY": 7,
@@ -1028,8 +1027,8 @@
         ],
         "entities":[
             {"x":10, "y": 1},
-            {"type":"lava", "x":3, "y":5, "w":4, "h":1, "immuneCharge":2},
-            {"type":"lava", "x":11, "y":6, "w":4, "h":2, "immuneCharge":2}
+            {"type":"lava", "x":4, "y":5},
+            {"type":"lava", "x":13, "y":7}
         ],
         "text":"Lavaworld"
     },
@@ -1048,8 +1047,9 @@
         "entities":[
             {"x":7, "y": 1},
             {"x":14, "y": 4, "amount": 2},
-            {"type":"lava", "x":1, "y":4, "w":5, "h":4, "immuneCharge":2},
-            {"type":"lava", "x":10, "y":6, "w":4, "h":2, "immuneCharge":2}
+            {"type":"lava", "x":4, "y":6},
+            {"type":"lava", "x":10, "y":6},
+            {"type":"lava", "x":12, "y":6}
         ],
         "text":"Overcharged"
     },
@@ -1069,8 +1069,8 @@
         "entities":[
             {"x":3, "y": 2},
             {"x":8, "y": 3, "amount": 2},
-            {"type":"lava", "x":2, "y":6, "w":2, "h":2, "immuneCharge":2},
-            {"type":"lava", "x":7, "y":6, "w":4, "h":2, "immuneCharge":2}
+            {"type":"lava", "x":3, "y":7},
+            {"type":"lava", "x":8, "y":7}
         ],
         "text":"Resist the heat"
     },
@@ -1090,8 +1090,9 @@
         "entities":[
             {"x":14, "y": 7},
             {"x":5, "y": 5, "amount": 2},
-            {"type":"lava", "x":1, "y":5, "w":3, "h":2, "immuneCharge":2},
-            {"type":"lava", "x":7, "y":7, "w":5, "h":1, "immuneCharge":2}
+            {"type":"lava", "x":3, "y":6},
+            {"type":"lava", "x":7, "y":7},
+            {"type":"lava", "x":10, "y":7}
         ],
         "text":"Heated platforming"
     },
@@ -1113,8 +1114,7 @@
             {"x":9, "y": 1, "amount": 2},
             {"x":12, "y": 2, "amount": 2},
             {"x":14, "y": 4},
-            {"type":"lava", "x":1, "y":3, "w":9, "h":5, "immuneCharge":2},
-            {"type":"lava", "x":10, "y":5, "w":4, "h":3, "immuneCharge":2}
+            {"type":"lava", "x":7, "y":7}
         ],
         "text":"Lava bath"
     },
@@ -1133,7 +1133,9 @@
         "entities":[
             {"x":3, "y": 1},
             {"x":13, "y": 6, "amount": 2},
-            {"type":"lava", "x":1, "y":6, "w":14, "h":2, "immuneCharge":2},
+            {"type":"lava", "x":3, "y":7},
+            {"type":"lava", "x":5, "y":7},
+            {"type":"lava", "x":13, "y":7},
             {"type":"rocktobot", "x":14, "y":1, "dir":-1,"range":11}
         ],
         "text":"Rock cycle"
@@ -1154,7 +1156,8 @@
             {"x":3, "y": 3},
             {"x":2, "y": 3, "amount": 2},
             {"x":11, "y": 5, "amount": 2},
-            {"type":"lava", "x":2, "y":6, "w":13, "h":2, "immuneCharge":2},
+            {"type":"lava", "x":5, "y":7},
+            {"type":"lava", "x":14, "y":7},
             {"type":"rocktobot", "x":13, "y":1, "dir":-1,"range":12},
             {"type":"rocktobot", "x":5, "y":3, "dir":1,"range":9},
             {"type":"rocktobot", "x":1, "y":5, "dir":1,"range":10}
@@ -1202,11 +1205,7 @@
             {"x":6, "y": 6, "amount": 2},
             {"type":"rocktobot", "x":10, "y":1, "dir":-1,"range":10},
             {"type":"rocktobot", "x":11, "y":6, "dir":-1,"range":8},
-            {"type":"lava", "x":5, "y":3, "w":10, "h":1, "immuneCharge":2},
-            {"type":"lava", "x":1, "y":4, "w":5, "h":1, "immuneCharge":2},
-            {"type":"lava", "x":14, "y":4, "w":1, "h":4, "immuneCharge":2},
-            {"type":"lava", "x":1, "y":5, "w":1, "h":3, "immuneCharge":2},
-            {"type":"lava", "x":1, "y":7, "w":14, "h":1, "immuneCharge":2}
+            {"type":"lava", "x":5, "y":4}
         ],
         "text":"Physics"
     },
@@ -1227,8 +1226,8 @@
             {"x":11, "y": 3, "amount": 2},
             {"type":"rocktobot", "x":13, "y":2, "dir":-1,"range":8},
             {"type":"rocktobot", "x":9, "y":6, "dir":-1,"range":0.5},
-            {"type":"lava", "x":1, "y":5, "w":5, "h":3, "immuneCharge":3},
-            {"type":"lava", "x":7, "y":5, "w":6, "h":3, "immuneCharge":2},
+            {"type":"lava", "x":3, "y":6, "immunity":2},
+            {"type":"lava", "x":7, "y":6},
             {"type":"glass","x":6, "y":6},
             {"type":"glass","x":13, "y":6}
         ],
@@ -1250,9 +1249,11 @@
         "entities":[
             {"x":2, "y": 1},
             {"x":13, "y": 6, "amount": 2},
-            {"type":"lava", "x":7, "y":3, "w":4, "h":1, "immuneCharge":3},
-            {"type":"lava", "x":3, "y":7, "w":10, "h":1, "immuneCharge":3},
-            {"type":"lava", "x":1, "y":5, "w":10, "h":3, "immuneCharge":2},
+            {"type":"lava", "x":7, "y":3, "immunity":2},
+            {"type":"lava", "x":10, "y":3, "immunity":2},
+            {"type":"lava", "x":12, "y":7, "immunity":2},
+            {"type":"lava", "x":3, "y":7, "immunity":2},
+            {"type":"lava", "x":1, "y":5},
             {"type":"glass","x":2, "y":7},
             {"type":"glass","x":11, "y":6}
         ],
@@ -1277,8 +1278,8 @@
             {"type":"rocktobot", "x":4, "y":4, "dir":-1,"range":2,"autofire":true},
             {"type":"rocktobot", "x":9, "y":4, "dir":1,"range":4, "autofire":true},
             {"type":"rocktobot", "x":9, "y":6, "dir":-1,"range":0.5, "autofire":true},
-            {"type":"lava", "x":1, "y":7, "w":3, "h":1, "immuneCharge":2},
-            {"type":"lava", "x":5, "y":6, "w":10, "h":2, "immuneCharge":2},
+            {"type":"lava", "x":1, "y":7},
+            {"type":"lava", "x":13, "y":7},
             {"type":"glass","x":4, "y":6}
         ],
         "text":"Guardians"
@@ -1945,7 +1946,7 @@
         "entities":[
             {"x":1, "y": 5},
             {"type":"disk","x":14,"y":8},
-            {"type":"oneway","x":5,"y":4,"dir":"down","varient":"river"}
+            {"type":"oneway","x":5,"y":4,"dir":"down","variant":"river"}
         ],
         "lighting": {
             "enabled": true,
@@ -1974,15 +1975,14 @@
         "playerY": 6,
         "startingCharge": 0,
         "phones":[
-            {"x":6, "y": 3, "maxCharge": 1, "goto": 52}
+            {"x":6, "y": 3, "maxCharge": 1, "goto": 53}
         ],
         "entities":[
             {"x":9, "y": 3},
-            {"type":"oneway","x":8,"y":3,"dir":"right","varient":"river"},
-            {"type":"glass","x":8,"y":3},
-            {"type":"oneway","x":12,"y":4,"dir":"up","varient":"river"},
+            {"type":"oneway","x":8,"y":3,"dir":"right","variant":"river"},
+            {"type":"oneway","x":12,"y":4,"dir":"up","variant":"river"},
             {"type":"disk","x":14,"y":5},
-            {"type":"pump","x":12,"y":5,"wX":12,"wY":3},
+            {"type":"pump","x":12,"y":5,"wx":12,"wy":3,"blocked":[{"x":8,"y":3}]},
             {"type":"button","x":14,"y":3,"state":0}
         ],
         "lighting": {
@@ -2009,30 +2009,45 @@
         "size": [16, 9],
         "tileSize": 16,
         "collisionLayer": "blocks",
-        "playerX": 11,
-        "playerY": 9,
+        "playerX": 2,
+        "playerY": 3,
         "startingCharge": 0,
         "phones":[
-            {"x":13, "y": 2, "maxCharge": 1, "goto": 51}
+            {"x":4, "y": 14, "maxCharge": 1, "goto": 54}
         ],
         "entities":[
-            {"x":7, "y": 9},
-            {"type":"disk","x":14,"y":9},
-            {"type":"glass","x":6,"y":2}
+            {"x":2, "y": 10},
+            {"type":"disk","x":4,"y":3},
+            {"type":"pump","x":9,"y":6,"wx":9,"wy":6,"blocked":[{"x":7,"y":11},{"x":12,"y":8},{"x":7,"y":7}]},
+            {"type":"pump","x":7,"y":10,"wx":7,"wy":10},
+            {"type":"barrier","x":9,"y":7},
+            {"type":"oneway","x":7,"y":7,"dir":"up", "variant": "river_locked"},
+            {"type":"oneway","x":12,"y":8,"dir":"right","variant":"river"},
+            {"type":"oneway","x":2,"y":14,"dir":"left","variant":"river_locked"},
+            {"type":"brunk","x":3,"y":9,"dir":-1},
+            {"type":"grassgoober","x":4,"y":10,"path":[{"x":4,"y":10},{"x":4,"y":10}]},
+            {"type":"grassgoober","x":13,"y":14,"path":[{"x":13.2,"y":14},{"x":13.2,"y":14}]},
+            {"type":"button","x":2,"y":10,"state":0},
+            {"type":"button","x":11,"y":9,"state":1},
+            {"type":"barrier","x":7,"y":11},
+            {"type":"glass","x":1,"y":10},
+            {"type":"glass","x":3,"y":14}
         ],
         "lighting": {
             "enabled": true,
             "ambient": 1,
             "fireflyDensity": 0.1
         },
-        "labelColor":"#00000055",
+        "labelColor":"#000000BB",
         "extensions":[
             {"edge":"bottom","size":10}
         ],
-        "text":"Disks!!!",
+        "text":"Dranage system",
         "waterTiles":{
-            "surface":148,
-            "body":149
+            "surface":166,
+            "body":167,
+            "surface2":168,
+            "body2":169
         }
     },
     "54": {
@@ -2047,7 +2062,7 @@
         "playerY": 6,
         "startingCharge": 0,
         "phones":[
-            {"x":1, "y": 1, "maxCharge": 1, "goto": 52}
+            {"x":1, "y": 1, "maxCharge": 1, "goto": 55}
         ],
         "entities":[
             {"x":5, "y": 5},
@@ -2061,10 +2076,10 @@
             "ambient": 1,
             "fireflyDensity": 0.1
         },
-        "labelColor":"#00000055",
+        "labelColor":"#000000BB",
         "extensions":[
         ],
-        "text":"Disks!!!",
+        "text":"Icy surface",
         "waterTiles":{
             "surface":148,
             "body":149
@@ -2078,33 +2093,31 @@
         "size": [16, 9],
         "tileSize": 16,
         "collisionLayer": "blocks",
-        "playerX": 1,
-        "playerY": 6,
+        "playerX": 3,
+        "playerY": 2,
         "startingCharge": 0,
         "phones":[
-            {"x":1, "y": 1, "maxCharge": 1, "goto": 52}
+            {"x":14, "y": 2, "maxCharge": 1, "goto": 52}
         ],
         "entities":[
-            {"x":5, "y": 5},
-            {"type":"grassgoober","x":7, "y": 5},
-            {"type":"grassgoober","x":9, "y": 5},
-            {"type":"ice","x":0,"y":2,"w":10},
-            {"type":"disk","x":13,"y":5}
+            {"x":14, "y": 14},
+            {"x":1, "y": 15},
+            {"type":"pump","x":10, "y": 5,"wx":10,"wy":3,"blocked":[{"x":8,"y":5},{"x":12,"y":9}]},
+            {"type":"lava","x":9,"y":3},
+            {"type":"lava","x":9,"y":17},
+            {"type":"disk","x":5,"y":2},
+            {"type":"barrier","x":10,"y":4}
         ],
         "lighting": {
             "enabled": true,
             "ambient": 1,
             "fireflyDensity": 0.1
         },
-        "labelColor":"#00000055",
+        "labelColor":"#000000BB",
         "extensions":[
             {"edge":"bottom","size":10}
         ],
-        "text":"Disks!!!",
-        "waterTiles":{
-            "surface":148,
-            "body":149
-        }
+        "text":"Return to the heat"
     },
     "56": {
         "world":"river",

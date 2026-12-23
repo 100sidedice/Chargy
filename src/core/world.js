@@ -3,8 +3,8 @@ import Player from "../chargy/player.js";
 import Input from "../chargy/input.js";
 import Phone from "../chargy/phone.js";
 import {Camera} from "../camera/Camera.js";
-import createMonsters from "../chargy/monsters.js";
-import { generateFireflySpawns } from "../chargy/monsters/firefly.js";
+import createEntity from "../chargy/entities.js";
+import { generateFireflySpawns } from "../chargy/entities/firefly.js";
 import ParticleManager from "./particles.js";
 import Lighting from "./lighting.js";
 import musicMan from "./musicman.js";
@@ -106,7 +106,6 @@ export default class World {
         return false;
     }
     resetPlayer(player) {
-        player.hasDisk = false;
         player.x = this.playerStart.x;
         player.y = this.playerStart.y;
     }
@@ -119,8 +118,7 @@ export default class World {
     isLevelTileBlocked(x, y) {
         const tileX = Math.floor(x) + this.extensionPadding.left;
         const tileY = Math.floor(y) + this.extensionPadding.top;
-        return tileX < 0 || tileY < 0 || tileX >= this.region.width || tileY >= this.region.height ||
-            this.hasLevelTile(x, y);
+        return tileX < 0 || tileY < 0 || tileX >= this.region.width || tileY >= this.region.height || this.hasLevelTile(x, y);
     }
     detectRocktobotRange(enemyData) {
         const dir = enemyData.dir;
@@ -533,6 +531,10 @@ export default class World {
                 });
             }
         ctx.restore();
+
+        if (window.showSprites){
+            this.tilemap.drawRegion(ctx, { ...this.region, image: this.region.images["sprites"] }, regionX - this.extensionPadding.left * trueTileSize, regionY - this.extensionPadding.top * trueTileSize, this.region.width * trueTileSize, this.region.height * trueTileSize);
+        }
         
         const waterLayer = this.waterLayers[this.waterFrame];
         if (waterLayer) {
@@ -568,7 +570,10 @@ export default class World {
         // instant level switch
         if (window.switchLevel){
             queueMicrotask(() => {
-                this.switchLevel(window.switchLevel[0]??1, window.switchLevel[0]??1, window.switchLevel[1]??"world1", true);
+                let world = "world1"
+                if (window.switchLevel.length === 1) world = this.levelData[window.switchLevel[0]].world
+                else if (window.switchLevel.length === 2) world = window.switchLevel[2]
+                this.switchLevel(window.switchLevel[0]??1, window.switchLevel[0]??1, world, true);
                 window.switchLevel = null;
             });
         }
@@ -615,7 +620,7 @@ export default class World {
         this.updateCamera();
         if (this.mobileAbilityButton) {
             const chargy = Object.values(this.players).find(player => player.name === "chargy");
-            this.mobileAbilityButton.classList.toggle("hidden", !chargy || chargy.charge < 2);
+            this.mobileAbilityButton.classList.toggle("hidden", !chargy || (chargy.charge < 2 && !chargy.hasDisk));
         }
         if (flightMode) {
             this.lighting.enabled = false;
@@ -730,6 +735,11 @@ export default class World {
         }
         return worldOffsets;
     }
+    getPadding(level) {
+        const pad = { left: 0, right: 0, top: 0, bottom: 0 };
+        for (const { edge, size } of level.extensions ?? []) pad[edge] += size;
+        return pad;
+    }
     async switchLevel(levelNum, goto=null, load=null, instant=false) {
         const switchId = ++this.levelSwitchId;
         const prevLevel = this.level;
@@ -737,8 +747,7 @@ export default class World {
         if (goto) this.level = goto;
         if (load){
             this.world = load;
-            const tilemap = new Tilemap();
-            this.tilemap = tilemap;
+            this.tilemap = new Tilemap();
             const tilemapReady = Promise.all([
                 fetch(this.data.tilesets.tmx.replace(/#/g, load)).then(res => {
                     if (!res.ok) throw new Error(`Failed to load tilemap data for "${load}": ${res.status}`);
@@ -748,7 +757,7 @@ export default class World {
                     if (!res.ok) throw new Error(`Failed to load tileset image for "${load}": ${res.status}`);
                     return res.blob();
                 })
-            ]).then(([tmx, image]) => tilemap.preload(tmx, image));
+            ]).then(([tmx, image]) => this.tilemap.preload(tmx, image));
             this.tilemapReady = tilemapReady;
             await tilemapReady;
         } else if (this.tilemapReady) {
@@ -759,7 +768,6 @@ export default class World {
             throw new Error(`Tilemap for world "${this.world}" is not ready before level ${this.level} region creation.`);
         }
         if (this.musicMan.current !== load) this.musicMan.fadeTo(load, 500, 0.3);
-        
         
         // if previous level has a postMessage key, play the message after completing the level
         if (this.levelData[prevLevel]?.postMessage && !instant) {
@@ -784,9 +792,7 @@ export default class World {
             const phoneData = savedPhones[phoneKey];
             if (phoneData.saveUntil) {
                 phoneData.saveUntil.forEach(saveLevel => {
-                    if (this.level === saveLevel) {
-                        delete savedPhones[phoneKey];
-                    }
+                    if (this.level === saveLevel) delete savedPhones[phoneKey];
                 });
             }
         }
@@ -825,10 +831,11 @@ export default class World {
         this.waterFrameTimer = 0;
         this.levelOrigin = [mapOriginX, mapOriginY];
         this.levelSize = [nextW, nextH];
-        this.region = this.tilemap.pushRegion(expandedOrigin, expandedSize, 16, ["bg", "bgdecor", "blocks", "blockDecor", ...this.waterLayers], true, false);
+        this.region = this.tilemap.pushRegion(expandedOrigin, expandedSize, 16, ["bg", "bgdecor", "blocks", "sprites","blockDecor", ...this.waterLayers], true, false);
         this.region.images = {
             base: this.tilemap.createRegionImage(this.region, ["bg", "bgdecor"]),
             collision: this.tilemap.createRegionImage(this.region, ["blocks"]),
+            sprites: this.tilemap.createRegionImage(this.region, ["sprites"]),
             overlay: this.tilemap.createRegionImage(this.region, ["blockDecor"]),
             ...Object.fromEntries(this.waterLayers.map(layer => [
                 layer,
@@ -848,9 +855,7 @@ export default class World {
             player.charging = false;
             player.chargeCallback = ()=>{};
             player.chargeParticles = [];
-            player.inWire = false;
-            player.wireHash = null;
-            player.wireHitbox = null;
+            player.wire = null;
             player.hasDisk = false;
         });
         this.ignorePlayerCollisionUntilSeparated = !this.hoardMode && Object.keys(this.players).length === 2 && this.hasOverlappingPlayers();
@@ -880,14 +885,17 @@ export default class World {
                 if (resolvedEnemyData.type === "tnt" && resolvedEnemyData.stayUntil !== undefined &&
                     savedTnt[tntId]?.stayUntil === resolvedEnemyData.stayUntil) {
                     if (savedTnt[tntId].blockDecor?.length) {
-                        const tnt = createMonsters(resolvedEnemyData.type, this, this.images[resolvedEnemyData.type], this.spriteData[resolvedEnemyData.type], resolvedEnemyData);
+                        const tnt = createEntity(resolvedEnemyData.type, this, this.images[resolvedEnemyData.type], this.spriteData[resolvedEnemyData.type], resolvedEnemyData);
                         tnt.clearBlockDecor();
                     }
                     return;
                 }
+                if (!resolvedEnemyData.type || resolvedEnemyData.type === "") {
+                    resolvedEnemyData.type = "battery"; // Battery is default.
+                }
                 // use name of enemy instead of 
                 const name = resolvedEnemyData.type + index;
-                this.entities[name] = createMonsters(resolvedEnemyData.type, this, this.images[resolvedEnemyData.type], this.spriteData[resolvedEnemyData.type], resolvedEnemyData);
+                this.entities[name] = createEntity(resolvedEnemyData.type, this, this.images[resolvedEnemyData.type], this.spriteData[resolvedEnemyData.type], resolvedEnemyData);
                 this.entities[name].onDeath = () => {
                     delete this.entities[name];
                     this.updateCollisions();
@@ -898,14 +906,14 @@ export default class World {
         // Spawn points
         if (this.levelData[this.level].connectedTo){
             for (let level of this.levelData[this.level].connectedTo){
-                this.entities[`spawn${level}`] = createMonsters("spawn", this, this.images["spawn"], this.spriteData["spawn"], {"x":this.levelData[level].playerX, "y":this.levelData[level].playerY, "level": level, "connectedTo": this.levelData[level].connectedTo ?? [level]})
+                this.entities[`spawn${level}`] = createEntity("spawn", this, this.images["spawn"], this.spriteData["spawn"], {"x":this.levelData[level].playerX, "y":this.levelData[level].playerY, "level": level, "connectedTo": this.levelData[level].connectedTo ?? [level]})
             }
         } else {
-            this.entities[`spawn`] = createMonsters("spawn", this, this.images["spawn"], this.spriteData["spawn"], {"x":this.playerStart.x, "y":this.playerStart.y, "level":this.level})
+            this.entities[`spawn`] = createEntity("spawn", this, this.images["spawn"], this.spriteData["spawn"], {"x":this.playerStart.x, "y":this.playerStart.y, "level":this.level})
         }
         const fireflyDensity = this.levelData[this.level].lighting?.fireflyDensity ?? 0;
         generateFireflySpawns(this, fireflyDensity).forEach((fireflyData, index) => {
-            this.entities[`firefly${index}`] = createMonsters("firefly", this, null, null, fireflyData);
+            this.entities[`firefly${index}`] = createEntity("firefly", this, null, null, fireflyData);
         });
         
         this.updateCollisions();
@@ -930,8 +938,19 @@ export default class World {
 }
 window.addEventListener("keydown", (e) => {
     if (e.ctrlKey && e.key === "d"){
+        e.preventDefault()
         window.showHitboxes = !window.showHitboxes;
         window.flightMode = !window.flightMode;
+    }
+    if (e.ctrlKey && e.key === "h"){
+        e.preventDefault()
+        if (!window.showSprites) window.showSprites = true;
+        else window.showSprites = false;
+    }
+    if (e.ctrlKey && e.key === "g"){
+        e.preventDefault()
+        const level = prompt("What level so you want to go to?")
+        window.switchLevel = [level]
     }
 });
 
