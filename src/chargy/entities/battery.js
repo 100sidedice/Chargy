@@ -20,7 +20,7 @@ export default class Battery extends AnimatedEntity {
 				const dx = entity.x + 0.5 - (this.x + 0.5);
 				const dy = entity.y + 0.5 - (this.y + 0.5);
 				const distance = Math.sqrt(dx * dx + dy * dy);
-				const colliding = distance < this.radius + 0.5;
+				const colliding = distance < this.radius;
 				if (colliding && entity.charge < this.amount) {
 					entity.charge = this.amount;
 					window.soundMan.play("battery",1)

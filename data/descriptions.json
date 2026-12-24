@@ -322,5 +322,19 @@
                 "row": 0
             }
         }
+    },
+    "teleporter":{
+        "name":"Teleporter",
+        "description":"A teleporter. Teleports the player from purple to pink.",
+        "filePath": "data/sprites/teleporter.png",
+        "w":16,
+        "h":16,
+        "animations": {
+            "idle": {
+                "frames":4,
+                "frameRate": 8,
+                "row": 1
+            }
+        }
     }
 }

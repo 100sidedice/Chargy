@@ -8,9 +8,9 @@ export default class Disk extends AnimatedEntity {
 		this.type = "disk";
 		this.width = 16;
 		this.height = 16;
-		this.speed = 0.3;
+		this.speed = 0.2;
 		this.direction = data.direction || "right";
-		this.attackHitbox = {x: this.x, y: this.y, width: 0.5, height: 0.5};
+		this.attackHitbox = {x: this.x, y: this.y, w: 0.5, h: 0.5};
 		this.creationSource = data.creationSource || "unknown";
 		this.charge = data.charge ?? 0;
 		this.pathMode = "initial";
@@ -172,7 +172,7 @@ export default class Disk extends AnimatedEntity {
 	}
 
 	collide() {
-		this.attackHitbox = {x: this.x - 0.2, y: this.y - 0.3, w: 1.4, h: 1.4};
+		this.attackHitbox = {x: this.x+0.25, y: this.y+0.25, w: 0.5, h: 0.5};
 
 		Object.values(this.world.players).forEach(player => {
 			if (this.pathMode === "collected") return;
@@ -191,7 +191,7 @@ export default class Disk extends AnimatedEntity {
 			if (!killableEntities.includes(entity.constructor.name)) return;
 			if (entity.currentAnimation === "death") return;
 
-			const entityHitbox = {x: entity.x, y: entity.y, w: entity.width / 16, h: entity.height / 16};
+			const entityHitbox = {x: entity.x+0.25, y: entity.y+0.25, w: entity.width / 16 - 0.5, h: entity.height / 16 - 0.5};
 			if (this.attackHitbox.x < entityHitbox.x + entityHitbox.w &&
 				this.attackHitbox.x + this.attackHitbox.w > entityHitbox.x &&
 				this.attackHitbox.y < entityHitbox.y + entityHitbox.h &&

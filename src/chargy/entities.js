@@ -20,6 +20,7 @@ import Disk from "./entities/disk.js";
 import Ice from "./entities/ice.js";
 import Pump from "./entities/pump.js";
 import Barrier from "./entities/barrier.js"
+import Teleporter from "./entities/teleporter.js"
 
 export default function createEntity(type, world, img=null, spriteData=null, entityData=null){
     switch(type){
@@ -45,6 +46,7 @@ export default function createEntity(type, world, img=null, spriteData=null, ent
         case "barrier": return new Barrier(world, entityData);
         case "disk": return new Disk(world, img, spriteData, entityData);
         case "pump": return new Pump(world, img, spriteData, entityData);
+        case "teleporter": return new Teleporter(world, img, spriteData, entityData);
         default: throw new Error(`Unknown entity type: ${type}`);
     }
 }

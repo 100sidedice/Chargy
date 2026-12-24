@@ -55,7 +55,7 @@ export default class TNT extends AnimatedEntity {
     explode() {
         this.exploded = true;
         this.hitboxes = [];
-        const destroysBlockDecor = this.world.levelData?.[this.world.level]?.entityGriefing !== false;
+        const destroysBlockDecor = !!this.world.levelData?.[this.world.level]?.entityGriefing;
         const captureOriginal = this.data.stayUntil !== undefined && destroysBlockDecor;
         const previousTiles = new Map();
         if (captureOriginal) {
