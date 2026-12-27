@@ -776,18 +776,34 @@
             {"type": "oneway", "x": 5,"y":3,"dir":"right", "allowFall": false},
             {"type": "oneway", "x": 7,"y":6,"dir":"right", "allowFall": false},
             {"type": "oneway", "x": 7,"y":5,"dir":"right", "allowFall": false},
-            {"type": "oneway", "x": 6,"y":4,"dir":"up", "allowFall": false},
+            {"type": "oneway", "x": 6,"y":4,"dir":"up", "variant": "locked"},
             {"type": "button", "x":14, "y":2, "state": 0}
         ],
         "text":"Turn of events"
     },
     "20": {
+        "origin": [0, 40],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "phones":[
+            {"x":12, "y": 5, "maxCharge": 1, "goto": 21}
+        ],
+        "entities":[
+            {"type":"rocktobot", "x":1, "y": 1,"dir":1}
+        ],
+        "playerX": 1,
+        "playerY": 7,
+        "startingCharge": 1,
+        "text":"Rocktobots"
+    },
+    "21": {
         "origin": [34, 40],
         "size": [16, 9],
         "tileSize": 16,
         "collisionLayer": "blocks",
         "phones":[
-            {"x":4, "y": 7, "maxCharge": 1, "goto": 21}
+            {"x":4, "y": 7, "maxCharge": 1, "goto": 22}
         ],
         "entities":[
             {"x":11, "y": 2},
@@ -799,15 +815,15 @@
         "playerX": 2,
         "playerY": 7,
         "startingCharge": 0,
-        "text":"Rocktobots"
+        "text":"Many stones."
     },
-    "21": {
+    "22": {
         "origin": [0, 50],
         "size": [16, 9],
         "tileSize": 16,
         "collisionLayer": "blocks",
         "phones":[
-            {"x":2, "y": 2, "maxCharge": 1, "goto": 22}
+            {"x":2, "y": 2, "maxCharge": 1, "goto": 23}
         ],
         "entities":[
             {"x":11, "y": 4},
@@ -821,13 +837,13 @@
         "startingCharge": 0,
         "text":"Self destruct button"
     },
-    "22": {
+    "23": {
         "origin": [17, 50],
         "size": [16, 9],
         "tileSize": 16,
         "collisionLayer": "blocks",
         "phones":[
-            {"x":14, "y": 1, "maxCharge": 1, "goto": 23}
+            {"x":14, "y": 1, "maxCharge": 1, "goto": 24}
         ],
         "entities":[
             {"x":7, "y": 4},
@@ -862,13 +878,14 @@
         "startingCharge": 0,
         "text":"Charge panels"
     },
-    "23": {
+    "24": {
         "origin": [34, 50],
         "size": [16, 9],
         "tileSize": 16,
         "collisionLayer": "blocks",
         "phones":[
-            {"x":14, "y": 1, "maxCharge": 1, "goto": 24}
+            {"x":14, "y": 1, "maxCharge": 1, "goto": 102,"load":"spacestation"},
+            {"x":-14, "y": 1, "maxCharge": 1, "goto": 102}
         ],
         "entities":[
             {"x":12, "y": 1},
@@ -892,126 +909,6 @@
         "playerY": 7,
         "startingCharge": 0,
         "text":"Across the bridge"
-    },
-    "24": {
-        "origin": [0, 40],
-        "size": [16, 9],
-        "tileSize": 16,
-        "collisionLayer": "blocks",
-        "phones":[
-            {"x":13, "y": 5, "maxCharge": 1, "goto": 24.1}
-        ],
-        "playerX": 1,
-        "playerY": 7,
-        "startingCharge": 1,
-        "text":"A hallway"
-    },
-    "24.1": {
-        "world":"factory",
-        "origin": [17, 20],
-        "size": [16, 9],
-        "tileSize": 16,
-        "collisionLayer": "blocks",
-        "playerX": 7,
-        "playerY": 5,
-        "startingCharge": 1,
-        "phones":[
-            {"x":-5, "y": 3, "maxCharge": 1, "goto": 24},
-            {"x":3, "y": 2, "maxCharge": 1, "goto": 24.2, "saveUntil":[24], "load":"factory", "hash":"fe3e107fe0cff2d87fdd21e28db94652"},
-            {"x":12, "y": 2, "maxCharge": 1, "goto": 24.3, "saveUntil":[24], "load":"factory", "hash":"0d3b79a4b88f2b234c10e5d5a58cf680"},
-            {"x":13, "y": 7, "maxCharge": 1, "goto": 24.4, "saveUntil":[24], "load":"factory", "hash":"0d3b79a4b88f2b234c19e5d5a58cf680"},
-            {"x":2, "y": 7, "maxCharge": 1, "goto": 24.5, "saveUntil":[24], "load":"factory", "hash":"0d3b79a4b88f2b234c14e5d5a58cf680"}
-        ],
-        "entities":[
-            {"x":8, "y": 5}
-        ],
-        "text":"The factory"
-    },
-    "24.2": {
-        "world":"factory",
-        "origin": [34, 20],
-        "size": [16, 9],
-        "tileSize": 16,
-        "collisionLayer": "blocks",
-        "playerX": 7,
-        "playerY": 5,
-        "startingCharge": 0,
-        "phones":[
-            {"x":1, "y": 4, "maxCharge": 1, "goto": 24.1}
-        ],
-        "entities":[
-            {"x":14, "y": 2},
-            {"type":"rocktobot", "x":2,"y":4, "dir":1, "range": 0},
-            {"type":"button", "x":1, "y": 2, "state": 0}
-        ],
-        "text":"Dejavu?"
-    },
-    "24.3": {
-        "world":"factory",
-        "origin": [0, 30],
-        "size": [16, 9],
-        "tileSize": 16,
-        "collisionLayer": "blocks",
-        "playerX": 1,
-        "playerY": 7,
-        "startingCharge": 0,
-        "phones":[
-            {"x":1, "y": 2, "maxCharge": 1, "goto": 24.1}
-        ],
-        "entities":[
-            {"x":14, "y": 2},
-            {"type":"roboGoober", "x":6,"y":7, "speed": 0.02, "attackSpeed":0.1,"dir": 1, "path":[
-                {"x": 6, "y": 7},
-                {"x": 13, "y": 7}
-            ], "state":1}
-        ],
-        "text":"Dejavu?"
-    },
-    "24.4": {
-        "world":"factory",
-        "origin": [17, 30],
-        "size": [16, 9],
-        "tileSize": 16,
-        "collisionLayer": "blocks",
-        "playerX": 7,
-        "playerY": 1,
-        "startingCharge": 0,
-        "phones":[
-            {"x":11, "y": 7, "maxCharge": 1, "goto": 24.1}
-        ],
-        "entities":[
-            {"x":4, "y": 7},
-            {"type":"roboGoober", "x":2,"y":7, "speed": 0.02, "attackSpeed":0.1,"dir": 1, "path":[
-                {"x": 2, "y": 7},
-                {"x": 6, "y": 7}
-            ], "state":1},
-            {"type":"roboGoober", "x":9,"y":7, "speed": 0.02, "attackSpeed":0.1,"dir": 1, "path":[
-                {"x": 9, "y": 7},
-                {"x": 13, "y": 7}
-            ], "state":1}
-        ],
-        "text":"Dejavu?"
-    },
-    "24.5": {
-        "world":"factory",
-        "origin": [34, 30],
-        "size": [16, 9],
-        "tileSize": 16,
-        "collisionLayer": "blocks",
-        "playerX": 6,
-        "playerY": 7,
-        "startingCharge": 0,
-        "phones":[
-            {"x":1, "y": 2, "maxCharge": 1, "goto": 24.1}
-        ],
-        "entities":[
-            {"x":14, "y": 1},
-            {"type":"roboGoober", "x":1,"y":7, "speed": 0.02, "attackSpeed":0.1,"dir": 1, "path":[
-                {"x": 1, "y": 7},
-                {"x": 4, "y": 7}
-            ], "state":1}
-        ],
-        "text":"Dejavu?"
     },
     "25": {
         "world":"lavaworld",
@@ -2209,6 +2106,43 @@
     },
     "58": {
         "world":"river",
+        "cameraMode":"extend",
+        "origin": [0, 43],
+        "size": [16, 9],
+        "tileSize": 16,
+        "collisionLayer": "blocks",
+        "playerX": 6,
+        "playerY": 1,
+        "startingCharge": 0,
+        "phones":[
+            {"x":12, "y": 6, "maxCharge": 1, "goto": 59}
+        ],
+        "entities":[
+            {"x":6, "y": 1},
+            {"x":5, "y": 1,"amount":2},
+            {"type":"teleporter","x":7, "y": 1,"wx":12,"wy":1},
+            {"type":"teleporter","x":7, "y": 3,"wx":4,"wy":1},
+            {"type":"disk","x":14,"y":3},
+            {"type":"glass","x":14,"y":4},
+            {"type":"oneway","x":8,"y":6,"dir":"left","variant":"river"},
+            {"type":"grassgoober","x":10,"y":3}
+        ],
+        "lighting": {
+            "enabled": true,
+            "ambient": 1,
+            "fireflyDensity": 0.1
+        },
+        "labelColor":"#000000BB",
+        "extensions":[
+        ],
+        "text":"Magic!",
+        "waterTiles":{
+            "surface":148,
+            "body":149
+        }
+    },
+    "59": {
+        "world":"river",
          
         "cameraMode":"extend",
         "origin": [34, 33],
@@ -2219,10 +2153,10 @@
         "playerY": 4,
         "startingCharge": 0,
         "phones":[
-            {"x":1, "y": 7, "maxCharge": 1, "goto": 49, "multi":true},
-            {"x":6, "y": 7, "maxCharge": 1, "goto": 49, "multi":true},
-            {"x":10, "y": 7, "maxCharge": 1, "goto": 49, "multi":true},
-            {"x":14, "y": 7, "maxCharge": 1, "goto": 49, "multi":true}
+            {"x":1, "y": 7, "maxCharge": 1, "goto": 60, "multi":true},
+            {"x":6, "y": 7, "maxCharge": 1, "goto": 60, "multi":true},
+            {"x":10, "y": 7, "maxCharge": 1, "goto": 60, "multi":true},
+            {"x":14, "y": 7, "maxCharge": 1, "goto": 60, "multi":true}
         ],
         "entities":[
             {"x":3, "y": 4,"amount":2},
@@ -2249,41 +2183,7 @@
         ],
         "text":"Repeating.. over and over again..."
     },
-    "59": {
-        "world":"river",
-         
-        "cameraMode":"extend",
-        "origin": [0, 43],
-        "size": [16, 9],
-        "tileSize": 16,
-        "collisionLayer": "blocks",
-        "playerX": 1,
-        "playerY": 6,
-        "startingCharge": 0,
-        "phones":[
-            {"x":1, "y": 1, "maxCharge": 1, "goto": 52}
-        ],
-        "entities":[
-            {"x":5, "y": 5},
-            {"type":"grassgoober","x":7, "y": 5},
-            {"type":"grassgoober","x":9, "y": 5},
-            {"type":"ice","x":0,"y":2,"w":10},
-            {"type":"disk","x":13,"y":5}
-        ],
-        "lighting": {
-            "enabled": true,
-            "ambient": 1,
-            "fireflyDensity": 0.1
-        },
-        "labelColor":"#000000BB",
-        "extensions":[
-        ],
-        "text":"Disks!!!",
-        "waterTiles":{
-            "surface":148,
-            "body":149
-        }
-    },
+    
     "60": {
         "world":"river",
          
@@ -2292,18 +2192,41 @@
         "size": [16, 9],
         "tileSize": 16,
         "collisionLayer": "blocks",
-        "playerX": 1,
-        "playerY": 6,
+        "playerX": 3,
+        "playerY": 1,
         "startingCharge": 0,
         "phones":[
-            {"x":1, "y": 1, "maxCharge": 1, "goto": 52}
+            {"x":14, "y": 4, "maxCharge": 1, "goto": 60}
         ],
         "entities":[
-            {"x":5, "y": 5},
-            {"type":"grassgoober","x":7, "y": 5},
-            {"type":"grassgoober","x":9, "y": 5},
-            {"type":"ice","x":0,"y":2,"w":10},
-            {"type":"disk","x":13,"y":5}
+            {"x":2,"y":1},
+            {"x":14,"y":5},
+            {"x":7,"y":5,"amount":2},
+            {"x":6,"y":7,"amount":2},
+            {"x":11,"y":5,"amount":2},
+            {"type":"oneway","x":1,"y":2,"dir":"up","variant":"river_locked"},
+            {"type":"oneway","x":11,"y":2,"dir":"down","variant":"river"},
+            {"type":"oneway","x":4,"y":3,"dir":"left","variant":"river"},
+            {"type":"oneway","x":13,"y":5,"dir":"left","variant":"river"},
+            {"type":"grassgoober","x":1,"y":4.1,"path":[{"x":0.9,"y":4.1},{"x":1.1,"y":4.1}]},
+            {"type":"roboGoober","x":8,"y":7,"path":[{"x":9,"y":7},{"x":4,"y":7}]},
+            {"type":"rocktobot","x":4,"y":7,"dir":1,"state":0},
+            {"type":"button","x":1,"y":7,"state":0},
+            {"type":"disk","x":5,"y":3},
+            {"type":"brunk","x":5,"y":4,"dir":1},
+            {"type":"pump","x":6,"y":3,"wx":6,"wy":1},
+            {"type":"teleporter","x":9,"y":4,"wx":9,"wy":1},
+            {"type":"teleporter","x":9,"y":2,"wx":7,"wy":7},
+            {"type":"teleporter","x":10,"y":6,"wx":12,"wy":5},
+            {"type":"barrier","x":6,"y":2},
+            {"type":"glass","x":5,"y":4},
+            {"type":"glass","x":11,"y":4},
+            {"type":"glass","x":12,"y":6},
+            {"type":"lava","x":12,"y":6,"immunity":1},
+            {"type":"glass","x":13,"y":6},
+            {"type":"glass","x":14,"y":6},
+            {"type":"glass","x":13,"y":5},
+            {"type":"tnt","x":7,"y":3}
         ],
         "lighting": {
             "enabled": true,
@@ -2313,7 +2236,7 @@
         "labelColor":"#00000055",
         "extensions":[
         ],
-        "text":"Disks!!!",
+        "text":"Everything, in one level.",
         "waterTiles":{
             "surface":148,
             "body":149

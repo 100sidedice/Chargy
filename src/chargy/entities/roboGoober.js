@@ -19,7 +19,7 @@ export default class RoboGoober extends AnimatedEntity {
 		this.attackDir = 1;
 		this.attackedPlayer = null;
 		this.attackLoops = 0;
-		this.state = data.state || 0;
+		this.state = data.state ?? 0;
 		this.attackHitbox = {
 			x: this.x + 0.4,
 			y: this.y + 0.4,

@@ -197,19 +197,36 @@ export default class Disk extends AnimatedEntity {
 				this.attackHitbox.y < entityHitbox.y + entityHitbox.h &&
 				this.attackHitbox.y + this.attackHitbox.h > entityHitbox.y) {
 				window.soundMan.play("disk-hit", 1);
-				if (entity.constructor.name === "Brunk") entity.kill();
-				else entity.onDeath?.();
-				this.world.ParticleManager.spawnAt(entity.x + entity.width / 32, entity.y + entity.height / 32, {
-					speed: 0.1,
-					colors: [["#41c9ff", "#ff0000"][this.charge - 1] || "#41c9ff"],
-					lifetime: 0.5
-				});
-				this.charge = 0;
+				if (entity.type === "brunk") {
+					if (entity.isPlatform) {
+						entity.kill();
+						entity.onDeath?.();
+						this.world.ParticleManager.spawnAt(entity.x + entity.width / 32, entity.y + entity.height / 32, {
+							speed: 0.1,
+							colors: [["#41c9ff", "#ff0000"][this.charge - 1] || "#41c9ff"],
+							lifetime: 0.5
+						});
+						this.charge = 0;
+					}
+				}
+				else {
+					entity.onDeath?.()
+					this.world.ParticleManager.spawnAt(entity.x + entity.width / 32, entity.y + entity.height / 32, {
+						speed: 0.1,
+						colors: [["#41c9ff", "#ff0000"][this.charge - 1] || "#41c9ff"],
+						lifetime: 0.5
+					});
+					this.charge = 0;
+				};
+
 			}
 		});
 	}
 
 	initialPath() {
+		if (this.creationSource === "unknown") return;
+		if (this.pathMode !== "initial") return;
+		if (this.path) return;
 		const path = [];
 		const blocks = this.world.tilemap.layers.blocks;
 		const centerX = this.x + 0.5;

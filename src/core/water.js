@@ -192,14 +192,17 @@ export default class WaterManager {
             }
 
             for (const disk of disks) {
-                const x = Math.floor(disk.x);
-                const y = Math.floor(disk.y);
+                const x = Math.floor(disk.x+0.1);
+                const y = Math.floor(disk.y+0.1);
 
                 if (!this.coordInWater(x, y, waterData)) continue;
                 if (lava.some(lavaSpawn => connects(x, y, lavaSpawn))) continue;
 
                 for (const battery of batteries) {
-                    if (connects(x, y, battery)) disk.setCharge(battery.amount, "#41c9ff");
+                    if (connects(x, y, battery)) {
+                        console.log("in water")
+                        disk.setCharge(battery.amount, "#41c9ff");
+                    }
                 }
                 for (const phone of Object.values(this.world.phones ?? {})) {
                     if (connects(x, y, phone)) phone.connectSource(disk);
@@ -223,9 +226,11 @@ export default class WaterManager {
         );
         if (!victims.length) return;
         for (const player of victims) {
-            const immunity = this.lava.immunity ?? 1;
+            console.log(this.lavaFlow);
+            const immunity = this.lavaFlow.immunity ?? 1;
             if (player.charge >= immunity) continue; // Overcharged players are immune to lava.
             player.kill({resetPhones:true,resetCharge:false,sprite:"lava"},0);
+            this.reset();
         }
         this.reset();
 	}
@@ -469,6 +474,11 @@ export default class WaterManager {
     }
 
     reset() {
+        
+        // Redraw the water from the restored tiles
+        const changed = this.backups.size > 0;
+        if (!changed) return;
+        
         for (const [tiles, original] of this.backups) {
             original.forEach((id, i) => tiles[i] = id);
         }
@@ -476,11 +486,7 @@ export default class WaterManager {
         this.tileTypes = [];
         this.simulationActive = false;
         this.simulation,this.solidMask,this.onComplete = null;
-        
-        // Redraw the water from the restored tiles
-        const changed = this.backups.size > 0;
-        if (!changed) return;
-
+        this.lavaFlow = null;
         const { tilemap, region } = this.world;
         for (const name of ["water1", "water2"]) {
             if (!tilemap.layers[name]) continue;

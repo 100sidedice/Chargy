@@ -84,4 +84,38 @@ export default class GrassGoober extends AnimatedEntity {
             player.checkCollision(this.attackHitbox, {buffer: 0.4, resetPhones: true, resetCharge: false, sprite: this});
         });
     }
+    setPatrolPath() {
+        const y = Math.floor(this.y);
+        let left = Math.floor(this.x);
+        let right = left;
+        while (!this.world.isLevelTileBlocked(left - 1, y) && this.world.hasLevelTile(left - 1, y + 1)) left--;
+        while (!this.world.isLevelTileBlocked(right + 1, y) && this.world.hasLevelTile(right + 1, y + 1)) right++;
+        if (left === right) {
+            this.path = [
+                { x: this.x - 0.1, y: this.y },
+                { x: this.x + 0.1, y: this.y }
+            ];
+        }
+        this.path = [
+            { x: left, y: this.y },
+            { x: right, y: this.y }
+        ];
+    }
+    static getPatrolPath(world, enemyData) {
+        const y = Math.floor(enemyData.y);
+        let left = Math.floor(enemyData.x);
+        let right = left;
+        while (!world.isLevelTileBlocked(left - 1, y) && world.hasLevelTile(left - 1, y + 1)) left--;
+        while (!world.isLevelTileBlocked(right + 1, y) && world.hasLevelTile(right + 1, y + 1)) right++;
+        if (left === right) {
+            return [
+                { x: enemyData.x - 0.1, y: enemyData.y },
+                { x: enemyData.x + 0.1, y: enemyData.y }
+            ];
+        }
+        return [
+            { x: left, y: enemyData.y },
+            { x: right, y: enemyData.y }
+        ];
+    }
 }

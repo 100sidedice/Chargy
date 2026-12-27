@@ -19,7 +19,7 @@ export default class Rocktobot extends AnimatedEntity {
             w: 1-0.8,
             h: 1-0.8
         }
-        this.state = data.state || 1;
+        this.state = data.state ?? 1;
     }
     getPulseHitbox() {
         return {

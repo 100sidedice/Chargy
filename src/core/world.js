@@ -14,6 +14,7 @@ import CutsceneManager from "../camera/CutsceneManager.js";
 import WaterManager from "./water.js";
 import AnimationManager from "./animMan.js";
 import SimpleShapes from "../canvas/simpleShapes.js";
+import GrassGoober from "../chargy/entities/grassGoober.js";
 
 const WATER_FRAME_DURATION = 8;
 
@@ -130,23 +131,6 @@ export default class World {
             x += dir;
         }
         return range;
-    }
-    detectGooberPatrolPath(enemyData) {
-        const y = Math.floor(enemyData.y);
-        let left = Math.floor(enemyData.x);
-        let right = left;
-        while (!this.isLevelTileBlocked(left - 1, y) && this.hasLevelTile(left - 1, y + 1)) left--;
-        while (!this.isLevelTileBlocked(right + 1, y) && this.hasLevelTile(right + 1, y + 1)) right++;
-        if (left === right) {
-            return [
-                { x: enemyData.x - 0.1, y: enemyData.y },
-                { x: enemyData.x + 0.1, y: enemyData.y }
-            ];
-        }
-        return [
-            { x: left, y: enemyData.y },
-            { x: right, y: enemyData.y }
-        ];
     }
     /**
      * Loads game data, assets, audio, and initializes the game world.
@@ -464,9 +448,19 @@ export default class World {
         ctx.save();
             ctx.translate(regionX, regionY);
             ctx.scale(trueTileSize, trueTileSize);
+            // Any entity with a drawLayer of bg should be drawn before.
+            this.getEntities().forEach(entity => {
+                if (entity.drawLayer === "bg") {
+                    if(entity.draw) entity.draw(ctx, this.images);
+                }
+            });
             Object.values(this.phones).forEach(phone => phone.draw(ctx, this.images));
             Object.values(this.players).forEach(player => player.draw(ctx, this.images));
-            this.getEntities().forEach(entity => {if(entity.draw) entity.draw(ctx, this.images);});
+            this.getEntities().forEach(entity => {
+                if (entity.drawLayer !== "bg") {
+                    if(entity.draw) entity.draw(ctx, this.images);
+                }
+            });
             this.ParticleManager.draw(ctx);
             if(window.showHitboxes){
                 // show ememy attack hitboxes
@@ -496,6 +490,9 @@ export default class World {
                     }
                     if(entity.path){
                         SimpleShapes.path(ctx, entity.x, entity.y, entity.path, entity.nextPoint, "purple");
+                    }
+                    if(entity.radius){
+                        SimpleShapes.circle(ctx, entity.x + 0.5, entity.y + 0.5, entity.radius, null, "red", 0.05);
                     }
                 });
                 // show wire hitboxes
@@ -879,7 +876,7 @@ export default class World {
                 }
                 if ((resolvedEnemyData.type === "grassgoober" || resolvedEnemyData.type === "roboGoober") &&
                     resolvedEnemyData.path === undefined) {
-                    resolvedEnemyData.path = this.detectGooberPatrolPath(resolvedEnemyData);
+                    resolvedEnemyData.path = GrassGoober.getPatrolPath(this, resolvedEnemyData);
                 }
                 const tntId = `${this.world}_${resolvedEnemyData.x}_${resolvedEnemyData.y}`;
                 if (resolvedEnemyData.type === "tnt" && resolvedEnemyData.stayUntil !== undefined &&
@@ -901,6 +898,7 @@ export default class World {
                     this.updateCollisions();
                     
                 };
+                this.entities[name].type = resolvedEnemyData.type;
             });
         }
         // Spawn points
